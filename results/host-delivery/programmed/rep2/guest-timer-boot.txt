@@ -1,0 +1,22 @@
+[    0.000000] APIC: Static calls initialized
+[    0.003126] ACPI: APIC 0x000000003FFE22A4 000080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003128] ACPI: HPET 0x000000003FFE2324 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003150] ACPI: Reserving APIC table memory at [mem 0x3ffe22a4-0x3ffe2323]
+[    0.003151] ACPI: Reserving HPET table memory at [mem 0x3ffe2324-0x3ffe235b]
+[    0.011155] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.011214] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.011225] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.011258] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.079621] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.079855] APIC: Switch to symmetric I/O mode setup
+[    0.080341] x2apic enabled
+[    0.080851] APIC: Switched APIC routing to: physical x2apic
+[    0.082971] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.083027] Calibrating delay loop (skipped) preset value.. 6587.44 BogoMIPS (lpj=3293722)
+[    0.204497] APIC calibration not consistent with PM-Timer: 91ms instead of 100ms
+[    0.204517] APIC delta adjusted to PM-Timer: 6249782 (5729063)
+[    0.246236] ACPI: Using IOAPIC for interrupt routing
+[    0.287266] hpet: 3 channels of 0 reserved for per-cpu timers
+[    0.287266] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    0.287266] hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+[    0.364634] rtc_cmos 00:05: alarms up to one day, y3k, 242 bytes nvram, hpet irqs

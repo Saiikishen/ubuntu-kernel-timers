@@ -1,0 +1,12 @@
+boot_id=c51ab89b-2aa0-411e-82a6-dc53fffc396d
+unit=systemd-timesyncd.service
+MainPID=168
+exe=/usr/lib/systemd/systemd-timesyncd
+comm=systemd-timesyn
+event=inject_offset
+previous_read_raw_ns	read_end_raw_ns	cumulative_count
+254604826584	254604837695	0
+259151847201	259206476181	1
+294217775108	294272446906	2
+329283983667	329338644823	3
+334578432572	334633136780	3

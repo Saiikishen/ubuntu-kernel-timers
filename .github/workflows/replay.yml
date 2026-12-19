@@ -1,0 +1,35 @@
+name: TimerLab replay
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Run regression tests
+        run: python -B -m unittest discover -s tests -v
+      - name: Replay archived traces
+        run: python -B timerlab.py replay --full
+      - name: Check for changes to the checkout
+        shell: bash
+        run: |
+          changes=$(git status --porcelain --untracked-files=all)
+          if [[ -n "$changes" ]]; then
+            printf '%s\n' "$changes"
+            exit 1
+          fi

@@ -6,8 +6,8 @@ if [[ $# != 2 || ( $1 != baseline && $1 != custom ) ]]; then
     echo "Usage: bash scripts/boot.sh {baseline|custom} NEW_RESULT_DIR" >&2
     exit 2
 fi
-lab=${LAB_DIR:-$HOME/ubuntu-kernel-timers-lab}
-qemu=${QEMU_BIN:-$HOME/qemu-dev/build/qemu-system-x86_64}
+script_dir=$(cd "$(dirname "$0")" && pwd)
+source "$script_dir/lab-paths.sh"
 focus=${FOCUS:-0}
 case $focus in
     0) default_initrd=$lab/guest.cpio.gz ;;
@@ -24,7 +24,6 @@ fi
     printf 'Missing input. Check:\n  %s\n  %s\n  %s\n' "$qemu" "$kernel" "$initrd" >&2
     exit 1
 }
-script_dir=$(cd "$(dirname "$0")" && pwd)
 out=$2
 mkdir -p -- "$(dirname "$out")"
 mkdir -- "$out"  # Preserve previous runs.

@@ -1,0 +1,18 @@
+/sys/kernel/tracing/instances/timerlab/per_cpu/cpu0/stats
+entries: 1920
+overrun: 0
+commit overrun: 0
+bytes: 57008
+oldest event ts:     0.792763
+now ts:    31.335551
+dropped events: 0
+read events: 0
+/sys/kernel/tracing/instances/timerlab/per_cpu/cpu1/stats
+entries: 1163
+overrun: 0
+commit overrun: 0
+bytes: 30488
+oldest event ts:     0.792727
+now ts:    31.336136
+dropped events: 0
+read events: 0

@@ -1,0 +1,1 @@
+tsc hyperv_clocksource_tsc_page hyperv_clocksource_msr acpi_pm 

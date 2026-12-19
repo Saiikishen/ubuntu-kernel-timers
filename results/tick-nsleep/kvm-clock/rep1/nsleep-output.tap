@@ -1,0 +1,12 @@
+TAP version 13
+1..9
+# Large rel latency: 56521111 ns :not ok 1 CLOCK_REALTIME
+# Large rel latency: 64537892 ns :not ok 2 CLOCK_MONOTONIC
+ok 3 # SKIP CLOCK_MONOTONIC_RAW
+ok 4 # SKIP CLOCK_REALTIME_COARSE
+ok 5 # SKIP CLOCK_MONOTONIC_COARSE
+# Large rel latency: 50564106 ns :not ok 6 CLOCK_BOOTTIME
+# Large rel latency: 60117418 ns :not ok 7 CLOCK_REALTIME_ALARM
+# Large abs latency: 49268414 ns :not ok 8 CLOCK_BOOTTIME_ALARM
+ok 9 CLOCK_TAI
+# Totals: pass:1 fail:5 xfail:0 xpass:0 skip:3 error:0

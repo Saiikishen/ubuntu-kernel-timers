@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "PROJECT/trace/host-scope.py", line 65, in <module>
+    collect(args.trace, args.archive, set(args.tids))
+  File "PROJECT/trace/host-scope.py", line 56, in collect
+    raise ValueError("missing lab vCPU KVM entries or guest PIO markers")
+ValueError: missing lab vCPU KVM entries or guest PIO markers

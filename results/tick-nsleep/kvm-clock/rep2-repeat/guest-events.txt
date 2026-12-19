@@ -1,0 +1,9 @@
+timer/hrtimer_start
+timer/hrtimer_expire_entry
+sched/sched_waking
+sched/sched_wakeup
+sched/sched_switch
+timerlab/clockevent_request
+timerlab/lapic_program
+irq_vectors/local_timer_entry
+irq_vectors/local_timer_exit

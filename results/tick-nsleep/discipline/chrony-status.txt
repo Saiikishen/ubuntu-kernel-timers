@@ -1,0 +1,43 @@
+NAME="Common Base Linux Mariner"
+VERSION="2.0.20250701"
+ID=mariner
+VERSION_ID="2.0"
+PRETTY_NAME="CBL-Mariner/Linux"
+ANSI_COLOR="1;34"
+HOME_URL="https://aka.ms/cbl-mariner"
+BUG_REPORT_URL="https://aka.ms/cbl-mariner"
+SUPPORT_URL="https://aka.ms/cbl-mariner"
+chronyd (chrony) version 4.1 (+CMDMON +NTP +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +ASYNCDNS -NTS +SECHASH +IPV6 +DEBUG)
+chronyc (chrony) version 4.1 (+READLINE +SECHASH +IPV6 +DEBUG)
+e02d4b02-1ed4-4e58-bee3-c9090db3ec3c
+hyperv
+ptp0
+Sat Dec 19 02:09:27 PM UTC 2026
+Reference ID    : 50484330 (PHC0)
+Stratum         : 1
+Ref time (UTC)  : Sat Dec 19 14:09:18 2026
+System time     : 1.352807403 seconds fast of NTP time
+Last offset     : +0.261633813 seconds
+RMS offset      : 1.456586123 seconds
+Frequency       : 0.000 ppm slow
+Residual freq   : +80269.359 ppm
+Skew            : 1000000.000 ppm
+Root delay      : 0.000000001 seconds
+Root dispersion : 9.326445580 seconds
+Update interval : 8.0 seconds
+Leap status     : Normal
+
+  .-- Source mode  '^' = server, '=' = peer, '#' = local clock.
+ / .- Source state '*' = current best, '+' = combined, '-' = not combined,
+| /             'x' = may be in error, '~' = too variable, '?' = unusable.
+||                                                 .- xxxx [ yyyy ] +/- zzzz
+||      Reachability register (octal) -.           |  xxxx = adjusted offset,
+||      Log2(Polling interval) --.      |          |  yyyy = measured offset,
+||                                \     |          |  zzzz = estimated error.
+||                                 |    |           \
+MS Name/IP address         Stratum Poll Reach LastRx Last sample               
+===============================================================================
+#* PHC0                          0   3   377     8   -730ms[ -468ms] +/- 1668us
+Name/IP Address            NP  NR  Span  Frequency  Freq Skew  Offset  Std Dev
+==============================================================================
+PHC0                        9   5    75 +80269.359  67307.977   +291ms   757ms

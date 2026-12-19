@@ -1,0 +1,295 @@
+Timer List Version: v0.9
+HRTIMER_MAX_CLOCK_BASES: 8
+now at 726972137 nsecs
+
+cpu: 0
+ clock 0:
+  .base:       (____ptrval____)
+  .index:      0
+  .resolution: 1 nsecs
+  .get_time:   ktime_get
+  .offset:     0 nsecs
+active timers:
+ #0: <(____ptrval____)>, tick_nohz_highres_handler, S:01
+ # expires at 728000000-728000000 nsecs [in 1027863 to 1027863 nsecs]
+ #1: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 812563972-937563972 nsecs [in 85591835 to 210591835 nsecs]
+ #2: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 812788860-937788860 nsecs [in 85816723 to 210816723 nsecs]
+ #3: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 812885674-937885674 nsecs [in 85913537 to 210913537 nsecs]
+ #4: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 812965155-937965155 nsecs [in 85993018 to 210993018 nsecs]
+ #5: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813001124-938001124 nsecs [in 86028987 to 211028987 nsecs]
+ #6: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813047372-938047372 nsecs [in 86075235 to 211075235 nsecs]
+ #7: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813141341-938141341 nsecs [in 86169204 to 211169204 nsecs]
+ #8: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813181527-938181527 nsecs [in 86209390 to 211209390 nsecs]
+ #9: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813217926-938217926 nsecs [in 86245789 to 211245789 nsecs]
+ #10: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813247592-938247592 nsecs [in 86275455 to 211275455 nsecs]
+ #11: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813276608-938276608 nsecs [in 86304471 to 211304471 nsecs]
+ #12: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813354135-938354135 nsecs [in 86381998 to 211381998 nsecs]
+ #13: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813382299-938382299 nsecs [in 86410162 to 211410162 nsecs]
+ #14: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813407236-938407236 nsecs [in 86435099 to 211435099 nsecs]
+ #15: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813432314-938432314 nsecs [in 86460177 to 211460177 nsecs]
+ #16: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813462071-938462071 nsecs [in 86489934 to 211489934 nsecs]
+ #17: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813494562-938494562 nsecs [in 86522425 to 211522425 nsecs]
+ #18: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813521985-938521985 nsecs [in 86549848 to 211549848 nsecs]
+ #19: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813549116-938549116 nsecs [in 86576979 to 211576979 nsecs]
+ #20: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813577370-938577370 nsecs [in 86605233 to 211605233 nsecs]
+ #21: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813601616-938601616 nsecs [in 86629479 to 211629479 nsecs]
+ #22: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813625482-938625482 nsecs [in 86653345 to 211653345 nsecs]
+ #23: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813651260-938651260 nsecs [in 86679123 to 211679123 nsecs]
+ #24: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813677721-938677721 nsecs [in 86705584 to 211705584 nsecs]
+ #25: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813702628-938702628 nsecs [in 86730491 to 211730491 nsecs]
+ #26: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 813728778-938728778 nsecs [in 86756641 to 211756641 nsecs]
+ #27: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 814798264-939798264 nsecs [in 87826127 to 212826127 nsecs]
+ #28: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 814838711-939838711 nsecs [in 87866574 to 212866574 nsecs]
+ #29: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 814869980-939869980 nsecs [in 87897843 to 212897843 nsecs]
+ #30: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 814903785-939903785 nsecs [in 87931648 to 212931648 nsecs]
+ #31: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 814943110-939943110 nsecs [in 87970973 to 212970973 nsecs]
+ #32: <(____ptrval____)>, pm_suspend_timer_fn, S:01
+ # expires at 814975862-939975862 nsecs [in 88003725 to 213003725 nsecs]
+ #33: <(____ptrval____)>, watchdog_timer_fn, S:01
+ # expires at 4177053135-4177053135 nsecs [in 3450080998 to 3450080998 nsecs]
+ clock 1:
+  .base:       (____ptrval____)
+  .index:      1
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_real
+  .offset:     1797689286175860868 nsecs
+active timers:
+ clock 2:
+  .base:       (____ptrval____)
+  .index:      2
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_boottime
+  .offset:     0 nsecs
+active timers:
+ clock 3:
+  .base:       (____ptrval____)
+  .index:      3
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_clocktai
+  .offset:     1797689286175860868 nsecs
+active timers:
+ clock 4:
+  .base:       (____ptrval____)
+  .index:      4
+  .resolution: 1 nsecs
+  .get_time:   ktime_get
+  .offset:     0 nsecs
+active timers:
+ clock 5:
+  .base:       (____ptrval____)
+  .index:      5
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_real
+  .offset:     1797689286175860868 nsecs
+active timers:
+ clock 6:
+  .base:       (____ptrval____)
+  .index:      6
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_boottime
+  .offset:     0 nsecs
+active timers:
+ clock 7:
+  .base:       (____ptrval____)
+  .index:      7
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_clocktai
+  .offset:     1797689286175860868 nsecs
+active timers:
+  .expires_next   : 728000000 nsecs
+  .hres_active    : 1
+  .nr_events      : 283
+  .nr_retries     : 0
+  .nr_hangs       : 0
+  .max_hang_time  : 0
+  .nohz_mode      : 2
+  .last_tick      : 603000000 nsecs
+  .tick_stopped   : 0
+  .idle_jiffies   : 4294667842
+  .idle_calls     : 174
+  .idle_sleeps    : 84
+  .idle_entrytime : 727123136 nsecs
+  .idle_waketime  : 627190973 nsecs
+  .idle_exittime  : 627197255 nsecs
+  .idle_sleeptime : 353703356 nsecs
+  .iowait_sleeptime: 24538815 nsecs
+  .last_jiffies   : 4294667967
+  .next_timer     : 2136000000
+  .idle_expires   : 2136000000 nsecs
+jiffies: 4294667967
+
+cpu: 1
+ clock 0:
+  .base:       (____ptrval____)
+  .index:      0
+  .resolution: 1 nsecs
+  .get_time:   ktime_get
+  .offset:     0 nsecs
+active timers:
+ #0: <(____ptrval____)>, tick_nohz_highres_handler, S:01
+ # expires at 728000000-728000000 nsecs [in 1027863 to 1027863 nsecs]
+ #1: <(____ptrval____)>, sched_rt_period_timer, S:01
+ # expires at 1178000000-1178000000 nsecs [in 451027863 to 451027863 nsecs]
+ #2: <(____ptrval____)>, watchdog_timer_fn, S:01
+ # expires at 4188053135-4188053135 nsecs [in 3461080998 to 3461080998 nsecs]
+ clock 1:
+  .base:       (____ptrval____)
+  .index:      1
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_real
+  .offset:     1797689286175860868 nsecs
+active timers:
+ clock 2:
+  .base:       (____ptrval____)
+  .index:      2
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_boottime
+  .offset:     0 nsecs
+active timers:
+ clock 3:
+  .base:       (____ptrval____)
+  .index:      3
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_clocktai
+  .offset:     1797689286175860868 nsecs
+active timers:
+ clock 4:
+  .base:       (____ptrval____)
+  .index:      4
+  .resolution: 1 nsecs
+  .get_time:   ktime_get
+  .offset:     0 nsecs
+active timers:
+ clock 5:
+  .base:       (____ptrval____)
+  .index:      5
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_real
+  .offset:     1797689286175860868 nsecs
+active timers:
+ clock 6:
+  .base:       (____ptrval____)
+  .index:      6
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_boottime
+  .offset:     0 nsecs
+active timers:
+ clock 7:
+  .base:       (____ptrval____)
+  .index:      7
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_clocktai
+  .offset:     1797689286175860868 nsecs
+active timers:
+  .expires_next   : 728000000 nsecs
+  .hres_active    : 1
+  .nr_events      : 372
+  .nr_retries     : 1
+  .nr_hangs       : 0
+  .max_hang_time  : 0
+  .nohz_mode      : 2
+  .last_tick      : 261000000 nsecs
+  .tick_stopped   : 0
+  .idle_jiffies   : 4294667499
+  .idle_calls     : 8
+  .idle_sleeps    : 3
+  .idle_entrytime : 726557147 nsecs
+  .idle_waketime  : 271291747 nsecs
+  .idle_exittime  : 271296917 nsecs
+  .idle_sleeptime : 56027117 nsecs
+  .iowait_sleeptime: 0 nsecs
+  .last_jiffies   : 4294667963
+  .next_timer     : 712000000
+  .idle_expires   : 712000000 nsecs
+jiffies: 4294667967
+
+Tick Device: mode:     1
+Broadcast device
+Clock Event Device: hpet
+ max_delta_ns:   21474836451
+ min_delta_ns:   1920
+ mult:           429496730
+ shift:          32
+ mode:           1
+ next_event:     9223372036854775807 nsecs
+ set_next_event: hpet_clkevt_set_next_event
+ shutdown:       hpet_clkevt_set_state_shutdown
+ periodic:       hpet_clkevt_set_state_periodic
+ oneshot:        hpet_clkevt_set_state_oneshot
+ resume:         hpet_clkevt_legacy_resume
+ event_handler:  tick_handle_oneshot_broadcast
+
+ retries:        0
+
+tick_broadcast_mask: 0
+tick_broadcast_oneshot_mask: 0
+
+Tick Device: mode:     1
+Per CPU device: 0
+Clock Event Device: lapic
+ max_delta_ns:   34359738352
+ min_delta_ns:   1000
+ mult:           268435456
+ shift:          32
+ mode:           3
+ next_event:     728000000 nsecs
+ set_next_event: lapic_next_event
+ shutdown:       lapic_timer_shutdown
+ periodic:       lapic_timer_set_periodic
+ oneshot:        lapic_timer_set_oneshot
+ oneshot stopped: lapic_timer_shutdown
+ event_handler:  hrtimer_interrupt
+
+ retries:        1
+Wakeup Device: <NULL>
+
+Tick Device: mode:     1
+Per CPU device: 1
+Clock Event Device: lapic
+ max_delta_ns:   34359738352
+ min_delta_ns:   1000
+ mult:           268435456
+ shift:          32
+ mode:           3
+ next_event:     728000000 nsecs
+ set_next_event: lapic_next_event
+ shutdown:       lapic_timer_shutdown
+ periodic:       lapic_timer_set_periodic
+ oneshot:        lapic_timer_set_oneshot
+ oneshot stopped: lapic_timer_shutdown
+ event_handler:  hrtimer_interrupt
+
+ retries:        0
+Wakeup Device: <NULL>
+

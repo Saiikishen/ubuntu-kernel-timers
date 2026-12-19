@@ -1,0 +1,23 @@
+boot_id=e02d4b021ed44e58bee3c9090db3ec3c
+source=Ubuntu journal, chrony/systemd-timesyncd units plus kernel clocksource switch, Hyper-V TimeSync, suspend and clock jump messages; chronological journal clocks can be adjusted
+journal_monotonic_us	journal_realtime_us	message
+2054877	1797689136479458	Starting systemd-timesyncd.service - Network Time Synchronization...
+2138195	1797689136562776	Started systemd-timesyncd.service - Network Time Synchronization.
+2406306	1797689139443889	Contacted time server 185.125.190.57:123 (ntp.ubuntu.com).
+2406794	1797689139444377	Initial clock synchronization to Sat 2026-12-19 14:05:39.443465 UTC.
+40998343	1797689178072542	Stopping systemd-timesyncd.service - Network Time Synchronization...
+41138253	1797689178212452	systemd-timesyncd.service: Deactivated successfully.
+41138596	1797689178212795	Stopped systemd-timesyncd.service - Network Time Synchronization.
+62618556	1797689196387962	Starting systemd-timesyncd.service - Network Time Synchronization...
+62665267	1797689196434673	Started systemd-timesyncd.service - Network Time Synchronization.
+63088882	1797689200045344	Contacted time server 91.189.91.157:123 (ntp.ubuntu.com).
+63089405	1797689200045867	Initial clock synchronization to Sat 2026-12-19 14:06:40.044964 UTC.
+868246158	1797690070857996	Stopping systemd-timesyncd.service - Network Time Synchronization...
+868305670	1797690070917508	systemd-timesyncd.service: Deactivated successfully.
+868305971	1797690070917810	Stopped systemd-timesyncd.service - Network Time Synchronization.
+1722483	1797689136147065	clocksource: Switched to clocksource tsc-early
+1722730	1797689136147312	clocksource: Switched to clocksource tsc
+1729933	1797689136154515	hv_utils: TimeSync IC version 4.0
+62286237	1797689196055643	clocksource: Switched to clocksource tsc-early
+62286423	1797689196055829	clocksource: Switched to clocksource tsc
+62292302	1797689196061709	hv_utils: TimeSync IC version 4.0

@@ -1,0 +1,38 @@
+{
+  "ntp.ubuntu.com": {
+    "accepted": 24,
+    "median_offset_ns": 2727487964.5,
+    "lowest_delay_row": {
+      "round": 3,
+      "address": "185.125.190.57",
+      "delay_ns": 197932890,
+      "lower_ns": 2598957777,
+      "offset_ns": 2697924222,
+      "upper_ns": 2796890667
+    }
+  },
+  "time.cloudflare.com": {
+    "accepted": 8,
+    "median_offset_ns": 2695365920.5,
+    "lowest_delay_row": {
+      "round": 1,
+      "address": "162.159.200.1",
+      "delay_ns": 31870615,
+      "lower_ns": 2672524118,
+      "offset_ns": 2688459425,
+      "upper_ns": 2704394733
+    }
+  },
+  "time.google.com": {
+    "accepted": 8,
+    "median_offset_ns": 2686231089.0,
+    "lowest_delay_row": {
+      "round": 4,
+      "address": "216.239.35.0",
+      "delay_ns": 67106099,
+      "lower_ns": 2653387421,
+      "offset_ns": 2686940470,
+      "upper_ns": 2720493520
+    }
+  }
+}

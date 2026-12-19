@@ -1,0 +1,6 @@
+kernel=6.6.87.2-microsoft-standard-WSL2
+boot_id=c51ab89b-2aa0-411e-82a6-dc53fffc396d
+trace_clock=local global counter uptime perf mono [mono_raw] boot tai x86-tsc
+clocksource_start=tsc
+timesync_implicit=Y
+clocksource_end=tsc

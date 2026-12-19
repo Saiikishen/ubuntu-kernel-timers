@@ -1,0 +1,62 @@
+{
+  "0.pool.ntp.org": {
+    "accepted": 3,
+    "median_offset_ns": 2677742100,
+    "lowest_delay_row": {
+      "round": 2,
+      "address": "139.84.142.141",
+      "delay_ns": 40230464,
+      "lower_ns": 2657626868,
+      "offset_ns": 2677742100,
+      "upper_ns": 2697857332
+    }
+  },
+  "1.pool.ntp.org": {
+    "accepted": 3,
+    "median_offset_ns": 2682482199,
+    "lowest_delay_row": {
+      "round": 3,
+      "address": "103.136.36.100",
+      "delay_ns": 92606000,
+      "lower_ns": 2638294999,
+      "offset_ns": 2684597999,
+      "upper_ns": 2730900999
+    }
+  },
+  "2.pool.ntp.org": {
+    "accepted": 3,
+    "median_offset_ns": 2678169958,
+    "lowest_delay_row": {
+      "round": 2,
+      "address": "148.113.16.44",
+      "delay_ns": 53160433,
+      "lower_ns": 2648700965,
+      "offset_ns": 2675281181,
+      "upper_ns": 2701861398
+    }
+  },
+  "3.pool.ntp.org": {
+    "accepted": 3,
+    "median_offset_ns": 2678424977,
+    "lowest_delay_row": {
+      "round": 3,
+      "address": "13.200.20.166",
+      "delay_ns": 50750660,
+      "lower_ns": 2653049647,
+      "offset_ns": 2678424977,
+      "upper_ns": 2703800307
+    }
+  },
+  "previous-peer": {
+    "accepted": 3,
+    "median_offset_ns": 2680174450,
+    "lowest_delay_row": {
+      "round": 3,
+      "address": "2402:1f00:8300:821::123",
+      "delay_ns": 58504935,
+      "lower_ns": 2650281777,
+      "offset_ns": 2679534244,
+      "upper_ns": 2708786712
+    }
+  }
+}

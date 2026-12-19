@@ -1,0 +1,37 @@
+{
+  "protocol_ok": true,
+  "ordering": "PPPPPPPPPPPPPPPPABWWWWWWWWWWWWWWWPPPPPPPPPPPPPPPPD",
+  "counts": {
+    "P": 32,
+    "A": 1,
+    "B": 1,
+    "W": 15,
+    "D": 1
+  },
+  "expected_wake_markers": 15,
+  "ambiguous_arm_or_wake_indices": [
+    33
+  ],
+  "max_arm_or_wake_local_queue_window_ns": 15783100,
+  "ping_bursts": [
+    {
+      "observed_interarrival_min_ns": 5207800,
+      "observed_interarrival_max_ns": 5889700,
+      "batched_ping_count": 0
+    },
+    {
+      "observed_interarrival_min_ns": 5332700,
+      "observed_interarrival_max_ns": 6550500,
+      "batched_ping_count": 1
+    }
+  ],
+  "platform": "Windows",
+  "clock": "QueryPerformanceCounter()",
+  "resolution_seconds": 1e-07,
+  "endpoint": [
+    "127.0.0.1",
+    44776
+  ],
+  "mode": "connect",
+  "error": null
+}

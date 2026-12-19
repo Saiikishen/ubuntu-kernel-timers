@@ -4,6 +4,8 @@ The initial QEMU/KVM experiment reported failures in `nsleep-lat` (how late a sl
 
 ## Findings on this machine
 
+The [follow-up trace](TRACING.md) adds an external clock and an observation inside the signal handler to distinguish late delivery from a change in the guest's measurement of elapsed time.
+
 All six primary KVM boots failed both programs. All six TCG boots passed both. Keeping the kernel image fixed and changing the accelerator produced the same split for stock and custom. Switching between the 1,000 Hz stock configuration and the 250 Hz custom configuration within an accelerator preserved the program verdicts. The two kernel configurations differ in several other settings as well.
 
 **Keeping KVM enabled and selecting HPET changed the outcome on both kernels.** The guests confirmed `hpet` at test startup. Both programs passed, and the selected periodic timer maximum was **0.84 ms on stock** and **0.83 ms on custom**. These were single follow-up boots. Across the tested configurations, the strongest lead is the guest timekeeping path with `kvm-clock` under nested KVM on this machine. Different clocksources also change how the test timestamps events. These measurements alone cannot separate late timer delivery from an error in elapsed-time measurement. [Clocksource controls and verified inputs](results/repeats/report.md#kvm-clocksource-controls)

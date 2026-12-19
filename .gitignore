@@ -1,0 +1,4 @@
+/runs/
+results/**/pidfile-location.txt
+__pycache__/
+*.py[cod]

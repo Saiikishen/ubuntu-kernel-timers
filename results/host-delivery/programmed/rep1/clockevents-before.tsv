@@ -1,0 +1,3 @@
+/sys/devices/system/clockevents/broadcast/current_device	hpet
+/sys/devices/system/clockevents/clockevent0/current_device	lapic
+/sys/devices/system/clockevents/clockevent1/current_device	lapic

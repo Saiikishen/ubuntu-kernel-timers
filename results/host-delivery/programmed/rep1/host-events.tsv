@@ -1,0 +1,19 @@
+event	scope
+kvm/kvm_entry	lab vCPU execution contexts
+kvm/kvm_exit	lab vCPU execution contexts
+kvm/kvm_inj_virq	lab vCPU execution contexts
+kvm/kvm_vcpu_wakeup	lab vCPU execution contexts
+kvm/kvm_halt_poll_ns	lab vCPU execution contexts
+kvm/kvm_wait_lapic_expire	lab vCPU execution contexts
+kvm/kvm_hv_timer_state	lab vCPU execution contexts
+kvm/kvm_apic_accept_irq	lab vCPU execution contexts
+kvm/kvm_apicv_accept_irq	lab vCPU execution contexts
+kvm/kvm_pio	lab vCPU marker port E9
+kvm/kvm_apic	lab vCPU LAPIC timer registers
+kvm/kvm_msr	lab vCPU TSC deadline and x2APIC timer register writes
+sched/sched_waking	target is a lab vCPU thread
+sched/sched_wakeup	target is a lab vCPU thread
+sched/sched_migrate_task	target is a lab vCPU thread
+sched/sched_switch	switch to or from a lab vCPU thread
+timer/hrtimer_start	KVM module timer armed by a lab vCPU thread
+timer/hrtimer_expire_entry	KVM module timers, retained only for tokens armed by a lab vCPU

@@ -1,0 +1,2 @@
+Ready: QueryPerformanceCounter() connect ('127.0.0.1', 6536)
+incomplete or out-of-order marker protocol: received 15 of 16 leading calibration bytes. Check QEMU port.bin for the source-side sequence. Retain and repeat the trial.

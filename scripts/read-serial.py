@@ -2,6 +2,8 @@
 
 import argparse
 import base64
+import gzip
+import hashlib
 import io
 from pathlib import Path
 import re
@@ -17,10 +19,27 @@ def extract(log, destination):
     start, stop = lines.index(begin) + 1, lines.index(end)
     if stop <= start:
         raise ValueError("guest result archive is empty")
-    payload = base64.b64decode(b"".join(lines[start:stop]), validate=True)
+    encoded = []
+    notices = []
+    for line in lines[start:stop]:
+        match = re.fullmatch(
+            rb"([A-Za-z0-9+/=]*)(\[\s*\d+\.\d+\] watchdog: BUG: soft lockup - "
+            rb"CPU#\d+ stuck for \d+s! \[swapper/\d+:0\])", line)
+        if match:
+            encoded.append(match[1])
+            notices.append(match[2].decode("ascii"))
+        else:
+            encoded.append(line)
+    payload = base64.b64decode(b"".join(encoded), validate=True)
+    # Read to EOF so the gzip CRC and size trailer verify the entire payload
+    # even when a kernel printk interrupted a base64 line on the serial UART.
+    with gzip.GzipFile(fileobj=io.BytesIO(payload)) as packed:
+        data = packed.read(34 * 1024 * 1024 + 1)
+    if len(data) > 34 * 1024 * 1024:
+        raise ValueError("guest tar exceeds 34 MiB")
     contents = {}
     total_size = 0
-    with tarfile.open(fileobj=io.BytesIO(payload), mode="r:gz") as archive:
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as archive:
         for entry in archive:
             if entry.isdir() and entry.name in (".", "./"):
                 continue
@@ -38,6 +57,11 @@ def extract(log, destination):
     for name, data in contents.items():
         with (destination / name).open("xb") as output:
             output.write(data)
+    if notices:
+        with (destination / "archive-recovery.txt").open("x", encoding="ascii") as output:
+            print("Removed only these interleaved console messages before decoding:", *notices,
+                  f"gzip_sha256={hashlib.sha256(payload).hexdigest()}",
+                  "gzip CRC and size verified", sep="\n", file=output)
     print(f"Collected {len(contents)} guest result files in {destination}")
 
 

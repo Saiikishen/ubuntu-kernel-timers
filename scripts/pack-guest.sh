@@ -21,7 +21,24 @@ tar --no-same-owner --exclude='dev/*' --exclude='./dev/*' -xzf "$downloads/$base
 mkdir -p "$rootfs"/{dev,proc,sys,boot} "$rootfs/opt/lab"
 cp -a "$lab/kselftest" "$rootfs/opt/kselftest"
 install -m 0755 "$project/guest/init" "$rootfs/init"
-install -m 0755 "$project/scripts/run-timers.sh" "$rootfs/opt/lab/run-timers.sh"
+if [[ ${TRACE_GUEST:-0} == nsleep || ${TRACE_GUEST:-0} == nsleep-lite ]]; then
+    python3 "$project/trace/nsleep-build.py" \
+        "$lab/src/tools/testing/selftests/timers/nsleep-lat.c" "$rootfs/opt/lab/nsleep-traced"
+    install -m 0755 "$project/trace/$TRACE_GUEST-guest.sh" "$rootfs/opt/lab/run-timers.sh"
+elif [[ ${TRACE_GUEST:-0} == 1 || ${TRACE_GUEST:-0} == upstream || ${TRACE_GUEST:-0} == delivery || ${TRACE_GUEST:-0} == delivery-program ]]; then
+    if [[ $TRACE_GUEST != 1 ]]; then
+        python3 "$project/trace/upstream-build.py" \
+            "$lab/src/tools/testing/selftests/timers/set-timer-lat.c" "$rootfs/opt/lab/upstream-timer"
+        if [[ $TRACE_GUEST == delivery* ]]; then touch "$rootfs/opt/lab/trace-delivery"; fi
+        if [[ $TRACE_GUEST == delivery-program ]]; then touch "$rootfs/opt/lab/trace-program"; fi
+    else
+        gcc -O2 -std=gnu11 -Wall -Wextra -Werror "$project/trace/periodic.c" \
+            -lrt -o "$rootfs/opt/lab/periodic"
+    fi
+    install -m 0755 "$project/trace/guest-trace.sh" "$rootfs/opt/lab/run-timers.sh"
+else
+    install -m 0755 "$project/scripts/run-timers.sh" "$rootfs/opt/lab/run-timers.sh"
+fi
 install -m 0644 "$lab/baseline/config" "$rootfs/boot/config-6.8.0-155-generic"
 echo 'Ubuntu linux-source-6.8.0 6.8.0-155.155' > "$rootfs/opt/lab/source-id"
 cpio="$lab/tools/usr/bin/cpio"

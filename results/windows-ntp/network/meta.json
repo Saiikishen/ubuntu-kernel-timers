@@ -1,0 +1,26 @@
+{
+  "start_displayed_utc": "2026-12-19T14:36:38.509416+00:00",
+  "ipv4_dns": {
+    "ntp.ubuntu.com": [
+      "185.125.190.56",
+      "185.125.190.57",
+      "185.125.190.58",
+      "91.189.91.157"
+    ],
+    "time.cloudflare.com": [
+      "162.159.200.1",
+      "162.159.200.123"
+    ],
+    "time.google.com": [
+      "216.239.35.0",
+      "216.239.35.12",
+      "216.239.35.4",
+      "216.239.35.8"
+    ]
+  },
+  "qpc": "QueryPerformanceCounter()",
+  "windows_utc": "GetSystemTimePreciseAsFileTime",
+  "rounds": 5,
+  "interval_s": 20,
+  "timeout_s": 2
+}

@@ -1,0 +1,5 @@
+Read during this capture on December 19, 2026. Windows PowerShell.
+Get-Service W32Time | Select-Object Name,Status,StartType
+W32Time  Stopped  Manual
+w32tm.exe /query /status /verbose
+The following error occurred: The service has not been started. (0x80070426)

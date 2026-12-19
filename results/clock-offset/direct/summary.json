@@ -1,0 +1,61 @@
+{
+  "trials": 9000,
+  "failed_reads": 0,
+  "valid_epochs": 3000,
+  "missing_or_all_failed_epochs": 0,
+  "first_raw_ns": 75774908153,
+  "last_raw_ns": 375683158661,
+  "first_offset_ns": 1066056648,
+  "last_offset_ns": 1800710052,
+  "min_offset_ns": -276016477,
+  "max_offset_ns": 2692301480,
+  "median_bracket_ns": 1403.0,
+  "max_bracket_ns": 4869,
+  "event_threshold_ns": 5000000,
+  "gaps_over_three_periods": 0,
+  "intervals_with_width_at_least_threshold": 0,
+  "largest_gap_ns": 109155073,
+  "events_or_gaps": 9,
+  "steady_intervals": [
+    {
+      "tick_us": 9167,
+      "freq_scaled_ppm": -2184533,
+      "intervals": 2784,
+      "elapsed_raw_ns": 278432211363,
+      "offset_rate_ms_per_s": -83.3332527239459,
+      "phc_minus_raw_rate_ms_per_s": -4.583880556607193e-05
+    },
+    {
+      "tick_us": 10000,
+      "freq_scaled_ppm": 0,
+      "intervals": 57,
+      "elapsed_raw_ns": 5692349616,
+      "offset_rate_ms_per_s": -0.0006603600013313026,
+      "phc_minus_raw_rate_ms_per_s": 0.0006647518608772677
+    },
+    {
+      "tick_us": 10000,
+      "freq_scaled_ppm": 2,
+      "intervals": 76,
+      "elapsed_raw_ns": 7589153441,
+      "offset_rate_ms_per_s": 9.987938785173918e-05,
+      "phc_minus_raw_rate_ms_per_s": -9.763934881020941e-05
+    },
+    {
+      "tick_us": 10000,
+      "freq_scaled_ppm": 3,
+      "intervals": 25,
+      "elapsed_raw_ns": 2496286140,
+      "offset_rate_ms_per_s": 0.00010255234602231938,
+      "phc_minus_raw_rate_ms_per_s": -9.614282439592443e-05
+    },
+    {
+      "tick_us": 10000,
+      "freq_scaled_ppm": 4,
+      "intervals": 32,
+      "elapsed_raw_ns": 3192819775,
+      "offset_rate_ms_per_s": 8.049311207990122e-05,
+      "phc_minus_raw_rate_ms_per_s": -8.61307619532017e-05
+    }
+  ]
+}

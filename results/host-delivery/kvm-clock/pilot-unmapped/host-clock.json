@@ -1,0 +1,33 @@
+{
+  "protocol_ok": false,
+  "ordering": "PPPPPPPPPPPPPPPABWWWWWPPPPPPPPPPPPPPPPD",
+  "counts": {
+    "P": 31,
+    "A": 1,
+    "B": 1,
+    "W": 5,
+    "D": 1
+  },
+  "expected_wake_markers": 5,
+  "ambiguous_arm_or_wake_indices": [
+    16,
+    17
+  ],
+  "max_arm_or_wake_local_queue_window_ns": 8839300,
+  "ping_bursts": [],
+  "platform": "Windows",
+  "clock": "QueryPerformanceCounter()",
+  "resolution_seconds": 1e-07,
+  "collector_started_ns": 677460852647300,
+  "connection": {
+    "connected_ns": 677465912957500,
+    "first_batch_delay_ns": 26827031200
+  },
+  "connections_closed_before_any_data": 0,
+  "endpoint": [
+    "127.0.0.1",
+    6536
+  ],
+  "mode": "connect",
+  "error": "incomplete or out-of-order marker protocol: received 15 of 16 leading calibration bytes. Check QEMU port.bin for the source-side sequence. Retain and repeat the trial."
+}
