@@ -1,0 +1,15 @@
+pair	treatment	guest	kernel	failed	median_late_ms	max_late_ms	median_host_rate	local_irq_total	local_irq_per_second_both_cpus
+01	default	baseline	6.8.0-155-generic	0	24.872	32.586	916.667	1244	10.27
+01	default	custom	6.8.12-timerlab	11	89.968	90.513	916.667	349	2.79
+02	default	baseline	6.8.0-155-generic	0	29.17	36.211	916.667	1275	10.51
+02	default	custom	6.8.12-timerlab	12	89.926	90.161	916.667	385	3.07
+03	periodic	baseline	6.8.0-155-generic	0	0.196	0.259	916.667	240240	2001.1
+03	periodic	custom	6.8.12-timerlab	0	0.135	0.308	916.667	60099	500.63
+04	default	baseline	6.8.0-155-generic	0	29.071	33.618	916.667	1176	9.67
+04	default	custom	6.8.12-timerlab	12	89.798	90.153	916.667	377	3.01
+05	periodic	baseline	6.8.0-155-generic	0	0.098	0.173	916.667	240236	2001.14
+05	periodic	custom	6.8.12-timerlab	0	0.073	0.093	916.667	60086	500.51
+06	default	baseline	6.8.0-155-generic	0	29.072	31.932	916.667	1231	10.12
+06	default	custom	6.8.12-timerlab	12	89.79	90.093	916.667	335	2.68
+07	plain	baseline	6.8.0-155-generic	1	27.636	40.586	916.667	1423	11.75
+07	plain	custom	6.8.12-timerlab	12	90.005	90.422	916.667	364	2.91

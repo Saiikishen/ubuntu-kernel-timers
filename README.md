@@ -1,8 +1,10 @@
 # TimerLab · Ubuntu kernel timer diagnostics for QEMU/KVM
 
-TimerLab investigates a practical question. When a Linux sleep test reports a late wakeup, did the delay also show up on the host? It aligns guest timer events, KVM deadlines, WSL clock adjustments and Windows timestamps, then reports which measurements agree.
+**TimerLab is a diagnostic tool for Linux timer latency.** It runs Linux kernel selftests in QEMU/KVM and checks whether a late wakeup in the guest also appears on the host. It connects guest timer events to KVM deadlines and WSL clock adjustments. Separate Windows measurements help explain why the host clock changed.
 
-## Try v1.0
+TimerLab works with the packaged Ubuntu kernel alone. For comparisons it accepts a second kernel image. The separate [ubuntu-kernel-build](https://github.com/Saiikishen/ubuntu-kernel-build) project produces the small QEMU kernel used in these experiments. Both kernels use the existing Linux timer implementation.
+
+## Try TimerLab
 
 From the checkout, with Python 3.10 or newer, run
 
@@ -20,9 +22,34 @@ For a new measurement on a prepared Windows + WSL2/KVM machine, use Windows Pyth
 python timerlab.py run
 ```
 
-This checks the lab, prepares the instrumented image, boots the stock kernel and records the guest and host together. The WSL collectors use root privileges and temporary kernel probes. The VM and build use a non-root account. Capture observes the host clocks without setting them. A fresh checkout still needs the Linux lab inputs for live work.
+This checks the lab, prepares the guest filesystem, boots the stock kernel and records the guest and host together. The WSL collectors use root privileges and temporary kernel probes. A non-root account prepares the guest and runs the VM. Capture observes the host clocks without setting them. A fresh checkout still needs the Linux lab inputs for live work.
 
-**[Setup, commands and interpretation](USAGE.md)** · [Full nine-program comparison](results/v1-comparison/README.md) · [Traced sleep test](results/v1-live/report.md) · [Investigation index](#what-the-experiments-show)
+**[Setup, commands and interpretation](USAGE.md)** · [Full nine-program comparison](results/v1-comparison/README.md) · [One-shot timer study](ONE-SHOT.md) · [Traced sleep test](results/v1-live/report.md) · [Investigation index](#what-the-experiments-show)
+
+## Why the custom kernel missed more one-shot deadlines
+
+Both kernels passed seven of nine programs in the [v1.0.0 comparison](results/v1-comparison/README.md). Inside `set-timer-lat`, the stock kernel missed the 40 ms limit on **1 of 12** one-shot timers and the custom kernel missed it on **12 of 12**. We repeated that program with both guests running side by side on the same WSL host. Every one-shot timer fired exactly once. The failures were late deliveries.
+
+| Guest setting | Paired runs | Stock failures | Custom failures |
+| --- | ---: | ---: | ---: |
+| Default idle behaviour | 5 | 1/60 | 59/60 |
+| Periodic tick during idle (`nohz=off`) | 2 | 0/24 | 0/24 |
+
+**The delay was real.** The guest and the host's raw clock agreed on all 168 pass/fail decisions. With default settings the median delay was **29.08 ms on stock** and **89.89 ms on custom**.
+
+![One-shot delays by kernel and idle setting, with the final KVM countdown plotted against observed delay](results/oneshot/oneshot.png)
+
+WSL's adjusted clock often advanced just 917 ms per second on the raw clock. In four traced pairs, the custom guest typically left KVM counting down almost a full second on that slow clock. Extra interrupts gave the stock guest more chances to reset the countdown closer to the deadline. The median final countdown was 986 ms on custom and 317 ms on stock.
+
+Even printing test output mattered. [Controls with the original binary](ONE-SHOT.md#controls-using-the-original-binary) suggest that serial power management sometimes woke the stock guest early enough to shorten the countdown. Keeping periodic ticks on reduced the worst one-shot delay to 0.308 ms, at the cost of many more interrupts. These results show a host and guest interaction on one machine. They leave open which build settings contributed and what happened in the original boots without host traces.
+
+[Full study and reproduction steps](ONE-SHOT.md) · [Boot summaries](results/oneshot/boots.tsv) · [Individual timers](results/oneshot/cases.tsv) · [Serial controls](results/oneshot/native/native-boots.tsv)
+
+The follow-up study is separate from the v1.0 replay. To verify the recorded results from the current checkout without starting a VM, run
+
+```sh
+python -B -m unittest discover -s tests -p test_oneshot.py -v
+```
 
 ## What the experiments show
 
@@ -46,7 +73,7 @@ Native Windows NTP measurements then found Windows about 2.68 seconds behind mul
 
 ### Fresh checkout of v1.0.0
 
-Both kernels completed all nine programs. Each passed seven and failed `nsleep-lat` and `set-timer-lat`. The same program verdicts hid a difference in one-shot timer latency. One of 12 cases reached the 40 ms limit on the stock kernel and all 12 did on the custom build. A single pair of boots cannot isolate the effect of the kernel configuration. [Full results and verification](results/v1-comparison/README.md)
+Both kernels completed all nine programs. Each passed seven and failed `nsleep-lat` and `set-timer-lat`. The difference in one-shot latency prompted the [paired experiments](ONE-SHOT.md). [Full results and verification](results/v1-comparison/README.md)
 
 ### Original comparison
 
@@ -61,6 +88,7 @@ For example, `nsleep-lat` reported an average excess of **56.2 ms** on a relativ
 | Kernel release | `6.8.0-155-generic` | `6.8.12-timerlab` |
 | Configured timer tick (`CONFIG_HZ`) | 1,000 Hz | 250 Hz |
 | Configured preemption | Voluntary, with dynamic preemption enabled | No forced preemption (`PREEMPT_NONE`) |
+| Power management (`CONFIG_PM`) | Enabled | Disabled |
 | High-resolution timers and POSIX timers | Enabled | Enabled |
 
 Both kernels come from the same Ubuntu source package version. The packaged kernel uses Ubuntu's ABI release naming. The local build uses the version in the source Makefile and the lab's suffix. Several configuration options change together, so this comparison cannot attribute a timing difference to the tick rate alone.
@@ -84,18 +112,22 @@ sudo -u "$(id -un)" -g kvm -- env HOME="$HOME" ACCEL=kvm \
     bash scripts/boot.sh baseline "$run_dir/baseline"
 ```
 
-Build the custom kernel, then change only the kernel image for the second boot.
+### Compare a second kernel
+
+Use an existing compatible x86-64 `bzImage` or follow the [standalone builder instructions](https://github.com/Saiikishen/ubuntu-kernel-build#readme). The example below points to the builder's output. Change only the kernel image and keep the guest filesystem and QEMU settings fixed.
 
 ```bash
-JOBS=8 bash scripts/build-kernel.sh
-sudo -u "$(id -un)" -g kvm -- env HOME="$HOME" ACCEL=kvm \
+image="$HOME/ubuntu-kernel-build-output/bzImage"
+sudo -u "$(id -un)" -g kvm -- env HOME="$HOME" ACCEL=kvm CUSTOM_KERNEL="$image" \
     bash scripts/boot.sh custom "$run_dir/custom"
 python3 scripts/compare.py "$run_dir/baseline" "$run_dir/custom" \
     > "$run_dir/comparison.md"
 cat "$run_dir/comparison.md"
 ```
 
-If your account already has read/write access to `/dev/kvm`, use `ACCEL=kvm bash scripts/boot.sh …` directly. If KVM is unavailable, set `ACCEL=tcg` for **both** runs and omit sudo. Software emulation changes timer behavior. Each invocation needs a new result directory so previous captures survive reruns.
+If your account already has read/write access to `/dev/kvm`, omit the `sudo` prefix and keep the environment assignments. If KVM is unavailable, set `ACCEL=tcg` for **both** runs and omit sudo. Software emulation changes timer behavior. Each invocation needs a new result directory so previous captures survive reruns.
+
+For an automated comparison from PowerShell, pass the absolute WSL image path to `python timerlab.py run --compare --custom-kernel /path/to/bzImage`. See [image selection and defaults](USAGE.md#select-a-comparison-kernel).
 
 ## Read the evidence
 
@@ -112,4 +144,4 @@ To trace a sleep-latency result yourself, open `~/ubuntu-kernel-timers-lab/src/t
 
 - [Linux kernel selftests](https://docs.kernel.org/dev-tools/kselftest.html)
 - [Ubuntu Base images and checksums](https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/)
-- [Ubuntu kernel build documentation](https://ubuntu.com/kernel/docs/how-to/develop-customise/build-kernel/)
+- [Separate Ubuntu kernel builder for QEMU](https://github.com/Saiikishen/ubuntu-kernel-build)

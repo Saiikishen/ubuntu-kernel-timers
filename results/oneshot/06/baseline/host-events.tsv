@@ -1,0 +1,8 @@
+event	scope
+kvm/kvm_inj_virq	lab vCPU execution contexts
+kvm/kvm_hv_timer_state	lab vCPU execution contexts
+kvm/kvm_pio	lab vCPU marker port COM2
+kvm/kvm_apic	lab vCPU LAPIC timer registers
+kvm/kvm_msr	lab vCPU TSC deadline and x2APIC timer register writes
+timer/hrtimer_start	KVM module timer armed by a lab vCPU thread
+timer/hrtimer_expire_entry	KVM module timers, retained only for tokens armed by a lab vCPU

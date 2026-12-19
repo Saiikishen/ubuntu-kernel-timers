@@ -1,0 +1,117 @@
+timerlab: Linux 6.8.12-timerlab x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+TAP version 13
+1..1
+# timeout set to 0
+# selftests: timers: set-timer-lat
+# Setting timers for every 1 seconds
+# CLOCK_REALTIME         ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_REALTIME         ABSTIME PERIODIC max latency:   90486227 ns : [FAILED]
+# CLOCK_REALTIME         RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_REALTIME         RELTIME PERIODIC max latency:   88262331 ns : [FAILED]
+# CLOCK_REALTIME         ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_REALTIME         ABSTIME ONE-SHOT max latency:   87867530 ns : [FAILED]
+# CLOCK_REALTIME         ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_REALTIME         RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_REALTIME         RELTIME ONE-SHOT max latency:   50862752 ns : [FAILED]
+# CLOCK_REALTIME         RELTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_MONOTONIC        ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_MONOTONIC        ABSTIME PERIODIC max latency:   87328455 ns : [FAILED]
+# CLOCK_MONOTONIC        RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_MONOTONIC        RELTIME PERIODIC max latency:   87497602 ns : [FAILED]
+# CLOCK_MONOTONIC        ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_MONOTONIC        ABSTIME ONE-SHOT max latency:   90262506 ns : [FAILED]
+# CLOCK_MONOTONIC        ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_MONOTONIC        RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_MONOTONIC        RELTIME ONE-SHOT max latency:   87223089 ns : [FAILED]
+# CLOCK_MONOTONIC        RELTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_BOOTTIME         ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME         ABSTIME PERIODIC max latency:   87379242 ns : [FAILED]
+# CLOCK_BOOTTIME         RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME         RELTIME PERIODIC max latency:   87979606 ns : [FAILED]
+# CLOCK_BOOTTIME         ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME         ABSTIME ONE-SHOT max latency:   88759437 ns : [FAILED]
+# CLOCK_BOOTTIME         ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_BOOTTIME         RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME         RELTIME ONE-SHOT max latency:   87184737 ns : [FAILED]
+# CLOCK_BOOTTIME         RELTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_REALTIME_ALARM   ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_REALTIME_ALARM   ABSTIME PERIODIC max latency:   88808883 ns : [FAILED]
+# CLOCK_REALTIME_ALARM   RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_REALTIME_ALARM   RELTIME PERIODIC max latency:   88189244 ns : [FAILED]
+# CLOCK_REALTIME_ALARM   ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_REALTIME_ALARM   ABSTIME ONE-SHOT max latency:   88340696 ns : [FAILED]
+# CLOCK_REALTIME_ALARM   ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_REALTIME_ALARM   RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_REALTIME_ALARM   RELTIME ONE-SHOT max latency:   87329792 ns : [FAILED]
+# CLOCK_REALTIME_ALARM   RELTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_BOOTTIME_ALARM   ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME_ALARM   ABSTIME PERIODIC max latency:   87559866 ns : [FAILED]
+# CLOCK_BOOTTIME_ALARM   RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME_ALARM   RELTIME PERIODIC max latency:   88087504 ns : [FAILED]
+# CLOCK_BOOTTIME_ALARM   ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME_ALARM   ABSTIME ONE-SHOT max latency:   87698024 ns : [FAILED]
+# CLOCK_BOOTTIME_ALARM   ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_BOOTTIME_ALARM   RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME_ALARM   RELTIME ONE-SHOT max latency:   86974887 ns : [FAILED]
+# CLOCK_BOOTTIME_ALARM   RELTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_TAI              ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_TAI              ABSTIME PERIODIC max latency:   87511268 ns : [FAILED]
+# CLOCK_TAI              RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_TAI              RELTIME PERIODIC max latency:   87672600 ns : [FAILED]
+# CLOCK_TAI              ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_TAI              ABSTIME ONE-SHOT max latency:   88539739 ns : [FAILED]
+# CLOCK_TAI              ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_TAI              RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_TAI              RELTIME ONE-SHOT max latency:   86832022 ns : [FAILED]
+# CLOCK_TAI              RELTIME ONE-SHOT count:                   1 : [OK]
+# # Totals: pass:0 fail:0 xfail:0 xpass:0 skip:0 error:0
+not ok 1 selftests: timers: set-timer-lat # exit=1
+TIMERLAB_RESULT_BEGIN
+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
+P9hHtakAUAAA
+TIMERLAB_RESULT_END
+timerlab: guest shutting down (status 0)
+sysrq: Resetting

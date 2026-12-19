@@ -1,0 +1,82 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 70/70   #P:16
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+         python3-41655   [008] .....  1026.366479: tracing_mark_write: TICK_CAPTURE_BEGIN
+         chronyd-256     [000] d..1.  1028.274197: request: modes=16386 tick_us=9924 freq_scaled_ppm=-1247626
+         chronyd-256     [000] d..1.  1028.274200: apply: tick_us=9924
+         chronyd-256     [000] d..1.  1028.274206: request: modes=16386 tick_us=9167 freq_scaled_ppm=-2179842
+         chronyd-256     [000] d..1.  1028.274206: apply: tick_us=9167
+         chronyd-256     [000] d..1.  1037.009190: request: modes=16386 tick_us=9928 freq_scaled_ppm=-2400016
+         chronyd-256     [000] d..1.  1037.009193: apply: tick_us=9928
+         chronyd-256     [000] d..1.  1037.009199: request: modes=16386 tick_us=9167 freq_scaled_ppm=-2179842
+         chronyd-256     [000] d..1.  1037.009200: apply: tick_us=9167
+         chronyd-256     [000] d..1.  1045.744628: request: modes=16386 tick_us=9945 freq_scaled_ppm=580579
+         chronyd-256     [000] d..1.  1045.744631: apply: tick_us=9945
+         chronyd-256     [000] d..1.  1045.744636: request: modes=16386 tick_us=9171 freq_scaled_ppm=2389778
+         chronyd-256     [000] d..1.  1045.744637: apply: tick_us=9171
+ systemd-timesyn-41002   [011] d..1.  1047.141380: apply: tick_us=9171
+         chronyd-256     [000] d..1.  1053.608244: request: modes=16386 tick_us=10000 freq_scaled_ppm=5120
+         chronyd-256     [000] d..1.  1053.608247: apply: tick_us=10000
+         chronyd-256     [000] d..1.  1054.404308: request: modes=16386 tick_us=10000 freq_scaled_ppm=5120
+         chronyd-256     [000] d..1.  1054.404310: apply: tick_us=10000
+         chronyd-256     [000] d..1.  1054.404315: request: modes=16386 tick_us=9383 freq_scaled_ppm=104407
+         chronyd-256     [000] d..1.  1054.404316: apply: tick_us=9383
+         chronyd-256     [000] d..1.  1062.938406: request: modes=16386 tick_us=9884 freq_scaled_ppm=-408499
+         chronyd-256     [000] d..1.  1062.938409: apply: tick_us=9884
+         chronyd-256     [000] d..1.  1062.938417: request: modes=16386 tick_us=9167 freq_scaled_ppm=-2179842
+         chronyd-256     [000] d..1.  1062.938418: apply: tick_us=9167
+         chronyd-256     [000] d..1.  1071.673752: request: modes=16386 tick_us=9848 freq_scaled_ppm=-76912
+         chronyd-256     [000] d..1.  1071.673756: apply: tick_us=9848
+         chronyd-256     [000] d..1.  1071.673767: request: modes=16386 tick_us=9167 freq_scaled_ppm=-2179842
+         chronyd-256     [000] d..1.  1071.673768: apply: tick_us=9167
+         chronyd-256     [000] d..1.  1080.410686: request: modes=16386 tick_us=9859 freq_scaled_ppm=766864
+         chronyd-256     [000] d..1.  1080.410689: apply: tick_us=9859
+         chronyd-256     [000] d..1.  1080.410699: request: modes=16386 tick_us=9167 freq_scaled_ppm=-2179842
+         chronyd-256     [000] d..1.  1080.410699: apply: tick_us=9167
+ systemd-timesyn-41002   [011] d..1.  1082.132114: apply: tick_us=9167
+         chronyd-256     [000] d..1.  1089.146915: request: modes=16386 tick_us=9996 freq_scaled_ppm=-3095862
+         chronyd-256     [000] d..1.  1089.146917: apply: tick_us=9996
+         chronyd-256     [000] d..1.  1089.146923: request: modes=16386 tick_us=9167 freq_scaled_ppm=-2179842
+         chronyd-256     [000] d..1.  1089.146923: apply: tick_us=9167
+         chronyd-256     [000] d..1.  1097.883248: request: modes=16386 tick_us=9860 freq_scaled_ppm=-2386247
+         chronyd-256     [000] d..1.  1097.883250: apply: tick_us=9860
+         chronyd-256     [000] d..1.  1097.883254: request: modes=16386 tick_us=9167 freq_scaled_ppm=-2179842
+         chronyd-256     [000] d..1.  1097.883254: apply: tick_us=9167
+         chronyd-256     [000] d..1.  1106.619917: request: modes=16386 tick_us=9729 freq_scaled_ppm=-2692458
+         chronyd-256     [000] d..1.  1106.619920: apply: tick_us=9729
+         chronyd-256     [000] d..1.  1106.619929: request: modes=16386 tick_us=9167 freq_scaled_ppm=-2179842
+         chronyd-256     [000] d..1.  1106.619930: apply: tick_us=9167
+         chronyd-256     [000] d..1.  1115.356372: request: modes=16386 tick_us=9736 freq_scaled_ppm=-1788501
+         chronyd-256     [000] d..1.  1115.356375: apply: tick_us=9736
+         chronyd-256     [000] d..1.  1115.356383: request: modes=16386 tick_us=9167 freq_scaled_ppm=-2179842
+         chronyd-256     [000] d..1.  1115.356383: apply: tick_us=9167
+ systemd-timesyn-41002   [011] d..1.  1117.607896: apply: tick_us=9167
+         chronyd-256     [000] d..1.  1124.093341: request: modes=16386 tick_us=9996 freq_scaled_ppm=904472
+         chronyd-256     [000] d..1.  1124.093344: apply: tick_us=9996
+         chronyd-256     [000] d..1.  1124.093354: request: modes=16386 tick_us=9167 freq_scaled_ppm=-2179842
+         chronyd-256     [000] d..1.  1124.093354: apply: tick_us=9167
+         chronyd-256     [000] d..1.  1132.829684: request: modes=16386 tick_us=9931 freq_scaled_ppm=-2982617
+         chronyd-256     [000] d..1.  1132.829686: apply: tick_us=9931
+         chronyd-256     [000] d..1.  1132.829694: request: modes=16386 tick_us=9167 freq_scaled_ppm=-2179842
+         chronyd-256     [000] d..1.  1132.829694: apply: tick_us=9167
+         chronyd-256     [000] d..1.  1141.566586: request: modes=16386 tick_us=9928 freq_scaled_ppm=1840435
+         chronyd-256     [000] d..1.  1141.566589: apply: tick_us=9928
+         chronyd-256     [000] d..1.  1141.566597: request: modes=16386 tick_us=9167 freq_scaled_ppm=-2179842
+         chronyd-256     [000] d..1.  1141.566598: apply: tick_us=9167
+         chronyd-256     [000] d..1.  1150.303033: request: modes=16386 tick_us=9949 freq_scaled_ppm=-289595
+         chronyd-256     [000] d..1.  1150.303036: apply: tick_us=9949
+         chronyd-256     [000] d..1.  1150.303044: request: modes=16386 tick_us=9167 freq_scaled_ppm=-2179842
+         chronyd-256     [000] d..1.  1150.303045: apply: tick_us=9167
+ systemd-timesyn-41002   [011] d..1.  1152.980756: apply: tick_us=9167
+         chronyd-256     [006] d..1.  1157.839512: request: modes=16386 tick_us=10000 freq_scaled_ppm=5120
+         chronyd-256     [006] d..1.  1157.839514: apply: tick_us=10000
+         python3-41655   [003] .....  1157.964935: tracing_mark_write: TICK_CAPTURE_END

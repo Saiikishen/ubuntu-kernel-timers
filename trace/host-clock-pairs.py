@@ -12,7 +12,10 @@ if __name__ == "__main__":
     parser.add_argument("boot_pid", type=int)
     parser.add_argument("output")
     parser.add_argument("--without-timex", action="store_true", help="capture only the two host clocks")
+    parser.add_argument("--interval", type=float, default=0.1, help="seconds between samples")
     args = parser.parse_args()
+    if not 0.005 <= args.interval <= 1:
+        parser.error("choose an interval between 0.005 and 1 seconds")
     read_timex = None if args.without_timex else import_module("host-time").read_timex
     with open(args.output, "x", encoding="ascii", newline="", buffering=1) as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
@@ -31,4 +34,4 @@ if __name__ == "__main__":
             writer.writerow(values)
             if not os.path.exists(f"/proc/{args.boot_pid}"):
                 break
-            time.sleep(0.1)
+            time.sleep(args.interval)

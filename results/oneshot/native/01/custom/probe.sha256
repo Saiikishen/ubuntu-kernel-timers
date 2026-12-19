@@ -1,0 +1,3 @@
+5edf1f6b96dc56f01184b21b5fb1bccb91a7f5069008b18d92752e647cd15c0e  timers/set-timer-lat
+aa5b952c4262d479c6ceec36513ad520d716006a60de6966c8d63faedcb3aaf6  kselftest/runner.sh
+da7dae95f7a95d848afc6967551ce0afd792f05b500f667b6e5c8267b395d244  run_kselftest.sh

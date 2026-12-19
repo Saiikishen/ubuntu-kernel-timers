@@ -1,0 +1,9 @@
+raw_syscalls/sys_enter
+signal/signal_generate
+timer/hrtimer_start
+timer/hrtimer_expire_entry
+timer/timer_expire_entry
+timer/timer_expire_exit
+irq_vectors/local_timer_entry
+irq_vectors/local_timer_exit
+workqueue/workqueue_queue_work

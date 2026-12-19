@@ -1,4 +1,4 @@
-# TimerLab v1.0
+# TimerLab usage
 
 ## Reproduce a result without a VM
 
@@ -32,7 +32,7 @@ On a new machine, prepare the Linux inputs once in Ubuntu from the mounted check
 bash scripts/prepare.sh
 ```
 
-For the optional stock and custom comparison, also run `bash scripts/pack-guest.sh` and `bash scripts/build-kernel.sh` in WSL. An existing lab can be reused across clean checkouts. From **PowerShell**, one command runs the measured experiment.
+The default measurement uses only Ubuntu's packaged kernel. An existing lab can be reused across clean checkouts. From **PowerShell**, one command runs the measured experiment.
 
 ```powershell
 python timerlab.py run
@@ -46,12 +46,26 @@ python timerlab.py run
 | Live option | Purpose |
 | --- | --- |
 | `--compare` | First boot the stock and custom kernels with the same uninstrumented guest, run both nine-program suites and generate `comparison.md`. The subsequent traced boot uses the stock kernel. Allow roughly 20 additional minutes on the original machine. |
+| `--custom-kernel /absolute/path/to/bzImage` | Select a prebuilt comparison kernel in WSL. Requires `--compare`. Available on the current main branch after v1.0.0. |
 | `--minimal` | Keep guest, KVM and Windows marker capture, skipping separate WSL tick writer, Hyper-V, Windows wall-clock and NTP observers. |
 | `--distro Ubuntu --linux-user USER` | Override the default distribution and its Linux login. |
 | `--lab-dir /absolute/path` | Override the default Linux lab at `~/ubuntu-kernel-timers-lab`. |
 | `--qemu-bin /absolute/path` | Override the QEMU binary. The launcher tries the local build at `~/qemu-dev/build/qemu-system-x86_64`, then the WSL system path. |
 
 The same configuration options work with `doctor`. Use a new path inside the checkout for live `--output`. Avoid overlapping live sessions so the VMs do not compete for CPU time.
+
+### Select a comparison kernel
+
+For `--compare`, run `bash scripts/pack-guest.sh` once from the TimerLab checkout in Ubuntu. Supply a trusted x86-64 image with support for the lab's gzip initramfs, serial console, timers and `/proc/config.gz`. The [separate kernel builder](https://github.com/Saiikishen/ubuntu-kernel-build) produces a compatible image. TimerLab records the SHA-256 of the image it boots.
+
+From PowerShell, substitute the absolute Linux path in both commands.
+
+```powershell
+python timerlab.py doctor --compare --custom-kernel /home/USER/ubuntu-kernel-build-output/bzImage
+python timerlab.py run --compare --custom-kernel /home/USER/ubuntu-kernel-build-output/bzImage
+```
+
+For direct Bash launchers, use `CUSTOM_KERNEL` instead. An explicit missing or unreadable image fails the check. With no override, TimerLab first looks for the original lab image at `$LAB_DIR/kbuild/arch/x86/boot/bzImage` (default lab `~/ubuntu-kernel-timers-lab`), then checks `~/ubuntu-kernel-build-output/bzImage`. The archived comparisons keep their original image hashes.
 
 ### Host requirements and scope
 
@@ -67,4 +81,4 @@ If a monitor is unavailable, inspect the named log and retry with `--minimal`. I
 - The test checks the mean excess of ten sleeps against a strict 40 ms bound. Clock verdicts include all attempted lengths. The reconstruction table covers one-second groups only. A failing relative group can stop a clock before its absolute group runs.
 - A host timer match and a uniquely attributed interrupt are different measurements. The reconstruction uses matched host deadlines, guest timing and measured test overhead. Only groups with all ten final timers count toward agreement. This is a consistency check on the same trace.
 - The external check compares the WSL RAW lower bound and Windows receipt mean with 40 ms. Transport and instrumentation add uncertainty. Tick writes may reapply an existing setting. A quiet, complete interval reports zero events. Missing boundaries, lost events or incompatible boot IDs invalidate a trace.
-- Each study has a deeper guide covering [repeat runs](REPEATS.md), [guest wakeups](TRACING.md), [KVM delivery](HOST-DELIVERY.md), [tick adjustments](TICK-NSLEEP.md), [clock offsets](CLOCK-OFFSET.md) and [Windows history](WINDOWS-NTP.md).
+- Each study has a deeper guide covering [repeat runs](REPEATS.md), [guest wakeups](TRACING.md), [KVM delivery](HOST-DELIVERY.md), [tick adjustments](TICK-NSLEEP.md), [clock offsets](CLOCK-OFFSET.md), [Windows history](WINDOWS-NTP.md) and [one-shot timer controls](ONE-SHOT.md).

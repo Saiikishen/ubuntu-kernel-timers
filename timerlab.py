@@ -28,6 +28,7 @@ def parser():
     for command in (run, doctor):
         command.add_argument("--minimal", action="store_true", help="skip external WSL clock monitors")
         command.add_argument("--compare", action="store_true", help="also include stock and custom timer suite boots")
+        command.add_argument("--custom-kernel", help="absolute Linux path to the second kernel image for --compare")
         command.add_argument("--distro", help="WSL distribution (default: WSL default)")
         command.add_argument("--linux-user", help="non-root WSL user (default: distribution login)")
         command.add_argument("--lab-dir", help="absolute Linux path to prepared images")
@@ -41,6 +42,11 @@ def parser():
 def main():
     cli = parser()
     args = cli.parse_args(sys.argv[1:] or ["replay"])
+    if args.action in ("run", "doctor") and args.custom_kernel is not None:
+        if not args.compare or getattr(args, "offline", False):
+            cli.error("--custom-kernel requires a live --compare")
+        if not args.custom_kernel.startswith("/"):
+            cli.error("--custom-kernel requires an absolute Linux path")
     if args.action == "report":
         path = args.directory / ("report.json" if args.json else "report.md")
         print(path.read_text(encoding="utf-8"), end="")

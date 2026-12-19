@@ -20,6 +20,8 @@ def launcher(args, kind, target):
     options = []
     if kind == "doctor" and args.compare:
         options.append("--require-pair")
+    if kind in ("doctor", "custom") and args.custom_kernel:
+        options.extend(["--custom-kernel", args.custom_kernel])
     for name in ("distro", "linux_user", "lab_dir", "qemu_bin"):
         value = getattr(args, name)
         if value:

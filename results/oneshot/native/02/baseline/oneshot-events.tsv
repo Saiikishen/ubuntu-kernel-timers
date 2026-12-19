@@ -1,0 +1,976 @@
+shot	cpu	ns	since_syscall_ns	phase	event	function
+1	0	15033091000	227000	before	local_timer_entry	
+1	0	15033092000	228000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+1	0	15033101000	237000	before	local_timer_exit	
+1	0	15033102000	238000	before	timer_expire_entry	tcp_orphan_update
+1	0	15033105000	241000	before	timer_expire_entry	delayed_work_timer_fn
+1	0	15033109000	245000	before	workqueue_queue_work	flush_memcg_stats_dwork
+1	0	15033200000	336000	before	workqueue_queue_work	pm_runtime_work
+1	0	15035532000	2668000	before	local_timer_entry	
+1	0	15035533000	2669000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+1	0	15035544000	2680000	before	local_timer_exit	
+1	0	15039341000	6477000	before	local_timer_entry	
+1	0	15039344000	6480000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+1	0	15039370000	6506000	before	local_timer_exit	
+1	0	15045030000	12166000	before	local_timer_entry	
+1	0	15045031000	12167000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+1	0	15045044000	12180000	before	local_timer_exit	
+1	0	15048035000	15171000	before	local_timer_entry	
+1	0	15048037000	15173000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+1	0	15048059000	15195000	before	local_timer_exit	
+1	0	15048062000	15198000	before	timer_expire_entry	process_timeout
+1	0	15049457000	16593000	before	local_timer_entry	
+1	0	15049458000	16594000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+1	0	15049469000	16605000	before	local_timer_exit	
+1	0	15050055000	17191000	before	local_timer_entry	
+1	0	15050056000	17192000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+1	0	15050064000	17200000	before	local_timer_exit	
+1	0	15051097000	18233000	before	local_timer_entry	
+1	0	15051098000	18234000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+1	0	15051105000	18241000	before	local_timer_exit	
+1	0	15052107000	19243000	before	local_timer_entry	
+1	0	15052108000	19244000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+1	0	15052119000	19255000	before	local_timer_exit	
+1	0	15604077000	571213000	before	local_timer_entry	
+1	0	15604082000	571218000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+1	0	15604089000	571225000	before	hrtimer_expire_entry	pm_suspend_timer_fn
+1	0	15604094000	571230000	before	workqueue_queue_work	pm_runtime_work
+1	0	15604119000	571255000	before	local_timer_exit	
+1	0	15604122000	571258000	before	timer_expire_entry	process_timeout
+1	0	15604158000	571294000	before	timer_expire_entry	tcp_orphan_update
+1	0	15604187000	571323000	before	workqueue_queue_work	pm_runtime_work
+1	0	15605127000	572263000	before	local_timer_entry	
+1	0	15605128000	572264000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+1	0	15605139000	572275000	before	local_timer_exit	
+1	0	16034241000	1001377000	final_irq	local_timer_entry	
+1	0	16034254000	1001390000	final_irq	hrtimer_expire_entry	tick_nohz_highres_handler
+1	0	16034270000	1001406000	final_irq	hrtimer_expire_entry	posix_timer_fn
+2	0	20125040000	271000	before	local_timer_entry	
+2	0	20125042000	273000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20125064000	295000	before	local_timer_exit	
+2	0	20126166000	1397000	before	local_timer_entry	
+2	0	20126168000	1399000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20126190000	1421000	before	local_timer_exit	
+2	0	20127106000	2337000	before	local_timer_entry	
+2	0	20127107000	2338000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20127128000	2359000	before	local_timer_exit	
+2	0	20128128000	3359000	before	local_timer_entry	
+2	0	20128129000	3360000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20128141000	3372000	before	local_timer_exit	
+2	0	20129120000	4351000	before	local_timer_entry	
+2	0	20129121000	4352000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20129135000	4366000	before	local_timer_exit	
+2	0	20129136000	4367000	before	timer_expire_entry	process_timeout
+2	0	20130133000	5364000	before	local_timer_entry	
+2	0	20130134000	5365000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20130144000	5375000	before	local_timer_exit	
+2	0	20131106000	6337000	before	local_timer_entry	
+2	0	20131107000	6338000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20131118000	6349000	before	local_timer_exit	
+2	0	20132101000	7332000	before	local_timer_entry	
+2	0	20132102000	7333000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20132113000	7344000	before	local_timer_exit	
+2	0	20133144000	8375000	before	local_timer_entry	
+2	0	20133145000	8376000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20133160000	8391000	before	local_timer_exit	
+2	0	20133161000	8392000	before	timer_expire_entry	process_timeout
+2	0	20134103000	9334000	before	local_timer_entry	
+2	0	20134105000	9336000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20134123000	9354000	before	local_timer_exit	
+2	0	20135164000	10395000	before	local_timer_entry	
+2	0	20135166000	10397000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20135196000	10427000	before	local_timer_exit	
+2	0	20136138000	11369000	before	local_timer_entry	
+2	0	20136139000	11370000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20136158000	11389000	before	local_timer_exit	
+2	0	20137115000	12346000	before	local_timer_entry	
+2	0	20137117000	12348000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20137130000	12361000	before	local_timer_exit	
+2	0	20137131000	12362000	before	timer_expire_entry	process_timeout
+2	0	20138113000	13344000	before	local_timer_entry	
+2	0	20138114000	13345000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20138126000	13357000	before	local_timer_exit	
+2	0	20139106000	14337000	before	local_timer_entry	
+2	0	20139106000	14337000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20139138000	14369000	before	local_timer_exit	
+2	0	20140104000	15335000	before	local_timer_entry	
+2	0	20140105000	15336000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20140115000	15346000	before	local_timer_exit	
+2	0	20463044000	338275000	before	local_timer_entry	
+2	0	20463045000	338276000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+2	0	20463060000	338291000	before	local_timer_exit	
+2	0	20463061000	338292000	before	timer_expire_entry	tcp_orphan_update
+2	0	21185051000	1060282000	final_irq	local_timer_entry	
+2	0	21185074000	1060305000	final_irq	hrtimer_expire_entry	posix_timer_fn
+3	0	35247049000	504000	before	workqueue_queue_work	pm_runtime_work
+3	0	35247132000	587000	before	local_timer_entry	
+3	0	35247134000	589000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35247159000	614000	before	local_timer_exit	
+3	0	35249449000	2904000	before	local_timer_entry	
+3	0	35249450000	2905000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35249461000	2916000	before	local_timer_exit	
+3	0	35250087000	3542000	before	local_timer_entry	
+3	0	35250087000	3542000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35250097000	3552000	before	local_timer_exit	
+3	0	35251117000	4572000	before	local_timer_entry	
+3	0	35251117000	4572000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35251128000	4583000	before	local_timer_exit	
+3	0	35252105000	5560000	before	local_timer_entry	
+3	0	35252106000	5561000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35252117000	5572000	before	local_timer_exit	
+3	0	35253134000	6589000	before	local_timer_entry	
+3	0	35253135000	6590000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35253146000	6601000	before	local_timer_exit	
+3	0	35253146000	6601000	before	timer_expire_entry	process_timeout
+3	0	35254159000	7614000	before	local_timer_entry	
+3	0	35254161000	7616000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35254184000	7639000	before	local_timer_exit	
+3	0	35255128000	8583000	before	local_timer_entry	
+3	0	35255130000	8585000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35255152000	8607000	before	local_timer_exit	
+3	0	35256093000	9548000	before	local_timer_entry	
+3	0	35256093000	9548000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35256102000	9557000	before	local_timer_exit	
+3	0	35257111000	10566000	before	local_timer_entry	
+3	0	35257112000	10567000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35257124000	10579000	before	local_timer_exit	
+3	0	35257125000	10580000	before	timer_expire_entry	process_timeout
+3	0	35258134000	11589000	before	local_timer_entry	
+3	0	35258135000	11590000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35258155000	11610000	before	local_timer_exit	
+3	0	35259174000	12629000	before	local_timer_entry	
+3	0	35259176000	12631000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35259208000	12663000	before	local_timer_exit	
+3	0	35260138000	13593000	before	local_timer_entry	
+3	0	35260139000	13594000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35260154000	13609000	before	local_timer_exit	
+3	0	35261120000	14575000	before	local_timer_entry	
+3	0	35261121000	14576000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35261140000	14595000	before	local_timer_exit	
+3	0	35261142000	14597000	before	timer_expire_entry	process_timeout
+3	0	35262111000	15566000	before	local_timer_entry	
+3	0	35262111000	15566000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35262122000	15577000	before	local_timer_exit	
+3	0	35263109000	16564000	before	local_timer_entry	
+3	0	35263110000	16565000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35263120000	16575000	before	local_timer_exit	
+3	0	35264127000	17582000	before	local_timer_entry	
+3	0	35264128000	17583000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35264147000	17602000	before	local_timer_exit	
+3	0	35265093000	18548000	before	local_timer_entry	
+3	0	35265094000	18549000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35265103000	18558000	before	local_timer_exit	
+3	0	35265103000	18558000	before	timer_expire_entry	process_timeout
+3	0	35266130000	19585000	before	local_timer_entry	
+3	0	35266134000	19589000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35266153000	19608000	before	local_timer_exit	
+3	0	35267106000	20561000	before	local_timer_entry	
+3	0	35267107000	20562000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35267117000	20572000	before	local_timer_exit	
+3	0	35268114000	21569000	before	local_timer_entry	
+3	0	35268115000	21570000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35268134000	21589000	before	local_timer_exit	
+3	0	35269106000	22561000	before	local_timer_entry	
+3	0	35269107000	22562000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35269118000	22573000	before	local_timer_exit	
+3	0	35269118000	22573000	before	timer_expire_entry	process_timeout
+3	0	35270150000	23605000	before	local_timer_entry	
+3	0	35270151000	23606000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35270166000	23621000	before	local_timer_exit	
+3	0	35271130000	24585000	before	local_timer_entry	
+3	0	35271131000	24586000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35271144000	24599000	before	local_timer_exit	
+3	0	35272109000	25564000	before	local_timer_entry	
+3	0	35272110000	25565000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35272120000	25575000	before	local_timer_exit	
+3	0	35273111000	26566000	before	local_timer_entry	
+3	0	35273112000	26567000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35273123000	26578000	before	local_timer_exit	
+3	0	35273125000	26580000	before	timer_expire_entry	process_timeout
+3	0	35274116000	27571000	before	local_timer_entry	
+3	0	35274117000	27572000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35274130000	27585000	before	local_timer_exit	
+3	0	35275126000	28581000	before	local_timer_entry	
+3	0	35275128000	28583000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35275150000	28605000	before	local_timer_exit	
+3	0	35276141000	29596000	before	local_timer_entry	
+3	0	35276142000	29597000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35276190000	29645000	before	local_timer_exit	
+3	0	35277096000	30551000	before	local_timer_entry	
+3	0	35277097000	30552000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35277108000	30563000	before	local_timer_exit	
+3	0	35539955000	293410000	before	local_timer_entry	
+3	0	35539959000	293414000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35539977000	293432000	before	local_timer_exit	
+3	0	35539979000	293434000	before	timer_expire_entry	process_timeout
+3	0	35539989000	293444000	before	timer_expire_entry	tcp_orphan_update
+3	0	35540013000	293468000	before	local_timer_entry	
+3	0	35540013000	293468000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35540049000	293504000	before	local_timer_exit	
+3	0	35541105000	294560000	before	local_timer_entry	
+3	0	35541106000	294561000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35541118000	294573000	before	local_timer_exit	
+3	0	35905190000	658645000	before	local_timer_entry	
+3	0	35905214000	658669000	before	hrtimer_expire_entry	pm_suspend_timer_fn
+3	0	35905249000	658704000	before	workqueue_queue_work	pm_runtime_work
+3	0	35905291000	658746000	before	local_timer_exit	
+3	0	35905334000	658789000	before	workqueue_queue_work	pm_runtime_work
+3	0	35906095000	659550000	before	local_timer_entry	
+3	0	35906096000	659551000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	35906110000	659565000	before	local_timer_exit	
+3	0	35906111000	659566000	before	timer_expire_entry	tcp_orphan_update
+3	0	36041348000	794803000	before	local_timer_entry	
+3	0	36041353000	794808000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	36041381000	794836000	before	local_timer_exit	
+3	0	36041384000	794839000	before	timer_expire_entry	delayed_work_timer_fn
+3	0	36041386000	794841000	before	workqueue_queue_work	psi_avgs_work
+3	0	36041398000	794853000	before	timer_expire_entry	tcp_orphan_update
+3	0	36042093000	795548000	before	local_timer_entry	
+3	0	36042094000	795549000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	36042113000	795568000	before	local_timer_exit	
+3	0	36046410000	799865000	before	local_timer_entry	
+3	0	36046412000	799867000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	36046432000	799887000	before	local_timer_exit	
+3	0	36046433000	799888000	before	timer_expire_entry	process_timeout
+3	0	36047069000	800524000	before	local_timer_entry	
+3	0	36047070000	800525000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	36047079000	800534000	before	local_timer_exit	
+3	0	36064977000	818432000	before	local_timer_entry	
+3	0	36064980000	818435000	before	hrtimer_expire_entry	watchdog_timer_fn
+3	0	36065004000	818459000	before	local_timer_exit	
+3	0	36066138000	819593000	before	local_timer_entry	
+3	0	36066139000	819594000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+3	0	36066159000	819614000	before	local_timer_exit	
+3	0	36263028000	1016483000	final_irq	local_timer_entry	
+3	0	36263033000	1016488000	final_irq	hrtimer_expire_entry	posix_timer_fn
+4	0	40267142000	527000	before	local_timer_entry	
+4	0	40267143000	528000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40267164000	549000	before	local_timer_exit	
+4	0	40267180000	565000	before	timer_expire_entry	tcp_orphan_update
+4	0	40267290000	675000	before	workqueue_queue_work	pm_runtime_work
+4	0	40268551000	1936000	before	local_timer_entry	
+4	0	40268552000	1937000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40268563000	1948000	before	local_timer_exit	
+4	0	40269107000	2492000	before	local_timer_entry	
+4	0	40269113000	2498000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40269147000	2532000	before	local_timer_exit	
+4	0	40270132000	3517000	before	local_timer_entry	
+4	0	40270134000	3519000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40270159000	3544000	before	local_timer_exit	
+4	0	40271151000	4536000	before	local_timer_entry	
+4	0	40271155000	4540000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40271182000	4567000	before	local_timer_exit	
+4	0	40272111000	5496000	before	local_timer_entry	
+4	0	40272112000	5497000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40272123000	5508000	before	local_timer_exit	
+4	0	40272125000	5510000	before	timer_expire_entry	process_timeout
+4	0	40273111000	6496000	before	local_timer_entry	
+4	0	40273112000	6497000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40273123000	6508000	before	local_timer_exit	
+4	0	40274097000	7482000	before	local_timer_entry	
+4	0	40274098000	7483000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40274108000	7493000	before	local_timer_exit	
+4	0	40275116000	8501000	before	local_timer_entry	
+4	0	40275117000	8502000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40275127000	8512000	before	local_timer_exit	
+4	0	40276106000	9491000	before	local_timer_entry	
+4	0	40276107000	9492000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40276117000	9502000	before	local_timer_exit	
+4	0	40276118000	9503000	before	timer_expire_entry	process_timeout
+4	0	40277143000	10528000	before	local_timer_entry	
+4	0	40277145000	10530000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40277168000	10553000	before	local_timer_exit	
+4	0	40278135000	11520000	before	local_timer_entry	
+4	0	40278136000	11521000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40278157000	11542000	before	local_timer_exit	
+4	0	40279103000	12488000	before	local_timer_entry	
+4	0	40279103000	12488000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40279113000	12498000	before	local_timer_exit	
+4	0	40280105000	13490000	before	local_timer_entry	
+4	0	40280106000	13491000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40280117000	13502000	before	local_timer_exit	
+4	0	40280118000	13503000	before	timer_expire_entry	process_timeout
+4	0	40281133000	14518000	before	local_timer_entry	
+4	0	40281134000	14519000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40281156000	14541000	before	local_timer_exit	
+4	0	40282133000	15518000	before	local_timer_entry	
+4	0	40282135000	15520000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40282168000	15553000	before	local_timer_exit	
+4	0	40285094000	18479000	before	local_timer_entry	
+4	0	40285095000	18480000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40285115000	18500000	before	local_timer_exit	
+4	0	40285116000	18501000	before	timer_expire_entry	process_timeout
+4	0	40286116000	19501000	before	local_timer_entry	
+4	0	40286117000	19502000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40286129000	19514000	before	local_timer_exit	
+4	0	40287131000	20516000	before	local_timer_entry	
+4	0	40287133000	20518000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40287147000	20532000	before	local_timer_exit	
+4	0	40288118000	21503000	before	local_timer_entry	
+4	0	40288119000	21504000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40288130000	21515000	before	local_timer_exit	
+4	0	40289110000	22495000	before	local_timer_entry	
+4	0	40289111000	22496000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40289122000	22507000	before	local_timer_exit	
+4	0	40289124000	22509000	before	timer_expire_entry	process_timeout
+4	0	40290086000	23471000	before	local_timer_entry	
+4	0	40290087000	23472000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40290097000	23482000	before	local_timer_exit	
+4	0	40292002000	25387000	before	local_timer_entry	
+4	0	40292002000	25387000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40292014000	25399000	before	local_timer_exit	
+4	0	40293119000	26504000	before	local_timer_entry	
+4	0	40293120000	26505000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40293131000	26516000	before	local_timer_exit	
+4	0	40293132000	26517000	before	timer_expire_entry	process_timeout
+4	0	40294115000	27500000	before	local_timer_entry	
+4	0	40294116000	27501000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40294126000	27511000	before	local_timer_exit	
+4	0	40295153000	28538000	before	local_timer_entry	
+4	0	40295155000	28540000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40295180000	28565000	before	local_timer_exit	
+4	0	40296101000	29486000	before	local_timer_entry	
+4	0	40296102000	29487000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40296113000	29498000	before	local_timer_exit	
+4	0	40297111000	30496000	before	local_timer_entry	
+4	0	40297112000	30497000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40297123000	30508000	before	local_timer_exit	
+4	0	40297123000	30508000	before	timer_expire_entry	process_timeout
+4	0	40298113000	31498000	before	local_timer_entry	
+4	0	40298114000	31499000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40298131000	31516000	before	local_timer_exit	
+4	0	40299165000	32550000	before	local_timer_entry	
+4	0	40299167000	32552000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40299192000	32577000	before	local_timer_exit	
+4	0	40300108000	33493000	before	local_timer_entry	
+4	0	40300108000	33493000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40300119000	33504000	before	local_timer_exit	
+4	0	40301103000	34488000	before	local_timer_entry	
+4	0	40301104000	34489000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40301116000	34501000	before	local_timer_exit	
+4	0	40301116000	34501000	before	timer_expire_entry	process_timeout
+4	0	40302108000	35493000	before	local_timer_entry	
+4	0	40302109000	35494000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40302121000	35506000	before	local_timer_exit	
+4	0	40303137000	36522000	before	local_timer_entry	
+4	0	40303143000	36528000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40303157000	36542000	before	local_timer_exit	
+4	0	40304117000	37502000	before	local_timer_entry	
+4	0	40304118000	37503000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40304130000	37515000	before	local_timer_exit	
+4	0	40305098000	38483000	before	local_timer_entry	
+4	0	40305099000	38484000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40305110000	38495000	before	local_timer_exit	
+4	0	40305112000	38497000	before	timer_expire_entry	process_timeout
+4	0	40306108000	39493000	before	local_timer_entry	
+4	0	40306109000	39494000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40306120000	39505000	before	local_timer_exit	
+4	0	40307105000	40490000	before	local_timer_entry	
+4	0	40307106000	40491000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40307116000	40501000	before	local_timer_exit	
+4	0	40308129000	41514000	before	local_timer_entry	
+4	0	40308130000	41515000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40308150000	41535000	before	local_timer_exit	
+4	0	40309105000	42490000	before	local_timer_entry	
+4	0	40309106000	42491000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40309117000	42502000	before	local_timer_exit	
+4	0	40309118000	42503000	before	timer_expire_entry	process_timeout
+4	0	40310144000	43529000	before	local_timer_entry	
+4	0	40310145000	43530000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40310166000	43551000	before	local_timer_exit	
+4	0	40311103000	44488000	before	local_timer_entry	
+4	0	40311104000	44489000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40311117000	44502000	before	local_timer_exit	
+4	0	40312130000	45515000	before	local_timer_entry	
+4	0	40312131000	45516000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40312144000	45529000	before	local_timer_exit	
+4	0	40313100000	46485000	before	local_timer_entry	
+4	0	40313101000	46486000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40313111000	46496000	before	local_timer_exit	
+4	0	40313112000	46497000	before	timer_expire_entry	process_timeout
+4	0	40314098000	47483000	before	local_timer_entry	
+4	0	40314100000	47485000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40314110000	47495000	before	local_timer_exit	
+4	0	40362053000	95438000	before	local_timer_entry	
+4	0	40362057000	95442000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40362075000	95460000	before	local_timer_exit	
+4	0	40362078000	95463000	before	timer_expire_entry	process_timeout
+4	0	40363161000	96546000	before	local_timer_entry	
+4	0	40363163000	96548000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40363198000	96583000	before	local_timer_exit	
+4	0	40424055000	157440000	before	local_timer_entry	
+4	0	40424057000	157442000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40424076000	157461000	before	local_timer_exit	
+4	0	40424078000	157463000	before	timer_expire_entry	tcp_orphan_update
+4	0	40911180000	644565000	before	local_timer_entry	
+4	0	40911221000	644606000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40911247000	644632000	before	hrtimer_expire_entry	pm_suspend_timer_fn
+4	0	40911312000	644697000	before	workqueue_queue_work	pm_runtime_work
+4	0	40911380000	644765000	before	local_timer_exit	
+4	0	40911383000	644768000	before	timer_expire_entry	process_timeout
+4	0	40911422000	644807000	before	timer_expire_entry	tcp_orphan_update
+4	0	40911424000	644809000	before	timer_expire_entry	delayed_work_timer_fn
+4	0	40911425000	644810000	before	workqueue_queue_work	vmstat_shepherd
+4	0	40911451000	644836000	before	workqueue_queue_work	pm_runtime_work
+4	0	40912157000	645542000	before	local_timer_entry	
+4	0	40912159000	645544000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+4	0	40912184000	645569000	before	local_timer_exit	
+4	0	41298897000	1032282000	final_irq	local_timer_entry	
+4	0	41298901000	1032286000	final_irq	hrtimer_expire_entry	posix_timer_fn
+5	0	55486563000	338000	before	workqueue_queue_work	pm_runtime_work
+5	0	55487685000	1460000	before	local_timer_entry	
+5	0	55487686000	1461000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	55487699000	1474000	before	local_timer_exit	
+5	0	55487701000	1476000	before	timer_expire_entry	tcp_orphan_update
+5	0	55488033000	1808000	before	local_timer_entry	
+5	0	55488034000	1809000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	55488042000	1817000	before	local_timer_exit	
+5	0	55493566000	7341000	before	local_timer_entry	
+5	0	55493569000	7344000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	55493590000	7365000	before	local_timer_exit	
+5	0	55494077000	7852000	before	local_timer_entry	
+5	0	55494078000	7853000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	55494089000	7864000	before	local_timer_exit	
+5	0	55495117000	8892000	before	local_timer_entry	
+5	0	55495118000	8893000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	55495129000	8904000	before	local_timer_exit	
+5	0	55496096000	9871000	before	local_timer_entry	
+5	0	55496097000	9872000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	55496110000	9885000	before	local_timer_exit	
+5	0	55496111000	9886000	before	timer_expire_entry	process_timeout
+5	0	55500616000	14391000	before	local_timer_entry	
+5	0	55500618000	14393000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	55500634000	14409000	before	local_timer_exit	
+5	0	55501070000	14845000	before	local_timer_entry	
+5	0	55501071000	14846000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	55501085000	14860000	before	local_timer_exit	
+5	0	55501087000	14862000	before	timer_expire_entry	process_timeout
+5	0	55502195000	15970000	before	local_timer_entry	
+5	0	55502197000	15972000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	55502221000	15996000	before	local_timer_exit	
+5	0	55503029000	16804000	before	local_timer_entry	
+5	0	55503030000	16805000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	55503047000	16822000	before	local_timer_exit	
+5	0	55509011000	22786000	before	local_timer_entry	
+5	0	55509015000	22790000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	55509039000	22814000	before	local_timer_exit	
+5	0	55511933000	25708000	before	local_timer_entry	
+5	0	55511934000	25709000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	55511947000	25722000	before	local_timer_exit	
+5	0	55512019000	25794000	before	local_timer_entry	
+5	0	55512020000	25795000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	55512029000	25804000	before	local_timer_exit	
+5	0	55517039000	30814000	before	local_timer_entry	
+5	0	55517040000	30815000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	55517051000	30826000	before	local_timer_exit	
+5	0	55562059000	75834000	before	local_timer_entry	
+5	0	55562059000	75834000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	55562069000	75844000	before	local_timer_exit	
+5	0	56107709000	621484000	before	local_timer_entry	
+5	0	56107733000	621508000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	56107783000	621558000	before	hrtimer_expire_entry	watchdog_timer_fn
+5	0	56107789000	621564000	before	hrtimer_expire_entry	pm_suspend_timer_fn
+5	0	56107854000	621629000	before	workqueue_queue_work	pm_runtime_work
+5	0	56107897000	621672000	before	local_timer_exit	
+5	0	56107914000	621689000	before	timer_expire_entry	delayed_work_timer_fn
+5	0	56107915000	621690000	before	workqueue_queue_work	psi_avgs_work
+5	0	56107917000	621692000	before	timer_expire_entry	tcp_orphan_update
+5	0	56107920000	621695000	before	timer_expire_entry	delayed_work_timer_fn
+5	0	56107921000	621696000	before	workqueue_queue_work	vmstat_shepherd
+5	0	56107923000	621698000	before	timer_expire_entry	delayed_work_timer_fn
+5	0	56107924000	621699000	before	workqueue_queue_work	neigh_managed_work
+5	0	56107997000	621772000	before	timer_expire_entry	delayed_work_timer_fn
+5	0	56107998000	621773000	before	workqueue_queue_work	neigh_managed_work
+5	0	56108031000	621806000	before	workqueue_queue_work	pm_runtime_work
+5	0	56109138000	622913000	before	local_timer_entry	
+5	0	56109139000	622914000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+5	0	56109150000	622925000	before	local_timer_exit	
+5	0	56520564000	1034339000	final_irq	local_timer_entry	
+5	0	56520568000	1034343000	final_irq	hrtimer_expire_entry	posix_timer_fn
+6	0	60493066000	351000	before	workqueue_queue_work	pm_runtime_work
+6	0	60493127000	412000	before	local_timer_entry	
+6	0	60493131000	416000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60493143000	428000	before	local_timer_exit	
+6	0	60494293000	1578000	before	local_timer_entry	
+6	0	60494294000	1579000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60494317000	1602000	before	local_timer_exit	
+6	0	60500617000	7902000	before	local_timer_entry	
+6	0	60500618000	7903000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60500634000	7919000	before	local_timer_exit	
+6	0	60501082000	8367000	before	local_timer_entry	
+6	0	60501084000	8369000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60501108000	8393000	before	local_timer_exit	
+6	0	60502126000	9411000	before	local_timer_entry	
+6	0	60502127000	9412000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60502136000	9421000	before	local_timer_exit	
+6	0	60503154000	10439000	before	local_timer_entry	
+6	0	60503155000	10440000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60503167000	10452000	before	local_timer_exit	
+6	0	60504114000	11399000	before	local_timer_entry	
+6	0	60504115000	11400000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60504126000	11411000	before	local_timer_exit	
+6	0	60504127000	11412000	before	timer_expire_entry	process_timeout
+6	0	60505099000	12384000	before	local_timer_entry	
+6	0	60505100000	12385000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60505111000	12396000	before	local_timer_exit	
+6	0	60506107000	13392000	before	local_timer_entry	
+6	0	60506108000	13393000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60506118000	13403000	before	local_timer_exit	
+6	0	60507119000	14404000	before	local_timer_entry	
+6	0	60507119000	14404000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60507129000	14414000	before	local_timer_exit	
+6	0	60508100000	15385000	before	local_timer_entry	
+6	0	60508101000	15386000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60508110000	15395000	before	local_timer_exit	
+6	0	60511117000	18402000	before	local_timer_entry	
+6	0	60511119000	18404000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60511144000	18429000	before	local_timer_exit	
+6	0	60520674000	27959000	before	local_timer_entry	
+6	0	60520676000	27961000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60520693000	27978000	before	local_timer_exit	
+6	0	60521477000	28762000	before	local_timer_entry	
+6	0	60521477000	28762000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60521488000	28773000	before	local_timer_exit	
+6	0	60522082000	29367000	before	local_timer_entry	
+6	0	60522083000	29368000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60522094000	29379000	before	local_timer_exit	
+6	0	60526106000	33391000	before	local_timer_entry	
+6	0	60526107000	33392000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60526136000	33421000	before	local_timer_exit	
+6	0	60531022000	38307000	before	local_timer_entry	
+6	0	60531022000	38307000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	60531031000	38316000	before	local_timer_exit	
+6	0	61179903000	687188000	before	local_timer_entry	
+6	0	61179935000	687220000	before	hrtimer_expire_entry	pm_suspend_timer_fn
+6	0	61180232000	687517000	before	workqueue_queue_work	pm_runtime_work
+6	0	61180331000	687616000	before	local_timer_exit	
+6	0	61180436000	687721000	before	workqueue_queue_work	pm_runtime_work
+6	0	61181079000	688364000	before	local_timer_entry	
+6	0	61181079000	688364000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+6	0	61181092000	688377000	before	local_timer_exit	
+6	0	61181094000	688379000	before	timer_expire_entry	tcp_orphan_update
+6	0	61521157000	1028442000	final_irq	local_timer_entry	
+6	0	61521161000	1028446000	final_irq	hrtimer_expire_entry	posix_timer_fn
+7	0	75744054000	177000	before	local_timer_entry	
+7	0	75744054000	177000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+7	0	75744072000	195000	before	local_timer_exit	
+7	0	75744080000	203000	before	timer_expire_entry	tcp_orphan_update
+7	0	75744268000	391000	before	workqueue_queue_work	pm_runtime_work
+7	0	75745109000	1232000	before	local_timer_entry	
+7	0	75745110000	1233000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+7	0	75745120000	1243000	before	local_timer_exit	
+7	0	75746108000	2231000	before	local_timer_entry	
+7	0	75746109000	2232000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+7	0	75746120000	2243000	before	local_timer_exit	
+7	0	75747284000	3407000	before	local_timer_entry	
+7	0	75747305000	3428000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+7	0	75747426000	3549000	before	local_timer_exit	
+7	0	75748096000	4219000	before	local_timer_entry	
+7	0	75748100000	4223000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+7	0	75748114000	4237000	before	local_timer_exit	
+7	0	75758478000	14601000	before	local_timer_entry	
+7	0	75758480000	14603000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+7	0	75758492000	14615000	before	local_timer_exit	
+7	0	75759073000	15196000	before	local_timer_entry	
+7	0	75759074000	15197000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+7	0	75759085000	15208000	before	local_timer_exit	
+7	0	75763062000	19185000	before	local_timer_entry	
+7	0	75763063000	19186000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+7	0	75763082000	19205000	before	local_timer_exit	
+7	0	75766042000	22165000	before	local_timer_entry	
+7	0	75766043000	22166000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+7	0	75766052000	22175000	before	local_timer_exit	
+7	0	75772073000	28196000	before	local_timer_entry	
+7	0	75772074000	28197000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+7	0	75772084000	28207000	before	local_timer_exit	
+7	0	76089994000	346117000	before	local_timer_entry	
+7	0	76089997000	346120000	before	hrtimer_expire_entry	watchdog_timer_fn
+7	0	76090044000	346167000	before	local_timer_exit	
+7	0	76091108000	347231000	before	local_timer_entry	
+7	0	76091108000	347231000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+7	0	76091129000	347252000	before	local_timer_exit	
+7	0	76091147000	347270000	before	timer_expire_entry	delayed_work_timer_fn
+7	0	76091148000	347271000	before	workqueue_queue_work	vmstat_shepherd
+7	0	76091154000	347277000	before	timer_expire_entry	tcp_orphan_update
+7	0	76092097000	348220000	before	local_timer_entry	
+7	0	76092098000	348221000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+7	0	76092108000	348231000	before	local_timer_exit	
+7	0	76094190000	350313000	before	local_timer_entry	
+7	0	76094190000	350313000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+7	0	76094199000	350322000	before	local_timer_exit	
+7	0	76094199000	350322000	before	timer_expire_entry	delayed_work_timer_fn
+7	0	76094200000	350323000	before	workqueue_queue_work	psi_avgs_work
+7	0	76095096000	351219000	before	local_timer_entry	
+7	0	76095097000	351220000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+7	0	76095108000	351231000	before	local_timer_exit	
+7	0	76394349000	650472000	before	local_timer_entry	
+7	0	76394353000	650476000	before	hrtimer_expire_entry	pm_suspend_timer_fn
+7	0	76394358000	650481000	before	workqueue_queue_work	pm_runtime_work
+7	0	76394390000	650513000	before	local_timer_exit	
+7	0	76394505000	650628000	before	workqueue_queue_work	pm_runtime_work
+7	0	76395212000	651335000	before	local_timer_entry	
+7	0	76395216000	651339000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+7	0	76395259000	651382000	before	local_timer_exit	
+7	0	76395262000	651385000	before	timer_expire_entry	tcp_orphan_update
+7	0	76776039000	1032162000	final_irq	local_timer_entry	
+7	0	76776063000	1032186000	final_irq	hrtimer_expire_entry	alarmtimer_fired
+8	0	80755119000	1016000	before	workqueue_queue_work	pm_runtime_work
+8	0	80755289000	1186000	before	local_timer_entry	
+8	0	80755291000	1188000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	80755329000	1226000	before	local_timer_exit	
+8	0	80761931000	7828000	before	local_timer_entry	
+8	0	80761933000	7830000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	80761952000	7849000	before	local_timer_exit	
+8	0	80761954000	7851000	before	timer_expire_entry	process_timeout
+8	0	80767429000	13326000	before	local_timer_entry	
+8	0	80767430000	13327000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	80767442000	13339000	before	local_timer_exit	
+8	0	80769641000	15538000	before	local_timer_entry	
+8	0	80769642000	15539000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	80769655000	15552000	before	local_timer_exit	
+8	0	80775107000	21004000	before	local_timer_entry	
+8	0	80775109000	21006000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	80775128000	21025000	before	local_timer_exit	
+8	0	80780643000	26540000	before	local_timer_entry	
+8	0	80780644000	26541000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	80780657000	26554000	before	local_timer_exit	
+8	0	80785412000	31309000	before	local_timer_entry	
+8	0	80785413000	31310000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	80785424000	31321000	before	local_timer_exit	
+8	0	80790983000	36880000	before	local_timer_entry	
+8	0	80790986000	36883000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	80791007000	36904000	before	local_timer_exit	
+8	0	80791013000	36910000	before	local_timer_entry	
+8	0	80791014000	36911000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	80791023000	36920000	before	local_timer_exit	
+8	0	80791025000	36922000	before	timer_expire_entry	tcp_orphan_update
+8	0	80793368000	39265000	before	local_timer_entry	
+8	0	80793369000	39266000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	80793380000	39277000	before	local_timer_exit	
+8	0	80794085000	39982000	before	local_timer_entry	
+8	0	80794085000	39982000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	80794098000	39995000	before	local_timer_exit	
+8	0	80795128000	41025000	before	local_timer_entry	
+8	0	80795130000	41027000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	80795152000	41049000	before	local_timer_exit	
+8	0	80796136000	42033000	before	local_timer_entry	
+8	0	80796138000	42035000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	80796159000	42056000	before	local_timer_exit	
+8	0	81226138000	472035000	before	local_timer_entry	
+8	0	81226142000	472039000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	81226172000	472069000	before	local_timer_exit	
+8	0	81226174000	472071000	before	timer_expire_entry	process_timeout
+8	0	81226201000	472098000	before	timer_expire_entry	delayed_work_timer_fn
+8	0	81226219000	472116000	before	workqueue_queue_work	neigh_periodic_work
+8	0	81226261000	472158000	before	timer_expire_entry	tcp_orphan_update
+8	0	81227167000	473064000	before	local_timer_entry	
+8	0	81227169000	473066000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	81227196000	473093000	before	local_timer_exit	
+8	0	81410054000	655951000	before	local_timer_entry	
+8	0	81410060000	655957000	before	hrtimer_expire_entry	pm_suspend_timer_fn
+8	0	81410066000	655963000	before	workqueue_queue_work	pm_runtime_work
+8	0	81410114000	656011000	before	local_timer_exit	
+8	0	81410181000	656078000	before	workqueue_queue_work	pm_runtime_work
+8	0	81411105000	657002000	before	local_timer_entry	
+8	0	81411106000	657003000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	81411127000	657024000	before	local_timer_exit	
+8	0	81411129000	657026000	before	timer_expire_entry	tcp_orphan_update
+8	0	81763571000	1009468000	final_irq	local_timer_entry	
+8	0	81763582000	1009479000	final_irq	hrtimer_expire_entry	tick_nohz_highres_handler
+8	0	81763616000	1009513000	final_irq	hrtimer_expire_entry	alarmtimer_fired
+9	0	95969000000	266000	before	workqueue_queue_work	pm_runtime_work
+9	0	95969064000	330000	before	local_timer_entry	
+9	0	95969064000	330000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	95969075000	341000	before	local_timer_exit	
+9	0	95969077000	343000	before	timer_expire_entry	delayed_work_timer_fn
+9	0	95969078000	344000	before	workqueue_queue_work	vmstat_shepherd
+9	0	95969079000	345000	before	timer_expire_entry	tcp_orphan_update
+9	0	95971796000	3062000	before	local_timer_entry	
+9	0	95971799000	3065000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	95971818000	3084000	before	local_timer_exit	
+9	0	95974448000	5714000	before	local_timer_entry	
+9	0	95974449000	5715000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	95974460000	5726000	before	local_timer_exit	
+9	0	95975086000	6352000	before	local_timer_entry	
+9	0	95975087000	6353000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	95975101000	6367000	before	local_timer_exit	
+9	0	95976105000	7371000	before	local_timer_entry	
+9	0	95976106000	7372000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	95976118000	7384000	before	local_timer_exit	
+9	0	95977104000	8370000	before	local_timer_entry	
+9	0	95977105000	8371000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	95977116000	8382000	before	local_timer_exit	
+9	0	95978127000	9393000	before	local_timer_entry	
+9	0	95978128000	9394000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	95978147000	9413000	before	local_timer_exit	
+9	0	95978148000	9414000	before	timer_expire_entry	process_timeout
+9	0	95979122000	10388000	before	local_timer_entry	
+9	0	95979123000	10389000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	95979133000	10399000	before	local_timer_exit	
+9	0	95980110000	11376000	before	local_timer_entry	
+9	0	95980111000	11377000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	95980129000	11395000	before	local_timer_exit	
+9	0	95981105000	12371000	before	local_timer_entry	
+9	0	95981106000	12372000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	95981117000	12383000	before	local_timer_exit	
+9	0	95982125000	13391000	before	local_timer_entry	
+9	0	95982126000	13392000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	95982135000	13401000	before	local_timer_exit	
+9	0	95982136000	13402000	before	timer_expire_entry	process_timeout
+9	0	95983103000	14369000	before	local_timer_entry	
+9	0	95983104000	14370000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	95983113000	14379000	before	local_timer_exit	
+9	0	95994097000	25363000	before	local_timer_entry	
+9	0	95994098000	25364000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	95994109000	25375000	before	local_timer_exit	
+9	0	96068236000	99502000	before	local_timer_entry	
+9	0	96068239000	99505000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	96068246000	99512000	before	hrtimer_expire_entry	watchdog_timer_fn
+9	0	96068267000	99533000	before	local_timer_exit	
+9	0	96068269000	99535000	before	timer_expire_entry	delayed_work_timer_fn
+9	0	96068271000	99537000	before	workqueue_queue_work	psi_avgs_work
+9	0	96069083000	100349000	before	local_timer_entry	
+9	0	96069090000	100356000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	96069101000	100367000	before	local_timer_exit	
+9	0	96253545000	284811000	before	local_timer_entry	
+9	0	96253550000	284816000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	96253589000	284855000	before	local_timer_exit	
+9	0	96253593000	284859000	before	timer_expire_entry	process_timeout
+9	0	96253608000	284874000	before	timer_expire_entry	tcp_orphan_update
+9	0	96254179000	285445000	before	local_timer_entry	
+9	0	96254182000	285448000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	96254219000	285485000	before	local_timer_exit	
+9	0	96630942000	662208000	before	local_timer_entry	
+9	0	96630946000	662212000	before	hrtimer_expire_entry	pm_suspend_timer_fn
+9	0	96630951000	662217000	before	workqueue_queue_work	pm_runtime_work
+9	0	96630984000	662250000	before	local_timer_exit	
+9	0	96631031000	662297000	before	local_timer_entry	
+9	0	96631031000	662297000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	96631098000	662364000	before	local_timer_exit	
+9	0	96631101000	662367000	before	timer_expire_entry	tcp_orphan_update
+9	0	96631123000	662389000	before	workqueue_queue_work	pm_runtime_work
+9	0	96632131000	663397000	before	local_timer_entry	
+9	0	96632132000	663398000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	96632144000	663410000	before	local_timer_exit	
+9	0	96770058000	801324000	before	local_timer_entry	
+9	0	96770085000	801351000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	96770209000	801475000	before	local_timer_exit	
+9	0	96770220000	801486000	before	timer_expire_entry	process_timeout
+9	0	96770275000	801541000	before	timer_expire_entry	tcp_orphan_update
+9	0	96770286000	801552000	before	timer_expire_entry	delayed_work_timer_fn
+9	0	96770311000	801577000	before	workqueue_queue_work	vmstat_shepherd
+9	0	96771141000	802407000	before	local_timer_entry	
+9	0	96771143000	802409000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+9	0	96771168000	802434000	before	local_timer_exit	
+9	0	96986898000	1018164000	final_irq	local_timer_entry	
+9	0	96986903000	1018169000	final_irq	hrtimer_expire_entry	alarmtimer_fired
+10	0	101009978000	531000	before	workqueue_queue_work	pm_runtime_work
+10	0	101010104000	657000	before	local_timer_entry	
+10	0	101010104000	657000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101010116000	669000	before	local_timer_exit	
+10	0	101010118000	671000	before	timer_expire_entry	tcp_orphan_update
+10	0	101011161000	1714000	before	local_timer_entry	
+10	0	101011162000	1715000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101011181000	1734000	before	local_timer_exit	
+10	0	101012175000	2728000	before	local_timer_entry	
+10	0	101012177000	2730000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101012202000	2755000	before	local_timer_exit	
+10	0	101013098000	3651000	before	local_timer_entry	
+10	0	101013099000	3652000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101013110000	3663000	before	local_timer_exit	
+10	0	101014108000	4661000	before	local_timer_entry	
+10	0	101014109000	4662000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101014119000	4672000	before	local_timer_exit	
+10	0	101014120000	4673000	before	timer_expire_entry	process_timeout
+10	0	101015113000	5666000	before	local_timer_entry	
+10	0	101015120000	5673000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101015142000	5695000	before	local_timer_exit	
+10	0	101016130000	6683000	before	local_timer_entry	
+10	0	101016130000	6683000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101016141000	6694000	before	local_timer_exit	
+10	0	101017122000	7675000	before	local_timer_entry	
+10	0	101017123000	7676000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101017139000	7692000	before	local_timer_exit	
+10	0	101018101000	8654000	before	local_timer_entry	
+10	0	101018102000	8655000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101018113000	8666000	before	local_timer_exit	
+10	0	101018114000	8667000	before	timer_expire_entry	process_timeout
+10	0	101019133000	9686000	before	local_timer_entry	
+10	0	101019134000	9687000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101019173000	9726000	before	local_timer_exit	
+10	0	101020105000	10658000	before	local_timer_entry	
+10	0	101020106000	10659000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101020118000	10671000	before	local_timer_exit	
+10	0	101021108000	11661000	before	local_timer_entry	
+10	0	101021109000	11662000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101021119000	11672000	before	local_timer_exit	
+10	0	101022096000	12649000	before	local_timer_entry	
+10	0	101022097000	12650000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101022107000	12660000	before	local_timer_exit	
+10	0	101091929000	82482000	before	local_timer_entry	
+10	0	101091934000	82487000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101091964000	82517000	before	local_timer_exit	
+10	0	101091967000	82520000	before	timer_expire_entry	process_timeout
+10	0	101092028000	82581000	before	local_timer_entry	
+10	0	101092028000	82581000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101092096000	82649000	before	local_timer_exit	
+10	0	101093154000	83707000	before	local_timer_entry	
+10	0	101093155000	83708000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101093168000	83721000	before	local_timer_exit	
+10	0	101643977000	634530000	before	local_timer_entry	
+10	0	101643981000	634534000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101643990000	634543000	before	hrtimer_expire_entry	pm_suspend_timer_fn
+10	0	101643994000	634547000	before	workqueue_queue_work	pm_runtime_work
+10	0	101644025000	634578000	before	local_timer_exit	
+10	0	101644028000	634581000	before	timer_expire_entry	process_timeout
+10	0	101644075000	634628000	before	timer_expire_entry	tcp_orphan_update
+10	0	101644116000	634669000	before	workqueue_queue_work	pm_runtime_work
+10	0	101645191000	635744000	before	local_timer_entry	
+10	0	101645193000	635746000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+10	0	101645219000	635772000	before	local_timer_exit	
+10	0	102043115000	1033668000	final_irq	local_timer_entry	
+10	0	102043157000	1033710000	final_irq	hrtimer_expire_entry	alarmtimer_fired
+11	0	116287077000	234000	before	local_timer_entry	
+11	0	116287077000	234000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+11	0	116287086000	243000	before	local_timer_exit	
+11	0	116287088000	245000	before	timer_expire_entry	tcp_orphan_update
+11	0	116287168000	325000	before	workqueue_queue_work	pm_runtime_work
+11	0	116289631000	2788000	before	local_timer_entry	
+11	0	116289632000	2789000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+11	0	116289643000	2800000	before	local_timer_exit	
+11	0	116295325000	8482000	before	local_timer_entry	
+11	0	116295326000	8483000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+11	0	116295337000	8494000	before	local_timer_exit	
+11	0	116299704000	12861000	before	local_timer_entry	
+11	0	116299705000	12862000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+11	0	116299715000	12872000	before	local_timer_exit	
+11	0	116300064000	13221000	before	local_timer_entry	
+11	0	116300065000	13222000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+11	0	116300075000	13232000	before	local_timer_exit	
+11	0	116300076000	13233000	before	timer_expire_entry	process_timeout
+11	0	116301112000	14269000	before	local_timer_entry	
+11	0	116301113000	14270000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+11	0	116301123000	14280000	before	local_timer_exit	
+11	0	116302100000	15257000	before	local_timer_entry	
+11	0	116302101000	15258000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+11	0	116302111000	15268000	before	local_timer_exit	
+11	0	116976703000	689860000	before	local_timer_entry	
+11	0	116976772000	689929000	before	hrtimer_expire_entry	pm_suspend_timer_fn
+11	0	116976880000	690037000	before	workqueue_queue_work	pm_runtime_work
+11	0	116976971000	690128000	before	local_timer_exit	
+11	0	116977047000	690204000	before	local_timer_entry	
+11	0	116977048000	690205000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+11	0	116977121000	690278000	before	local_timer_exit	
+11	0	116977146000	690303000	before	timer_expire_entry	tcp_orphan_update
+11	0	116977150000	690307000	before	timer_expire_entry	delayed_work_timer_fn
+11	0	116977151000	690308000	before	workqueue_queue_work	vmstat_shepherd
+11	0	116977203000	690360000	before	workqueue_queue_work	pm_runtime_work
+11	0	116978175000	691332000	before	local_timer_entry	
+11	0	116978177000	691334000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+11	0	116978209000	691366000	before	local_timer_exit	
+11	0	117315040000	1028197000	final_irq	local_timer_entry	
+11	0	117315043000	1028200000	final_irq	hrtimer_expire_entry	posix_timer_fn
+12	0	121304094000	153000	before	local_timer_entry	
+12	0	121304096000	155000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121304122000	181000	before	local_timer_exit	
+12	0	121304124000	183000	before	timer_expire_entry	tcp_orphan_update
+12	0	121304408000	467000	before	workqueue_queue_work	pm_runtime_work
+12	0	121305555000	1614000	before	local_timer_entry	
+12	0	121305556000	1615000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121305569000	1628000	before	local_timer_exit	
+12	0	121306066000	2125000	before	local_timer_entry	
+12	0	121306067000	2126000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121306086000	2145000	before	local_timer_exit	
+12	0	121307138000	3197000	before	local_timer_entry	
+12	0	121307139000	3198000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121307151000	3210000	before	local_timer_exit	
+12	0	121308119000	4178000	before	local_timer_entry	
+12	0	121308120000	4179000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121308131000	4190000	before	local_timer_exit	
+12	0	121308132000	4191000	before	timer_expire_entry	process_timeout
+12	0	121309139000	5198000	before	local_timer_entry	
+12	0	121309140000	5199000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121309150000	5209000	before	local_timer_exit	
+12	0	121310109000	6168000	before	local_timer_entry	
+12	0	121310110000	6169000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121310122000	6181000	before	local_timer_exit	
+12	0	121311096000	7155000	before	local_timer_entry	
+12	0	121311097000	7156000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121311109000	7168000	before	local_timer_exit	
+12	0	121312109000	8168000	before	local_timer_entry	
+12	0	121312110000	8169000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121312120000	8179000	before	local_timer_exit	
+12	0	121312121000	8180000	before	timer_expire_entry	process_timeout
+12	0	121313111000	9170000	before	local_timer_entry	
+12	0	121313112000	9171000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121313122000	9181000	before	local_timer_exit	
+12	0	121321090000	17149000	before	local_timer_entry	
+12	0	121321091000	17150000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121321102000	17161000	before	local_timer_exit	
+12	0	121327097000	23156000	before	local_timer_entry	
+12	0	121327098000	23157000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121327107000	23166000	before	local_timer_exit	
+12	0	121333015000	29074000	before	local_timer_entry	
+12	0	121333015000	29074000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121333025000	29084000	before	local_timer_exit	
+12	0	121334095000	30154000	before	local_timer_entry	
+12	0	121334095000	30154000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121334103000	30162000	before	local_timer_exit	
+12	0	121335088000	31147000	before	local_timer_entry	
+12	0	121335088000	31147000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121335096000	31155000	before	local_timer_exit	
+12	0	121336091000	32150000	before	local_timer_entry	
+12	0	121336093000	32152000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121336106000	32165000	before	local_timer_exit	
+12	0	121337089000	33148000	before	local_timer_entry	
+12	0	121337090000	33149000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121337099000	33158000	before	local_timer_exit	
+12	0	121338088000	34147000	before	local_timer_entry	
+12	0	121338088000	34147000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121338096000	34155000	before	local_timer_exit	
+12	0	121339106000	35165000	before	local_timer_entry	
+12	0	121339107000	35166000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121339118000	35177000	before	local_timer_exit	
+12	0	121343027000	39086000	before	local_timer_entry	
+12	0	121343028000	39087000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121343045000	39104000	before	local_timer_exit	
+12	0	121691057000	387116000	before	local_timer_entry	
+12	0	121691063000	387122000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121691084000	387143000	before	local_timer_exit	
+12	0	121691086000	387145000	before	timer_expire_entry	process_timeout
+12	0	121691096000	387155000	before	timer_expire_entry	tcp_orphan_update
+12	0	121692107000	388166000	before	local_timer_entry	
+12	0	121692108000	388167000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121692119000	388178000	before	local_timer_exit	
+12	0	121952808000	648867000	before	local_timer_entry	
+12	0	121952831000	648890000	before	hrtimer_expire_entry	pm_suspend_timer_fn
+12	0	121952865000	648924000	before	workqueue_queue_work	pm_runtime_work
+12	0	121952952000	649011000	before	local_timer_exit	
+12	0	121952982000	649041000	before	workqueue_queue_work	pm_runtime_work
+12	0	121953024000	649083000	before	local_timer_entry	
+12	0	121953025000	649084000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121953045000	649104000	before	local_timer_exit	
+12	0	121953046000	649105000	before	timer_expire_entry	delayed_work_timer_fn
+12	0	121953047000	649106000	before	workqueue_queue_work	vmstat_shepherd
+12	0	121953050000	649109000	before	timer_expire_entry	tcp_orphan_update
+12	0	121954113000	650172000	before	local_timer_entry	
+12	0	121954114000	650173000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	121954126000	650185000	before	local_timer_exit	
+12	0	122124222000	820281000	before	local_timer_entry	
+12	0	122124225000	820284000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	122124244000	820303000	before	local_timer_exit	
+12	0	122124246000	820305000	before	timer_expire_entry	delayed_work_timer_fn
+12	0	122124248000	820307000	before	workqueue_queue_work	psi_avgs_work
+12	0	122124257000	820316000	before	timer_expire_entry	tcp_orphan_update
+12	0	122125115000	821174000	before	local_timer_entry	
+12	0	122125118000	821177000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	122125138000	821197000	before	local_timer_exit	
+12	0	122204688000	900747000	before	local_timer_entry	
+12	0	122204692000	900751000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	122204722000	900781000	before	local_timer_exit	
+12	0	122204726000	900785000	before	timer_expire_entry	process_timeout
+12	0	122205048000	901107000	before	local_timer_entry	
+12	0	122205049000	901108000	before	hrtimer_expire_entry	tick_nohz_highres_handler
+12	0	122205059000	901118000	before	local_timer_exit	
+12	0	122313017000	1009076000	final_irq	local_timer_entry	
+12	0	122313021000	1009080000	final_irq	hrtimer_expire_entry	posix_timer_fn

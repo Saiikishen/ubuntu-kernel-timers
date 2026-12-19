@@ -18,7 +18,7 @@ initrd=${GUEST_IMAGE:-$default_initrd}
 if [[ $1 == baseline ]]; then
     kernel=$lab/baseline/vmlinuz
 else
-    kernel=$lab/kbuild/arch/x86/boot/bzImage
+    kernel=$(custom_kernel_path)
 fi
 [[ -x $qemu && -s $kernel && -s $initrd ]] || {
     printf 'Missing input. Check:\n  %s\n  %s\n  %s\n' "$qemu" "$kernel" "$initrd" >&2

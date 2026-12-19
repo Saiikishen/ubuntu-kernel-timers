@@ -26,6 +26,8 @@ def run(args):
         root.append("LAB_DIR=" + args.lab_dir)
     if args.qemu_bin:
         root.append("QEMU_BIN=" + args.qemu_bin)
+    if args.custom_kernel:
+        root.append("CUSTOM_KERNEL=" + args.custom_kernel)
     launcher = ["bash", "trace/frozen-bash.sh"]
     if args.kind in ("doctor", "prepare"):
         check = [*root, *launcher, "trace/live-lab.sh", args.kind, user]
@@ -89,6 +91,7 @@ def main():
     parser.add_argument("--linux-user", help="non-root account (default: distribution default)")
     parser.add_argument("--lab-dir", help="absolute path of the prepared Linux lab")
     parser.add_argument("--qemu-bin", help="absolute Linux path to qemu-system-x86_64")
+    parser.add_argument("--custom-kernel", help="absolute Linux path to the comparison kernel image")
     parser.add_argument("--require-pair", action="store_true",
                         help="also check the custom kernel and uninstrumented guest for a comparison")
     parser.add_argument("--kind", choices=["doctor", "prepare", "baseline", "custom", "markers",
@@ -100,6 +103,11 @@ def main():
         parser.error("--periodic-tick requires --kind nsleep-lite")
     if args.require_pair and args.kind not in ("doctor", "prepare"):
         parser.error("--require-pair is for doctor or prepare")
+    if args.custom_kernel is not None:
+        if args.kind != "custom" and not args.require_pair:
+            parser.error("--custom-kernel requires --kind custom or --require-pair")
+        if not args.custom_kernel.startswith("/"):
+            parser.error("--custom-kernel requires an absolute Linux path")
     if any(path and not path.startswith("/") for path in (args.lab_dir, args.qemu_bin)):
         parser.error("--lab-dir and --qemu-bin require absolute Linux paths")
     if sys.platform != "win32":

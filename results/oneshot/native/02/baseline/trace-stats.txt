@@ -1,0 +1,18 @@
+per_cpu/cpu0/stats
+entries: 6459
+overrun: 0
+commit overrun: 0
+bytes: 220816
+oldest event ts:     0.738156
+now ts:   126.387863
+dropped events: 0
+read events: 0
+per_cpu/cpu1/stats
+entries: 4317
+overrun: 0
+commit overrun: 0
+bytes: 145516
+oldest event ts:     0.737734
+now ts:   126.388884
+dropped events: 0
+read events: 0

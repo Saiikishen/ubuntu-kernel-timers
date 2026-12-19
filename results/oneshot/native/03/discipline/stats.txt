@@ -1,0 +1,144 @@
+cpu0
+entries: 32
+overrun: 0
+commit overrun: 0
+bytes: 1144
+oldest event ts:  1775.312463
+now ts:  1939.152468
+dropped events: 0
+read events: 0
+cpu1
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:  1939.152507
+dropped events: 0
+read events: 0
+cpu10
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:  1939.152536
+dropped events: 0
+read events: 0
+cpu11
+entries: 2
+overrun: 0
+commit overrun: 0
+bytes: 88
+oldest event ts:  1769.015935
+now ts:  1939.152576
+dropped events: 0
+read events: 0
+cpu12
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:  1939.152604
+dropped events: 0
+read events: 0
+cpu13
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:  1939.152627
+dropped events: 0
+read events: 0
+cpu14
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:  1939.152647
+dropped events: 0
+read events: 0
+cpu15
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:  1939.152670
+dropped events: 0
+read events: 0
+cpu2
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:  1939.152691
+dropped events: 0
+read events: 0
+cpu3
+entries: 44
+overrun: 0
+commit overrun: 0
+bytes: 1576
+oldest event ts:  1784.047749
+now ts:  1939.152712
+dropped events: 0
+read events: 0
+cpu4
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:  1939.152733
+dropped events: 0
+read events: 0
+cpu5
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:  1939.152753
+dropped events: 0
+read events: 0
+cpu6
+entries: 4
+overrun: 0
+commit overrun: 0
+bytes: 136
+oldest event ts:  1799.425247
+now ts:  1939.152790
+dropped events: 0
+read events: 0
+cpu7
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:  1939.152830
+dropped events: 0
+read events: 0
+cpu8
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:  1939.152851
+dropped events: 0
+read events: 0
+cpu9
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:  1939.152871
+dropped events: 0
+read events: 0

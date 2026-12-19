@@ -21,7 +21,20 @@ tar --no-same-owner --exclude='dev/*' --exclude='./dev/*' -xzf "$downloads/$base
 mkdir -p "$rootfs"/{dev,proc,sys,boot} "$rootfs/opt/lab"
 cp -a "$lab/kselftest" "$rootfs/opt/kselftest"
 install -m 0755 "$project/guest/init" "$rootfs/init"
-if [[ ${TRACE_GUEST:-0} == nsleep || ${TRACE_GUEST:-0} == nsleep-lite ]]; then
+if [[ ${TRACE_GUEST:-0} == oneshot-native ]]; then
+    install -m 0755 "$project/trace/oneshot-native.sh" "$rootfs/opt/lab/run-timers.sh"
+    install -m 0755 "$project/trace/oneshot-native.sh" "$rootfs/opt/lab/oneshot-guest.sh"
+    install -m 0755 "$project/trace/oneshot-activity.sh" "$rootfs/opt/lab/oneshot-activity.sh"
+elif [[ ${TRACE_GUEST:-0} == oneshot-activity ]]; then
+    python3 "$project/trace/oneshot-build.py" \
+        "$lab/src/tools/testing/selftests/timers/set-timer-lat.c" "$rootfs/opt/lab/oneshot-traced"
+    install -m 0755 "$project/trace/oneshot-guest.sh" "$rootfs/opt/lab/oneshot-guest.sh"
+    install -m 0755 "$project/trace/oneshot-activity.sh" "$rootfs/opt/lab/run-timers.sh"
+elif [[ ${TRACE_GUEST:-0} == oneshot ]]; then
+    python3 "$project/trace/oneshot-build.py" \
+        "$lab/src/tools/testing/selftests/timers/set-timer-lat.c" "$rootfs/opt/lab/oneshot-traced"
+    install -m 0755 "$project/trace/oneshot-guest.sh" "$rootfs/opt/lab/run-timers.sh"
+elif [[ ${TRACE_GUEST:-0} == nsleep || ${TRACE_GUEST:-0} == nsleep-lite ]]; then
     python3 "$project/trace/nsleep-build.py" \
         "$lab/src/tools/testing/selftests/timers/nsleep-lat.c" "$rootfs/opt/lab/nsleep-traced"
     install -m 0755 "$project/trace/$TRACE_GUEST-guest.sh" "$rootfs/opt/lab/run-timers.sh"

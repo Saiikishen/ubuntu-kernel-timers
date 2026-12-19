@@ -1,0 +1,13 @@
+shot	clock	mode	latency_ns	verdict	syscall_ns	arm_cpu	signal_cpu	arm_ns	prior_irq_count	last_prior_irq_ns	final_irq_ns	callback_ns	signal_ns	prior_hrtimers	prior_timers	prior_work_queued_in_delayed_timer
+1	CLOCK_REALTIME	ABSTIME	29065837	OK	14891455000	1	1	14891458000	9	15575184000	15920333000	15920338000	15920381000	tick_nohz_highres_handler=8,pm_suspend_timer_fn=1	delayed_work_timer_fn=1	flush_memcg_stats_dwork=1
+2	CLOCK_REALTIME	RELTIME	17905339	OK	19917803000	1	1	19917807000	10	20585049000	20935556000	20935561000	20935592000	tick_nohz_highres_handler=8,watchdog_timer_fn=1,pm_suspend_timer_fn=1		
+3	CLOCK_MONOTONIC	ABSTIME	2013016	OK	35113492000	1	1	35113493000	11	36094070000	36115340000	36115344000	36115375000	tick_nohz_highres_handler=9,pm_suspend_timer_fn=1,watchdog_timer_fn=1	delayed_work_timer_fn=1	flush_memcg_stats_dwork=1
+4	CLOCK_MONOTONIC	RELTIME	17739419	OK	40119177000	1	1	40119180000	7	40777179000	41136706000	41136711000	41136762000	tick_nohz_highres_handler=6,pm_suspend_timer_fn=1		
+5	CLOCK_BOOTTIME	ABSTIME	25278589	OK	55345844000	1	1	55345845000	11	56074069000	56370898000	56370922000	56370953000	tick_nohz_highres_handler=9,pm_suspend_timer_fn=1,watchdog_timer_fn=1	delayed_work_timer_fn=3	neigh_managed_work=2,flush_memcg_stats_dwork=1
+6	CLOCK_BOOTTIME	RELTIME	29101165	OK	60351317000	1	1	60351319000	8	61034125000	61380233000	61380255000	61380287000	tick_nohz_highres_handler=7,pm_suspend_timer_fn=1	delayed_work_timer_fn=2	neigh_managed_work=2
+7	CLOCK_REALTIME_ALARM	ABSTIME	44072557	FAILED	75547592000	1	1	75547596000	10	76071090000	76591485000	76591516000	76591549000	tick_nohz_highres_handler=9,watchdog_timer_fn=1,pm_suspend_timer_fn=1	delayed_work_timer_fn=1	psi_avgs_work=1
+8	CLOCK_REALTIME_ALARM	RELTIME	29376514	OK	80580298000	1	1	80580301000	8	81262020000	81609313000	81609318000	81609468000	tick_nohz_highres_handler=7,pm_suspend_timer_fn=1		
+9	CLOCK_BOOTTIME_ALARM	ABSTIME	1781970	OK	95812718000	1	1	95812721000	10	96790438000	96814351000	96814355000	96814393000	tick_nohz_highres_handler=9,watchdog_timer_fn=1,pm_suspend_timer_fn=1	delayed_work_timer_fn=2	psi_avgs_work=1,crng_reseed=1
+10	CLOCK_BOOTTIME_ALARM	RELTIME	29055524	OK	100883629000	1	1	100883631000	8	101566111000	101912571000	101912573000	101912598000	tick_nohz_highres_handler=7,pm_suspend_timer_fn=1	process_timeout=1	
+11	CLOCK_TAI	ABSTIME	29152121	OK	116054787000	1	1	116054792000	10	116736109000	117083816000	117083819000	117083847000	tick_nohz_highres_handler=8,watchdog_timer_fn=1,pm_suspend_timer_fn=1	process_timeout=1	
+12	CLOCK_TAI	RELTIME	6724406	OK	121143596000	1	1	121143599000	11	122072115000	122150204000	122150208000	122150223000	tick_nohz_highres_handler=10,pm_suspend_timer_fn=1	process_timeout=1	

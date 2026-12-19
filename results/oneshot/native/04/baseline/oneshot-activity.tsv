@@ -1,0 +1,13 @@
+shot	clock	mode	latency_ns	verdict	syscall_ns	arm_cpu	signal_cpu	arm_ns	prior_irq_count	last_prior_irq_ns	final_irq_ns	callback_ns	signal_ns	prior_hrtimers	prior_timers	prior_work_queued_in_delayed_timer
+1	CLOCK_REALTIME	ABSTIME	33999993	OK	14983323000	0	0	14983324000	10	15615108000	16017109000	16017127000	16017166000	tick_nohz_highres_handler=10	process_timeout=3	
+2	CLOCK_REALTIME	RELTIME	39111596	OK	19991648000	0	0	19991650000	8	20482099000	21030300000	21030362000	21030424000	tick_nohz_highres_handler=7,watchdog_timer_fn=1	process_timeout=1,delayed_work_timer_fn=1	flush_memcg_stats_dwork=1
+3	CLOCK_MONOTONIC	ABSTIME	3319025	OK	35155633000	0	0	35155635000	12	36121077000	36158843000	36158846000	36158859000	tick_nohz_highres_handler=11,watchdog_timer_fn=1	process_timeout=3	
+4	CLOCK_MONOTONIC	RELTIME	9024857	OK	40167053000	0	0	40167055000	8	41071060000	41175847000	41175850000	41175883000	tick_nohz_highres_handler=8	process_timeout=2,delayed_work_timer_fn=1	vmstat_shepherd=1
+5	CLOCK_BOOTTIME	ABSTIME	17191111	OK	55326919000	0	0	55326921000	8	56141076000	56343873000	56343876000	56343909000	tick_nohz_highres_handler=7,watchdog_timer_fn=1	delayed_work_timer_fn=1,process_timeout=1	vmstat_shepherd=1
+6	CLOCK_BOOTTIME	RELTIME	90756673	FAILED	60370114000	1	1	60370116000	5	60375120000	61460676000	61460706000	61460743000	tick_nohz_highres_handler=5		
+7	CLOCK_REALTIME_ALARM	ABSTIME	9037512	OK	75518091000	1	1	75518093000	8	76421088000	76526994000	76526997000	76527032000	tick_nohz_highres_handler=8,watchdog_timer_fn=1	tcp_orphan_update=2,process_timeout=1,delayed_work_timer_fn=1	psi_avgs_work=1
+8	CLOCK_REALTIME_ALARM	RELTIME	90941583	FAILED	80548797000	1	1	80548799000	6	80554126000	81639399000	81639419000	81639547000	tick_nohz_highres_handler=6	tcp_orphan_update=1,process_timeout=1	
+9	CLOCK_BOOTTIME_ALARM	ABSTIME	68513773	FAILED	95831414000	1	1	95831416000	8	96085101000	96899704000	96899735000	96899792000	tick_nohz_highres_handler=8,watchdog_timer_fn=1	tcp_orphan_update=2,process_timeout=1,delayed_work_timer_fn=1	psi_avgs_work=1
+10	CLOCK_BOOTTIME_ALARM	RELTIME	90670988	FAILED	100905112000	1	1	100905114000	5	100910097000	101995630000	101995649000	101995679000	tick_nohz_highres_handler=5	process_timeout=1	
+11	CLOCK_TAI	ABSTIME	4174239	OK	116130443000	1	1	116130445000	11	117087101000	117134473000	117134476000	117134510000	tick_nohz_highres_handler=11	tcp_orphan_update=3,process_timeout=3,delayed_work_timer_fn=3	neigh_managed_work=2,flush_memcg_stats_dwork=1
+12	CLOCK_TAI	RELTIME	3342008	OK	121155824000	1	1	121155826000	11	122130097000	122158974000	122158979000	122159020000	tick_nohz_highres_handler=11	tcp_orphan_update=4,process_timeout=3	

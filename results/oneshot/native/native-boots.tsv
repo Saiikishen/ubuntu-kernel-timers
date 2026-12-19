@@ -1,0 +1,9 @@
+pair	mode	guest	failed	median_ms	maximum_ms	changed_devices	pm_windows	host_mono_ms_per_raw_s_entire_boot
+01	original	baseline	0	29.239	39.575	0		919.221
+01	original	custom	12	87.997	89.347	0		919.167
+02	observe	baseline	1	28.44	60.651	0	11	916.666
+02	observe	custom	12	87.514	90.263	0		916.666
+03	awake	baseline	5	31.821	87.587	34	0	916.666
+03	awake	custom	12	87.66	88.62	0		916.666
+04	quiet	baseline	4	25.596	90.942	0	0	917.161
+04	quiet	custom	12	89.868	90.187	0		916.666

@@ -33,9 +33,9 @@ with open("/dev/kvm", "r+b", buffering=0) as dev:
     [[ -x $lab/kselftest/run_kselftest.sh ]] || fail "the installed kselftest runner needs execute permission"
     if [[ $pair == --require-pair ]]; then
         [[ -s $lab/guest.cpio.gz ]] || fail "missing $lab/guest.cpio.gz. Run bash scripts/pack-guest.sh in WSL."
-        [[ -s $lab/kbuild/arch/x86/boot/bzImage ]] ||
-            fail "missing the custom kernel. Run bash scripts/build-kernel.sh in WSL."
-        echo "Comparison guest and custom kernel available."
+        local comparison_kernel
+        comparison_kernel=$(custom_kernel_path)
+        printf 'Comparison guest available with kernel %s\n' "$comparison_kernel"
     fi
     # Include file contents, not checkout timestamps, so clean clones can
     # share an existing lab. Verify the outputs too, including after a retry.

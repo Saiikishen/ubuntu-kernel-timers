@@ -68,7 +68,11 @@ fi
 for name in "${kvm_events[@]}"; do
     enable "kvm/$name" "$cpus" 'lab vCPU execution contexts'
 done
-enable kvm/kvm_pio "$cpus && port == 233" 'lab vCPU marker port E9'
+if [[ ${4:-} == ttyS1 ]]; then
+    enable kvm/kvm_pio "$cpus && port == 760" 'lab vCPU marker port COM2'
+else
+    enable kvm/kvm_pio "$cpus && port == 233" 'lab vCPU marker port E9'
+fi
 # Legacy xAPIC and x2APIC forms of LVT Timer, Initial Count and Divide Configuration.
 enable kvm/kvm_apic "$cpus && (reg == 800 || reg == 896 || reg == 992)" 'lab vCPU LAPIC timer registers'
 enable kvm/kvm_msr "$cpus && write == 1 && (ecx == 1760 || ecx == 2098 || ecx == 2104 || ecx == 2110)" 'lab vCPU TSC deadline and x2APIC timer register writes'
