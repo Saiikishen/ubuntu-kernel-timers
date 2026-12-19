@@ -1,4 +1,30 @@
-# Comparing Ubuntu kernel timer selftests under QEMU
+# TimerLab · Ubuntu kernel timer diagnostics for QEMU/KVM
+
+TimerLab investigates a practical question. When a Linux sleep test reports a late wakeup, did the delay also show up on the host? It aligns guest timer events, KVM deadlines, WSL clock adjustments and Windows timestamps, then reports which measurements agree.
+
+## Try v1.0
+
+From the checkout, with Python 3.10 or newer, run
+
+```sh
+python timerlab.py
+```
+
+This offline replay uses only the Python standard library. On systems with a `python3` command, use `python3 timerlab.py`. It rebuilds two complete guest traces and a separate clock study, compares the stock and custom kernel runs, and prints a new `runs/<id>/report.md` alongside `report.json`. No VM, administrator privileges or network connection are needed.
+
+**Expected result** — The recorded kernel test shows `FAIL`. Seven of 19 one-second groups exceeded 40 ms of mean delay. The reconstruction reproduced 19 of 19 verdicts, with a maximum difference of 0.546 ms. A completed diagnosis exits successfully. Use `--fail-on-test` to treat a failing traced test as an error in automation.
+
+For a new measurement on a prepared Windows + WSL2/KVM machine, use Windows Python from PowerShell.
+
+```powershell
+python timerlab.py run
+```
+
+This checks the lab, prepares the instrumented image, boots the stock kernel and records the guest and host together. The WSL collectors use root privileges and temporary kernel probes. The VM and build use a non-root account. Capture observes the host clocks without setting them. A fresh checkout still needs the Linux lab inputs for live work.
+
+**[Setup, commands and interpretation](USAGE.md)** · [Fresh-checkout capture](results/v1-live/report.md) · [Kernel comparison](results/comparison.md) · [Investigation index](#what-the-experiments-show)
+
+## What the experiments show
 
 This personal project boots two x86-64 Linux kernels with the same Ubuntu 24.04.5 Base filesystem and runs the default Linux `timers` selftests in each guest. The baseline is Ubuntu's packaged `6.8.0-155-generic` kernel. The second kernel is a local build of Ubuntu source package `6.8.0-155.155` with a small QEMU-specific configuration and a `-timerlab` release suffix.
 

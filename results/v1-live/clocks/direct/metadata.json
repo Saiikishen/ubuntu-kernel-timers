@@ -1,0 +1,19 @@
+{
+  "kernel": "6.6.87.2-microsoft-standard-WSL2",
+  "device": "/dev/ptp0",
+  "clock_name": "hyperv",
+  "boot_id": "0f49be6b-34dd-41d4-a702-f8965e20676f",
+  "clocksource": "tsc",
+  "seconds": 480.0,
+  "hz": 10,
+  "tries": 3,
+  "user_hz": 100,
+  "ptp_sys_offset_precise": {
+    "errno": 95,
+    "message": "Operation not supported"
+  },
+  "ptp_sys_offset_extended": {
+    "errno": 95,
+    "message": "Operation not supported"
+  }
+}

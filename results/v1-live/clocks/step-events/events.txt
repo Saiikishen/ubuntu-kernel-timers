@@ -1,0 +1,129 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 117/117   #P:16
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+         python3-2144    [008] .....    75.551478: tracing_mark_write: CLOCK_OFFSET_BEGIN
+          <idle>-0       [000] ..s1.    80.243497: hv_anchor: host_100ns=134421676993136048 ref_100ns=805848388
+         chronyd-256     [000] d..1.    80.357492: discipline: modes=28
+         chronyd-256     [000] d..1.    80.357546: discipline: modes=16386 freq_scaled_ppm=2973284 tick_us=9975
+         chronyd-256     [000] d..1.    80.357557: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.    80.357733: discipline: modes=28
+          <idle>-0       [000] ..s1.    85.258877: hv_anchor: host_100ns=134421677043289875 ref_100ns=856002197
+         chronyd-256     [000] d..1.    89.091635: discipline: modes=28
+         chronyd-256     [000] d..1.    89.091646: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.    89.091656: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.    89.091662: discipline: modes=28
+          <idle>-0       [000] ..s1.    90.259180: hv_anchor: host_100ns=134421677093292876 ref_100ns=906005227
+          <idle>-0       [000] ..s1.    95.273767: hv_anchor: host_100ns=134421677143438844 ref_100ns=956151139
+         chronyd-256     [000] d..1.    97.826911: discipline: modes=28
+         chronyd-256     [000] d..1.    97.826924: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.    97.826934: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.    97.826942: discipline: modes=28
+          <idle>-0       [000] ..s1.   100.274547: hv_anchor: host_100ns=134421677193446669 ref_100ns=1006158941
+ systemd-timesyn-1450    [014] .....   102.754660: inject_offset: sec=2 nsec=5486965
+ systemd-timesyn-1450    [014] .....   102.754745: inject_offset_ret: status=0
+ systemd-timesyn-1450    [014] d..1.   102.754749: discipline: modes=8476 sec=2 subsec=5486965
+          <idle>-0       [000] ..s1.   105.276077: hv_anchor: host_100ns=134421677243461817 ref_100ns=1056174149
+         chronyd-256     [000] d..1.   106.559944: discipline: modes=28
+         chronyd-256     [000] d..1.   106.559954: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.   106.559964: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.   106.560082: discipline: modes=28
+          <idle>-0       [000] ..s1.   110.279178: hv_anchor: host_100ns=134421677293492980 ref_100ns=1106205256
+          <idle>-0       [000] ..s1.   115.279503: hv_anchor: host_100ns=134421677343496254 ref_100ns=1156208502
+         chronyd-256     [000] d..1.   115.295059: discipline: modes=28
+         chronyd-256     [000] d..1.   115.295069: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.   115.295076: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.   115.295082: discipline: modes=28
+          <idle>-0       [000] ..s1.   120.293881: hv_anchor: host_100ns=134421677393639930 ref_100ns=1206352259
+         chronyd-256     [000] d..1.   124.029256: discipline: modes=28
+         chronyd-256     [000] d..1.   124.029269: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.   124.029277: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.   124.029285: discipline: modes=28
+          <idle>-0       [000] ..s1.   125.308365: hv_anchor: host_100ns=134421677443784856 ref_100ns=1256497080
+          <idle>-0       [000] ..s1.   130.309332: hv_anchor: host_100ns=134421677493794471 ref_100ns=1306506761
+         chronyd-256     [000] d..1.   132.762982: discipline: modes=28
+         chronyd-256     [000] d..1.   132.762991: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.   132.762997: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.   132.763003: discipline: modes=28
+          <idle>-0       [000] ..s1.   135.310006: hv_anchor: host_100ns=134421677543801310 ref_100ns=1356513525
+ systemd-timesyn-1450    [014] .....   138.193926: inject_offset: sec=2 nsec=948768377
+ systemd-timesyn-1450    [014] .....   138.193983: inject_offset_ret: status=0
+ systemd-timesyn-1450    [014] d..1.   138.193987: discipline: modes=8476 sec=2 subsec=948768377
+          <idle>-0       [000] ..s1.   140.310459: hv_anchor: host_100ns=134421677593805687 ref_100ns=1406517988
+         chronyd-256     [002] d..1.   141.497213: discipline: modes=28
+         chronyd-256     [002] d..1.   141.497224: discipline: modes=16386 freq_scaled_ppm=1979431 tick_us=9968
+         chronyd-256     [002] d..1.   141.497231: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [002] d..1.   141.497236: discipline: modes=28
+          <idle>-0       [000] ..s1.   145.325319: hv_anchor: host_100ns=134421677643954352 ref_100ns=1456666603
+         chronyd-256     [000] d..1.   150.232075: discipline: modes=28
+         chronyd-256     [000] d..1.   150.232090: discipline: modes=16386 freq_scaled_ppm=3161613 tick_us=9920
+         chronyd-256     [000] d..1.   150.232106: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.   150.232114: discipline: modes=28
+          <idle>-0       [000] ..s1.   150.325646: hv_anchor: host_100ns=134421677693957627 ref_100ns=1506669881
+          <idle>-0       [000] ..s1.   155.326417: hv_anchor: host_100ns=134421677743965271 ref_100ns=1556677551
+         chronyd-256     [000] d..1.   158.966900: discipline: modes=28
+         chronyd-256     [000] d..1.   158.966912: discipline: modes=16386 freq_scaled_ppm=-1989800 tick_us=9708
+         chronyd-256     [000] d..1.   158.966922: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.   158.966929: discipline: modes=28
+          <idle>-0       [000] ..s1.   160.326803: hv_anchor: host_100ns=134421677793969076 ref_100ns=1606681404
+          <idle>-0       [000] ..s1.   165.327646: hv_anchor: host_100ns=134421677843977576 ref_100ns=1656689861
+         chronyd-256     [002] d..1.   167.700591: discipline: modes=28
+         chronyd-256     [002] d..1.   167.700606: discipline: modes=16386 freq_scaled_ppm=-1599894 tick_us=9640
+         chronyd-256     [002] d..1.   167.700617: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [002] d..1.   167.700623: discipline: modes=28
+          <idle>-0       [000] ..s1.   170.331097: hv_anchor: host_100ns=134421677894012017 ref_100ns=1706724362
+ systemd-timesyn-1450    [014] .....   173.391792: inject_offset: sec=2 nsec=935175180
+ systemd-timesyn-1450    [014] .....   173.391900: inject_offset_ret: status=0
+ systemd-timesyn-1450    [014] d..1.   173.391904: discipline: modes=8476 sec=2 subsec=935175180
+          <idle>-0       [000] ..s1.   175.341631: hv_anchor: host_100ns=134421677944117356 ref_100ns=1756829707
+         chronyd-256     [002] d..1.   175.453941: discipline: modes=16386 freq_scaled_ppm=2 tick_us=10000
+         chronyd-256     [000] d..1.   176.353566: discipline: modes=28
+         chronyd-256     [000] d..1.   176.353579: discipline: modes=16386 freq_scaled_ppm=2 tick_us=10000
+         chronyd-256     [000] d..1.   176.353587: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.   176.353595: discipline: modes=28
+          <idle>-0       [000] ..s1.   180.345883: hv_anchor: host_100ns=134421677994159926 ref_100ns=1806872202
+         chronyd-256     [000] d..1.   185.087756: discipline: modes=28
+         chronyd-256     [000] d..1.   185.087768: discipline: modes=16386 freq_scaled_ppm=1165888 tick_us=9953
+         chronyd-256     [000] d..1.   185.087778: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [000] d..1.   185.088000: discipline: modes=28
+          <idle>-0       [000] ..s1.   185.348225: hv_anchor: host_100ns=134421678044183407 ref_100ns=1856895643
+          <idle>-0       [000] ..s1.   190.358285: hv_anchor: host_100ns=134421678094283986 ref_100ns=1906996194
+         chronyd-256     [002] d..1.   193.821968: discipline: modes=28
+         chronyd-256     [002] d..1.   193.821978: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [002] d..1.   193.821985: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [002] d..1.   193.821992: discipline: modes=28
+          <idle>-0       [000] ..s1.   195.366102: hv_anchor: host_100ns=134421678144362080 ref_100ns=1957074320
+          <idle>-0       [000] ..s1.   200.374924: hv_anchor: host_100ns=134421678194450373 ref_100ns=2007162609
+         chronyd-256     [002] d..1.   202.556438: discipline: modes=28
+         chronyd-256     [002] d..1.   202.556450: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [002] d..1.   202.556460: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [002] d..1.   202.556468: discipline: modes=28
+          <idle>-0       [000] ..s1.   205.375862: hv_anchor: host_100ns=134421678244459732 ref_100ns=2057171973
+ systemd-timesyn-1450    [014] .....   208.703308: inject_offset: sec=2 nsec=844630241
+ systemd-timesyn-1450    [014] .....   208.703384: inject_offset_ret: status=0
+ systemd-timesyn-1450    [014] d..1.   208.703387: discipline: modes=8476 sec=2 subsec=844630241
+          <idle>-0       [000] ..s1.   210.391692: hv_anchor: host_100ns=134421678294618080 ref_100ns=2107330301
+         chronyd-256     [004] d..1.   211.290489: discipline: modes=28
+         chronyd-256     [004] d..1.   211.290504: discipline: modes=16386 freq_scaled_ppm=-3085566 tick_us=9915
+         chronyd-256     [004] d..1.   211.290514: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [004] d..1.   211.290520: discipline: modes=28
+          <idle>-0       [000] ..s1.   215.391874: hv_anchor: host_100ns=134421678344619775 ref_100ns=2157332068
+         chronyd-256     [004] d..1.   220.025356: discipline: modes=28
+         chronyd-256     [004] d..1.   220.025367: discipline: modes=16386 freq_scaled_ppm=345602 tick_us=9741
+         chronyd-256     [004] d..1.   220.025387: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [004] d..1.   220.025394: discipline: modes=28
+          <idle>-0       [000] ..s1.   220.392228: hv_anchor: host_100ns=134421678394623266 ref_100ns=2207335606
+          <idle>-0       [000] ..s1.   225.393216: hv_anchor: host_100ns=134421678444633189 ref_100ns=2257345461
+         chronyd-256     [004] d..1.   228.759383: discipline: modes=28
+         chronyd-256     [004] d..1.   228.759394: discipline: modes=16386 freq_scaled_ppm=-1607556 tick_us=9329
+         chronyd-256     [004] d..1.   228.759401: discipline: modes=16386 freq_scaled_ppm=-2184533 tick_us=9167
+         chronyd-256     [004] d..1.   228.759408: discipline: modes=28
+         python3-2144    [006] .....   229.025484: tracing_mark_write: CLOCK_OFFSET_END

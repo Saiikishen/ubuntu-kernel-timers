@@ -1,0 +1,12 @@
+probe	hits	misses
+set_wall	0	0
+set_wall_ret	0	0
+inject_offset	4	0
+inject_offset_ret	4	0
+discipline	4403	0
+sleep_inject	0	0
+clocksource_notify	0	0
+suspend	0	0
+resume	0	0
+hv_anchor	30	0
+hv_sync_work	0	0

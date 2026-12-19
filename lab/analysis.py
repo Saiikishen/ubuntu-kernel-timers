@@ -82,6 +82,8 @@ def import_run(source, out):
 
 
 def trial_summary(path):
+    if not read_json(path / "host-clock.json").get("protocol_ok"):
+        raise ValueError("Incomplete Windows marker protocol")
     for script in ("lapic-timers", "nsleep-lapic", "nsleep-deadlines", "analyze-nsleep-clocks"):
         execute(f"trace/{script}.py", path)
     groups = rows(path / "nsleep-countdown-groups.tsv")
@@ -96,14 +98,18 @@ def trial_summary(path):
     errors = [abs(int(r["reconstructed_original_ns"]) - int(r["observed_original_ns"])) for r in complete]
     agree = sum((int(r["reconstructed_original_ns"]) > BOUND_NS) == (r["verdict"] == "FAIL")
                 for r in complete)
-    ticks = {int(r["tick_us"]) for r in rows(path / "host-discipline.tsv")}
+    ticks = {int(r["tick_us"]) for r in rows(path / "host-clock-pairs.tsv")}
+    failures = [r for r in markers if r["verdict"] == "FAIL"]
+    external = sum(int(r["raw_marker_mean_excess_low_ns"]) > BOUND_NS
+                   and int(r["windows_receipt_mean_excess_ns"]) > BOUND_NS for r in failures)
     return dict(directory=path.name, kernel=(path / "kernel-release.txt").read_text().strip(),
                 clocksource=(path / "clocksource.txt").read_text().strip(), clock_verdicts=clocks,
                 groups=len(groups), failed_groups=sum(r["verdict"] == "FAIL" for r in groups),
                 timers=matched, total_timers=sum(int(r["total"]) for r in groups),
                 unique_injections=sum(int(r["unique_injections"]) for r in groups),
                 reconstructed=len(complete), agreement=agree, max_error_ns=max(errors, default=None),
-                sampled_tick_us=sorted(ticks))
+                sampled_tick_us=sorted(ticks), failed_all_lengths=len(failures),
+                failures_above_bound_both_receivers=external)
 
 
 def analyze(out, mode):
@@ -116,6 +122,8 @@ def analyze(out, mode):
     clocks = out / "clocks"
     boot = out / "guest/host-boot-id.txt"
     host = boot.read_text().strip() if boot.exists() else None
+    if host == "" or (mode == "run" and not host):
+        raise ValueError("Missing WSL boot identity for the live trace")
     if discipline.exists():
         metadata = (discipline / "host.txt").read_text().splitlines()
         if host and f"boot_id={host}" not in metadata:
@@ -172,16 +180,21 @@ def markdown(result, out):
         fails = ", ".join(k for k, v in t["clock_verdicts"].items() if v == "FAIL") or "none"
         ticks = ", ".join(map(str, t["sampled_tick_us"])) or "unavailable"
         lines.extend(["", f"[{d} clock measurements]({d}/nsleep-clock-report.md) on "
-                      f"{t['kernel']} with {t['clocksource']}. Failed clocks include {fails}. "
-                      f"Sampled WSL tick values in microseconds were {ticks}."])
+                      f"{t['kernel']} with {t['clocksource']}. "
+                      f"WSL tick samples were {ticks} microseconds."])
+        if t["failed_all_lengths"]:
+            lines.append(f"Failing clocks were {fails}. Across all sleep lengths, WSL RAW and Windows "
+                         f"both exceeded 40 ms for {t['failures_above_bound_both_receivers']} of "
+                         f"{t['failed_all_lengths']} failing groups.")
     lines.extend(["", "Reconstruction uses the matched host timer deadlines and measured guest overhead. "
                   "Only complete groups enter the agreement and error columns. Windows receipt times include "
                   "transport delay. Agreement alone cannot identify the cause."])
     if "discipline" in result:
         tick = result["discipline"]
         tasks = ", ".join(tick["tasks"]) or "none recorded"
-        lines.extend(["", f"[WSL tick writes](discipline/tick-writes.tsv) numbered {tick['writes']}. "
-                      f"Observed writers were {tasks}."])
+        lines.extend(["", f"The [WSL trace](discipline/tick-writes.tsv) recorded {tick['writes']} tick writes. "
+                      f"Observed writers were {tasks}." if tick['writes'] else
+                      "The [WSL trace](discipline/tick-writes.tsv) recorded no tick writes."])
     if "clocks" in result:
         c = result["clocks"]
         steps, w = c["steps"], c["windows"]
@@ -193,6 +206,8 @@ def markdown(result, out):
                       f"The [kernel trace](clocks/joined-steps.tsv) recorded {steps['successful_injections']} successful time injections.",
                       f"{steps['joined_to_ntp']} injections matched NTP packets." if c["ntp_observed"]
                       else "No NTP observer was active."])
+    else:
+        lines.extend(["", "No separate host clock trace was supplied."])
     lines.extend(["", "Zero events describe only the observation window. Missing observers provide no evidence about clock changes."])
     for label, name in (("Stock and custom kernels", "comparison.md"), ("Repeat tests", "repeats/report.md"),
                         ("KVM delivery", "host-delivery/report.md"), ("Controls", "controls/report.md"),

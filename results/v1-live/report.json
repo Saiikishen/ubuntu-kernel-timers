@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "mode": "analyze",
+  "threshold_ns": 40000000,
+  "trials": [
+    {
+      "directory": "guest",
+      "kernel": "6.8.0-155-generic",
+      "clocksource": "kvm-clock",
+      "clock_verdicts": {
+        "CLOCK_REALTIME": "FAIL",
+        "CLOCK_MONOTONIC": "FAIL",
+        "CLOCK_BOOTTIME": "FAIL",
+        "CLOCK_REALTIME_ALARM": "FAIL",
+        "CLOCK_BOOTTIME_ALARM": "FAIL",
+        "CLOCK_TAI": "FAIL"
+      },
+      "groups": 9,
+      "failed_groups": 6,
+      "timers": 90,
+      "total_timers": 90,
+      "unique_injections": 86,
+      "reconstructed": 9,
+      "agreement": 9,
+      "max_error_ns": 1573213,
+      "sampled_tick_us": [
+        9167,
+        9897,
+        10000
+      ],
+      "failed_all_lengths": 6,
+      "failures_above_bound_both_receivers": 6
+    }
+  ],
+  "discipline": {
+    "writes": 35,
+    "tasks": [
+      "chronyd"
+    ]
+  },
+  "clocks": {
+    "windows": {
+      "overlap_samples": 1444,
+      "phc_within_windows_bracket": 1444,
+      "roundtrip_at_most_2ms": 1444,
+      "median_roundtrip_ns": 461050.0,
+      "median_phc_minus_windows_midpoint_ns": 32441.5,
+      "largest_absolute_midpoint_ns": 416445,
+      "windows_utc_minus_qpc_midpoint_span_ns": 104650,
+      "wsl_raw_minus_qpc_midpoint_span_ns": 677630
+    },
+    "steps": {
+      "successful_injections": 4,
+      "joined_to_ntp": 4,
+      "joined_to_ptp_window": 4
+    },
+    "wall_steps": 4,
+    "same_boot_verified": true,
+    "ntp_observed": true
+  },
+  "failed_clocks": 6,
+  "status": "FAIL"
+}

@@ -1,0 +1,17 @@
+{
+  "windows": {
+    "overlap_samples": 1444,
+    "phc_within_windows_bracket": 1444,
+    "roundtrip_at_most_2ms": 1444,
+    "median_roundtrip_ns": 461050.0,
+    "median_phc_minus_windows_midpoint_ns": 32441.5,
+    "largest_absolute_midpoint_ns": 416445,
+    "windows_utc_minus_qpc_midpoint_span_ns": 104650,
+    "wsl_raw_minus_qpc_midpoint_span_ns": 677630
+  },
+  "steps": {
+    "successful_injections": 4,
+    "joined_to_ntp": 4,
+    "joined_to_ptp_window": 4
+  }
+}

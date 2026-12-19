@@ -1,0 +1,45 @@
+{
+  "trials": 4596,
+  "failed_reads": 0,
+  "valid_epochs": 1532,
+  "missing_or_all_failed_epochs": 0,
+  "first_raw_ns": 75369254726,
+  "last_raw_ns": 228477675453,
+  "first_offset_ns": 2747083619,
+  "last_offset_ns": 1161585518,
+  "min_offset_ns": -116972239,
+  "max_offset_ns": 2833024860,
+  "median_bracket_ns": 1082.0,
+  "max_bracket_ns": 3287,
+  "event_threshold_ns": 5000000,
+  "gaps_over_three_periods": 0,
+  "intervals_with_width_at_least_threshold": 0,
+  "largest_gap_ns": 107387632,
+  "events_or_gaps": 4,
+  "steady_intervals": [
+    {
+      "tick_us": 9167,
+      "freq_scaled_ppm": -2184533,
+      "intervals": 1467,
+      "elapsed_raw_ns": 146713244537,
+      "offset_rate_ms_per_s": -83.3332490095444,
+      "phc_minus_raw_rate_ms_per_s": -5.7506737218072025e-05
+    },
+    {
+      "tick_us": 9897,
+      "freq_scaled_ppm": 2383765,
+      "intervals": 49,
+      "elapsed_raw_ns": 4901185537,
+      "offset_rate_ms_per_s": -10.263747132248179,
+      "phc_minus_raw_rate_ms_per_s": 0.0001148701667687958
+    },
+    {
+      "tick_us": 10000,
+      "freq_scaled_ppm": 2,
+      "intervals": 8,
+      "elapsed_raw_ns": 793737424,
+      "offset_rate_ms_per_s": 0.0001184270731828313,
+      "phc_minus_raw_rate_ms_per_s": -3.0236699536042035e-05
+    }
+  ]
+}

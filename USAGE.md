@@ -1,0 +1,70 @@
+# TimerLab v1.0
+
+## Reproduce a result without a VM
+
+Use a fresh checkout with Python 3.10 or newer. The examples use `python`. Substitute `python3` on Linux as needed.
+
+```sh
+git clone https://github.com/Saiikishen/ubuntu-kernel-timers.git
+cd ubuntu-kernel-timers
+python timerlab.py
+```
+
+This is equivalent to `python timerlab.py replay`. The command prints the destination immediately and writes a Markdown report, JSON summary, input copies and recalculated tables. Each run gets a new directory. An explicit `--output` must also be new. The runner protects the bundled `results/` directory.
+
+| Command | What it does |
+| --- | --- |
+| `python timerlab.py doctor --offline` | Check that key inputs exist. Replay performs the full analysis. |
+| `python timerlab.py replay --full` | Also regenerate the repeat, signal, KVM delivery, tick control and Windows history tables. Existing figures are illustrations. Plotting is separate. |
+| `python timerlab.py analyze results/v1-live --output runs/check` | Recompute a simultaneous capture from the release test. Also accepts a previous run directory or a traced `nsleep` trial with KVM and Windows markers. |
+| `python timerlab.py report runs/check` | Print a saved report. Add `--json` for the machine-readable version. |
+| `python -B -m unittest discover -s tests -v` | Run the offline regression suite. |
+
+The historical sleep study uses the two complete trials, `rep1` and `rep2-repeat`. The interrupted `rep2` remains in the repository for inspection. The original clock-offset study ran on another WSL boot. Its events cannot explain individual sleeps in the earlier trace. For simultaneous evidence use [the release capture](results/v1-live/report.md).
+
+## Run a live measurement
+
+The supported live setup uses Windows Python 3.10+, an x86-64 Ubuntu WSL2 distribution, a non-root login, KVM nesting and a checkout on a Windows drive visible from WSL. It needs Linux Python, QEMU with KVM and the `pc-i440fx-10.0` machine, and the lab's pinned Ubuntu kernel and selftests. The [original build instructions](README.md#reproduce-the-experiment) list dependencies.
+
+On a new machine, prepare the Linux inputs once in Ubuntu from the mounted checkout. Preparation downloads packages if missing. Their availability depends on the configured Ubuntu repositories. Keep the lab on the Linux filesystem.
+
+```bash
+bash scripts/prepare.sh
+```
+
+For the optional stock and custom comparison, also run `bash scripts/pack-guest.sh` and `bash scripts/build-kernel.sh` in WSL. An existing lab can be reused across clean checkouts. From **PowerShell**, one command runs the measured experiment.
+
+```powershell
+python timerlab.py run
+```
+
+1. Check the Linux user, QEMU, KVM API, kernel tracing facilities and cached lab files. Use `python timerlab.py doctor` to perform just the preliminary checks.
+2. Verify the cached guest image and timestamp shim, rebuilding them as needed. A missing Ubuntu Base archive requires a download.
+3. Start private WSL tracing and clock observers, boot the packaged Ubuntu kernel and collect the instrumented upstream `nsleep-lat` test. Windows receives marker timestamps through localhost. The isolated VM has no network interface or persistent disk.
+4. Stop the observers, validate trace completeness and align guest timers with the programmed host deadlines. Results appear under `runs/` in a few minutes on the tested system.
+
+| Live option | Purpose |
+| --- | --- |
+| `--compare` | First boot the stock and custom kernels with the same uninstrumented guest, run both nine-program suites and generate `comparison.md`. The subsequent traced boot uses the stock kernel. Allow roughly 20 additional minutes on the original machine. |
+| `--minimal` | Keep guest, KVM and Windows marker capture, skipping separate WSL tick writer, Hyper-V, Windows wall-clock and NTP observers. |
+| `--distro Ubuntu --linux-user USER` | Override the default distribution and its Linux login. |
+| `--lab-dir /absolute/path` | Override the default Linux lab at `~/ubuntu-kernel-timers-lab`. |
+| `--qemu-bin /absolute/path` | Override the QEMU binary. The launcher tries the local build at `~/qemu-dev/build/qemu-system-x86_64`, then the WSL system path. |
+
+The same configuration options work with `doctor`. Use a new path inside the checkout for live `--output`. Avoid overlapping live sessions so the VMs do not compete for CPU time.
+
+### Host requirements and scope
+
+WSL root access is used for private tracefs instances, temporary kprobes and device access. The build and VM run as the selected non-root account with the KVM group. Use trusted source and a development host. The observers read the current time settings. They do not set the host clock or restart synchronization services.
+
+The host must expose the KVM module section bounds and required tracepoints. Full monitoring also uses `/dev/ptp_hyperv` and kernel probe support. Private Hyper-V field probes are enabled only on the verified `6.6.87.2-microsoft-standard-WSL2` release. Other builds still require compatible public events and probe targets. Ubuntu NTP metadata is collected when systemd-timesyncd is active. The tool does not send its own NTP queries during this run.
+
+If a monitor is unavailable, inspect the named log and retry with `--minimal`. Incomplete captures remain available for debugging. Live logs can include host paths, kernel builder names, server names or identifiers. Review them before publishing. `runs/` is ignored by Git.
+
+## Read the verdict
+
+- **Exit 0** means the command completed, including diagnoses of kernel failures. **Exit 1** with `--fail-on-test` means the traced `nsleep-lat` reported failures. **Exit 2** indicates usage, capture or analysis failure. The separate suite results are in `comparison.md`.
+- The test checks the mean excess of ten sleeps against a strict 40 ms bound. Clock verdicts include all attempted lengths. The reconstruction table covers one-second groups only. A failing relative group can stop a clock before its absolute group runs.
+- A host timer match and a uniquely attributed interrupt are different measurements. The reconstruction uses matched host deadlines, guest timing and measured test overhead. Only groups with all ten final timers count toward agreement. This is a consistency check on the same trace.
+- The external check compares the WSL RAW lower bound and Windows receipt mean with 40 ms. Transport and instrumentation add uncertainty. Tick writes may reapply an existing setting. A quiet, complete interval reports zero events. Missing boundaries, lost events or incompatible boot IDs invalidate a trace.
+- Each study has a deeper guide covering [repeat runs](REPEATS.md), [guest wakeups](TRACING.md), [KVM delivery](HOST-DELIVERY.md), [tick adjustments](TICK-NSLEEP.md), [clock offsets](CLOCK-OFFSET.md) and [Windows history](WINDOWS-NTP.md).
