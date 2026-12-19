@@ -1,0 +1,10 @@
+[    0.000000] Command line: console=ttyS0,115200 rdinit=/init panic=-1 loglevel=4 clocksource=tsc
+[    0.000001] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000002] tsc: Detected 3293.722 MHz processor
+[    0.009739] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.012016] Kernel command line: console=ttyS0,115200 rdinit=/init panic=-1 loglevel=4 clocksource=tsc
+[    0.038195] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.040520] tsc: Marking TSC unstable due to TSCs unsynchronized
+[    0.153281] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.168586] clocksource: Switched to clocksource kvm-clock
+[    0.176605] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns

@@ -1,0 +1,82 @@
+TAP version 13
+1..2
+# timeout set to 0
+# selftests: timers: nsleep-lat
+# TAP version 13
+# 1..9
+# # Large rel latency: 75410264 ns :not ok 1 CLOCK_REALTIME
+# # Large rel latency: 51201638 ns :not ok 2 CLOCK_MONOTONIC
+# ok 3 # SKIP CLOCK_MONOTONIC_RAW
+# ok 4 # SKIP CLOCK_REALTIME_COARSE
+# ok 5 # SKIP CLOCK_MONOTONIC_COARSE
+# # Large rel latency: 85047725 ns :not ok 6 CLOCK_BOOTTIME
+# # Large rel latency: 91385772 ns :not ok 7 CLOCK_REALTIME_ALARM
+# # Large rel latency: 60665610 ns :not ok 8 CLOCK_BOOTTIME_ALARM
+# # Large rel latency: 91144189 ns :not ok 9 CLOCK_TAI
+# # Totals: pass:0 fail:6 xfail:0 xpass:0 skip:3 error:0
+not ok 1 selftests: timers: nsleep-lat # exit=1
+# timeout set to 0
+# selftests: timers: set-timer-lat
+# Setting timers for every 1 seconds
+# CLOCK_REALTIME         ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_REALTIME         ABSTIME PERIODIC max latency:   89447941 ns : [FAILED]
+# CLOCK_REALTIME         RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_REALTIME         RELTIME PERIODIC max latency:   89432864 ns : [FAILED]
+# CLOCK_REALTIME         ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_REALTIME         ABSTIME ONE-SHOT max latency:   88584878 ns : [FAILED]
+# CLOCK_REALTIME         ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_REALTIME         RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_REALTIME         RELTIME ONE-SHOT max latency:   87703844 ns : [FAILED]
+# CLOCK_REALTIME         RELTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_MONOTONIC        ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_MONOTONIC        ABSTIME PERIODIC max latency:   87847618 ns : [FAILED]
+# CLOCK_MONOTONIC        RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_MONOTONIC        RELTIME PERIODIC max latency:   88945726 ns : [FAILED]
+# CLOCK_MONOTONIC        ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_MONOTONIC        ABSTIME ONE-SHOT max latency:   88751617 ns : [FAILED]
+# CLOCK_MONOTONIC        ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_MONOTONIC        RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_MONOTONIC        RELTIME ONE-SHOT max latency:   87872587 ns : [FAILED]
+# CLOCK_MONOTONIC        RELTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_BOOTTIME         ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME         ABSTIME PERIODIC max latency:   87858389 ns : [FAILED]
+# CLOCK_BOOTTIME         RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME         RELTIME PERIODIC max latency:   84978671 ns : [FAILED]
+# CLOCK_BOOTTIME         ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME         ABSTIME ONE-SHOT max latency:   88669146 ns : [FAILED]
+# CLOCK_BOOTTIME         ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_BOOTTIME         RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME         RELTIME ONE-SHOT max latency:   87690469 ns : [FAILED]
+# CLOCK_BOOTTIME         RELTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_REALTIME_ALARM   ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_REALTIME_ALARM   ABSTIME PERIODIC max latency:   87333961 ns : [FAILED]
+# CLOCK_REALTIME_ALARM   RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_REALTIME_ALARM   RELTIME PERIODIC max latency:   88896262 ns : [FAILED]
+# CLOCK_REALTIME_ALARM   ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_REALTIME_ALARM   ABSTIME ONE-SHOT max latency:   88706531 ns : [FAILED]
+# CLOCK_REALTIME_ALARM   ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_REALTIME_ALARM   RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_REALTIME_ALARM   RELTIME ONE-SHOT max latency:   87872896 ns : [FAILED]
+# CLOCK_REALTIME_ALARM   RELTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_BOOTTIME_ALARM   ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME_ALARM   ABSTIME PERIODIC max latency:   85964105 ns : [FAILED]
+# CLOCK_BOOTTIME_ALARM   RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME_ALARM   RELTIME PERIODIC max latency:   88859884 ns : [FAILED]
+# CLOCK_BOOTTIME_ALARM   ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME_ALARM   ABSTIME ONE-SHOT max latency:   88802655 ns : [FAILED]
+# CLOCK_BOOTTIME_ALARM   ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_BOOTTIME_ALARM   RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME_ALARM   RELTIME ONE-SHOT max latency:   87779438 ns : [FAILED]
+# CLOCK_BOOTTIME_ALARM   RELTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_TAI              ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_TAI              ABSTIME PERIODIC max latency:   87619314 ns : [FAILED]
+# CLOCK_TAI              RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_TAI              RELTIME PERIODIC max latency:   88549183 ns : [FAILED]
+# CLOCK_TAI              ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_TAI              ABSTIME ONE-SHOT max latency:   88497645 ns : [FAILED]
+# CLOCK_TAI              ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_TAI              RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_TAI              RELTIME ONE-SHOT max latency:   87601414 ns : [FAILED]
+# CLOCK_TAI              RELTIME ONE-SHOT count:                   1 : [OK]
+# # Totals: pass:0 fail:0 xfail:0 xpass:0 skip:0 error:0
+not ok 2 selftests: timers: set-timer-lat # exit=1

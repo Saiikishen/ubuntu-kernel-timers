@@ -1,0 +1,162 @@
+TAP version 13
+1..9
+# timeout set to 0
+# selftests: timers: posix_timers
+# TAP version 13
+# 1..6
+# # Testing posix timers. False negative may happen on CPU execution 
+# # based timers if other threads run on the CPU...
+# ok 1 ITIMER_VIRTUAL
+# ok 2 ITIMER_PROF
+# ok 3 ITIMER_REAL
+# ok 4 timer_create() per thread
+# ok 5 timer_create() per process
+# ok 6 check signal distribution
+# # Totals: pass:6 fail:0 xfail:0 xpass:0 skip:0 error:0
+ok 1 selftests: timers: posix_timers
+# timeout set to 0
+# selftests: timers: nanosleep
+# TAP version 13
+# 1..12
+# ok 1 CLOCK_REALTIME                 
+# ok 2 CLOCK_MONOTONIC                
+# ok 3 # SKIP CLOCK_PROCESS_CPUTIME_ID       
+# ok 4 # SKIP CLOCK_THREAD_CPUTIME_ID        
+# ok 5 # SKIP CLOCK_MONOTONIC_RAW            
+# ok 6 # SKIP CLOCK_REALTIME_COARSE          
+# ok 7 # SKIP CLOCK_MONOTONIC_COARSE         
+# ok 8 CLOCK_BOOTTIME                 
+# ok 9 CLOCK_REALTIME_ALARM           
+# ok 10 CLOCK_BOOTTIME_ALARM           
+# ok 11 # SKIP UNKNOWN_CLOCKID                
+# ok 12 CLOCK_TAI                      
+# # Totals: pass:6 fail:0 xfail:0 xpass:0 skip:6 error:0
+ok 2 selftests: timers: nanosleep
+# timeout set to 0
+# selftests: timers: nsleep-lat
+# TAP version 13
+# 1..9
+# # Large rel latency: 90118230 ns :not ok 1 CLOCK_REALTIME
+# # Large rel latency: 42645388 ns :not ok 2 CLOCK_MONOTONIC
+# ok 3 # SKIP CLOCK_MONOTONIC_RAW
+# ok 4 # SKIP CLOCK_REALTIME_COARSE
+# ok 5 # SKIP CLOCK_MONOTONIC_COARSE
+# # Large rel latency: 91111550 ns :not ok 6 CLOCK_BOOTTIME
+# # Large rel latency: 85631813 ns :not ok 7 CLOCK_REALTIME_ALARM
+# # Large rel latency: 48088859 ns :not ok 8 CLOCK_BOOTTIME_ALARM
+# # Large rel latency: 91114732 ns :not ok 9 CLOCK_TAI
+# # Totals: pass:0 fail:6 xfail:0 xpass:0 skip:3 error:0
+not ok 3 selftests: timers: nsleep-lat # exit=1
+# timeout set to 0
+# selftests: timers: set-timer-lat
+# Setting timers for every 1 seconds
+# CLOCK_REALTIME         ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_REALTIME         ABSTIME PERIODIC max latency:   88322624 ns : [FAILED]
+# CLOCK_REALTIME         RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_REALTIME         RELTIME PERIODIC max latency:   88392494 ns : [FAILED]
+# CLOCK_REALTIME         ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_REALTIME         ABSTIME ONE-SHOT max latency:   88735005 ns : [FAILED]
+# CLOCK_REALTIME         ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_REALTIME         RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_REALTIME         RELTIME ONE-SHOT max latency:     407055 ns : [OK]
+# CLOCK_REALTIME         RELTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_MONOTONIC        ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_MONOTONIC        ABSTIME PERIODIC max latency:   88008092 ns : [FAILED]
+# CLOCK_MONOTONIC        RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_MONOTONIC        RELTIME PERIODIC max latency:   89051928 ns : [FAILED]
+# CLOCK_MONOTONIC        ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_MONOTONIC        ABSTIME ONE-SHOT max latency:   88124594 ns : [FAILED]
+# CLOCK_MONOTONIC        ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_MONOTONIC        RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_MONOTONIC        RELTIME ONE-SHOT max latency:   88143440 ns : [FAILED]
+# CLOCK_MONOTONIC        RELTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_BOOTTIME         ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME         ABSTIME PERIODIC max latency:   87301369 ns : [FAILED]
+# CLOCK_BOOTTIME         RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME         RELTIME PERIODIC max latency:   87974439 ns : [FAILED]
+# CLOCK_BOOTTIME         ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME         ABSTIME ONE-SHOT max latency:     622103 ns : [OK]
+# CLOCK_BOOTTIME         ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_BOOTTIME         RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME         RELTIME ONE-SHOT max latency:   88501692 ns : [FAILED]
+# CLOCK_BOOTTIME         RELTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_REALTIME_ALARM   ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_REALTIME_ALARM   ABSTIME PERIODIC max latency:   87919865 ns : [FAILED]
+# CLOCK_REALTIME_ALARM   RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_REALTIME_ALARM   RELTIME PERIODIC max latency:   88387084 ns : [FAILED]
+# CLOCK_REALTIME_ALARM   ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_REALTIME_ALARM   ABSTIME ONE-SHOT max latency:   88230947 ns : [FAILED]
+# CLOCK_REALTIME_ALARM   ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_REALTIME_ALARM   RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_REALTIME_ALARM   RELTIME ONE-SHOT max latency:   87449270 ns : [FAILED]
+# CLOCK_REALTIME_ALARM   RELTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_BOOTTIME_ALARM   ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME_ALARM   ABSTIME PERIODIC max latency:   90633939 ns : [FAILED]
+# CLOCK_BOOTTIME_ALARM   RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME_ALARM   RELTIME PERIODIC max latency:   89118437 ns : [FAILED]
+# CLOCK_BOOTTIME_ALARM   ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME_ALARM   ABSTIME ONE-SHOT max latency:   88301842 ns : [FAILED]
+# CLOCK_BOOTTIME_ALARM   ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_BOOTTIME_ALARM   RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_BOOTTIME_ALARM   RELTIME ONE-SHOT max latency:   88120607 ns : [FAILED]
+# CLOCK_BOOTTIME_ALARM   RELTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_TAI              ABSTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_TAI              ABSTIME PERIODIC max latency:   89062178 ns : [FAILED]
+# CLOCK_TAI              RELTIME PERIODIC timer fired early:       0 : [OK]
+# CLOCK_TAI              RELTIME PERIODIC max latency:   88457288 ns : [FAILED]
+# CLOCK_TAI              ABSTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_TAI              ABSTIME ONE-SHOT max latency:   88066003 ns : [FAILED]
+# CLOCK_TAI              ABSTIME ONE-SHOT count:                   1 : [OK]
+# CLOCK_TAI              RELTIME ONE-SHOT timer fired early:       0 : [OK]
+# CLOCK_TAI              RELTIME ONE-SHOT max latency:     309772 ns : [OK]
+# CLOCK_TAI              RELTIME ONE-SHOT count:                   1 : [OK]
+# # Totals: pass:0 fail:0 xfail:0 xpass:0 skip:0 error:0
+not ok 4 selftests: timers: set-timer-lat # exit=1
+# timeout set to 0
+# selftests: timers: mqueue-lat
+# Mqueue latency :                          [OK]
+# # Totals: pass:0 fail:0 xfail:0 xpass:0 skip:0 error:0
+ok 5 selftests: timers: mqueue-lat
+# timeout set to 0
+# selftests: timers: inconsistency-check
+# TAP version 13
+# 1..12
+# ok 1 CLOCK_REALTIME                 
+# ok 2 CLOCK_MONOTONIC                
+# ok 3 CLOCK_PROCESS_CPUTIME_ID       
+# ok 4 CLOCK_THREAD_CPUTIME_ID        
+# ok 5 CLOCK_MONOTONIC_RAW            
+# ok 6 CLOCK_REALTIME_COARSE          
+# ok 7 CLOCK_MONOTONIC_COARSE         
+# ok 8 CLOCK_BOOTTIME                 
+# ok 9 CLOCK_REALTIME_ALARM           
+# ok 10 CLOCK_BOOTTIME_ALARM           
+# ok 11 # SKIP UNKNOWN_CLOCKID                
+# ok 12 CLOCK_TAI                      
+# # Totals: pass:11 fail:0 xfail:0 xpass:0 skip:1 error:0
+ok 6 selftests: timers: inconsistency-check
+# timeout set to 0
+# selftests: timers: raw_skew
+# Estimating clock drift: 0.0(est) 0.0(act)	[OK]
+# # Totals: pass:0 fail:0 xfail:0 xpass:0 skip:0 error:0
+ok 7 selftests: timers: raw_skew
+# timeout set to 0
+# selftests: timers: threadtest
+# Sat, 19 Dec 2026 10:40:57 +0000
+# Testing consistency with 8 threads for 30 seconds: [OK]
+# # Totals: pass:0 fail:0 xfail:0 xpass:0 skip:0 error:0
+ok 8 selftests: timers: threadtest
+# timeout set to 0
+# selftests: timers: rtcpie
+# 
+# Periodic IRQ rate is 1024Hz.
+# Counting 20 interrupts at:
+# 2Hz:	 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+# 4Hz:	 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+# 8Hz:	 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+# 16Hz:	 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+# 32Hz:	 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+# 64Hz:	 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+# 
+# 			 *** Test complete ***
+ok 9 selftests: timers: rtcpie

@@ -1,0 +1,6 @@
+variant=baseline
+qemu_version=QEMU emulator version 11.1.50
+qemu_sha256=d053dde4a904e1a5ecc003a62af637e7b95f8e416bc86095da7123e38b2f0e13
+initramfs_sha256=81a8452739a65297bf0d84b5fa5babfa71ee1f8c9164f06618811ba7c21ef9fb
+kernel_sha256=83c9ad01c3198d234cdf451e416bb10f969c369b04855be1b5bcf9133b0c13cd
+settings= -machine pc-i440fx-10.0 -accel tcg\,thread=multi -cpu Nehalem-v1 -smp 2 -m 1024M -nic none -display none -monitor none -serial stdio -no-reboot -append console=ttyS0\,115200\ rdinit=/init\ panic=-1\ loglevel=4\ lab.focus=1

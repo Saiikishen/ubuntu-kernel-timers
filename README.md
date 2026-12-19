@@ -1,0 +1,73 @@
+# Comparing Ubuntu kernel timer selftests under QEMU
+
+This personal project boots two x86-64 Linux kernels with the same Ubuntu 24.04.5 Base filesystem and runs the default Linux `timers` selftests in each guest. The baseline is Ubuntu's packaged `6.8.0-155-generic` kernel. The second kernel is a local build of Ubuntu source package `6.8.0-155.155` with a small QEMU-specific configuration and a `-timerlab` release suffix.
+
+The experiment asks whether the two configurations give the same functional results for the nine timer test programs. Both guests boot directly into the test runner with a fresh in-memory filesystem. The serial transcript records the guest's Ubuntu release, running kernel, and test output.
+
+A follow-up investigation reran the two failing programs across 12 controlled boots. Both failed in all six default KVM boots and passed in all six TCG boots on this WSL machine. Keeping KVM enabled and selecting the HPET guest clocksource then produced a pass on both programs in one additional boot of each kernel. The project pairs guest test output with per-vCPU scheduling measurements and checks which clocksource the guest actually selected. [Investigation and reproduction steps](REPEATS.md) · [Measured results](results/repeats/report.md)
+
+## Recorded result
+
+On December 19, 2026, **both kernels passed seven programs and failed the same two**, `nsleep-lat` and `set-timer-lat`. Both guests selected `kvm-clock`. The packaged harness returned zero on each run even though two programs emitted `not ok`. The comparison reads those individual records. [Full comparison](results/comparison.md) · [Baseline TAP](results/baseline/timers.tap) · [Custom TAP](results/custom/timers.tap)
+
+For example, `nsleep-lat` reported an average excess of **56.2 ms** on a relative `CLOCK_REALTIME` sleep with the stock kernel and **90.1 ms** with the custom kernel. Both exceeded the test's 40 ms bound. These are individual observations from one boot per kernel under nested virtualization. The shared failures and different latency measurements warrant repeat runs before drawing a conclusion about kernel performance.
+
+### Kernel configurations
+
+| Setting | Ubuntu generic | Local build |
+|---|---|---|
+| Kernel release | `6.8.0-155-generic` | `6.8.12-timerlab` |
+| Configured timer tick (`CONFIG_HZ`) | 1,000 Hz | 250 Hz |
+| Configured preemption | Voluntary, with dynamic preemption enabled | No forced preemption (`PREEMPT_NONE`) |
+| High-resolution timers and POSIX timers | Enabled | Enabled |
+
+Both kernels come from the same Ubuntu source package version. The packaged kernel uses Ubuntu's ABI release naming. The local build uses the version in the source Makefile and the lab's suffix. Several configuration options change together, so this comparison cannot attribute a timing difference to the tick rate alone.
+
+## Reproduce the experiment
+
+Run the commands in Ubuntu WSL from this project directory. On the original machine, open PowerShell here and enter `wsl -d Ubuntu`. The host needs an amd64 Ubuntu build environment with GCC, GNU make, binutils, flex, bison, bc, rsync, Python 3, OpenSSL development headers, and the usual shell utilities. The preparation script downloads the kernel packages, libelf headers, and cpio locally. Large files are kept under `~/ubuntu-kernel-timers-lab`. Use `LAB_DIR` to choose a different Linux filesystem. The original QEMU build is at `~/qemu-dev/build/qemu-system-x86_64`. Set `QEMU_BIN` to use another build that supports the `pc-i440fx-10.0` machine.
+
+```bash
+bash scripts/prepare.sh
+bash scripts/pack-guest.sh
+```
+
+These steps extract the packaged Ubuntu kernel, compile the timers programs from the matching source, and pack one guest image. Assemble it once for the entire comparison. The published Ubuntu Base image checksum is pinned in the packaging script.
+
+Run the baseline. On this WSL installation, the normal account needs temporary membership of the `kvm` group for the QEMU process. This command grants that access just for the run.
+
+```bash
+run_dir="results/run-$(date -u +%Y%m%dT%H%M%SZ)"
+sudo -u "$(id -un)" -g kvm -- env HOME="$HOME" ACCEL=kvm \
+    bash scripts/boot.sh baseline "$run_dir/baseline"
+```
+
+Build the custom kernel, then change only the kernel image for the second boot.
+
+```bash
+JOBS=8 bash scripts/build-kernel.sh
+sudo -u "$(id -un)" -g kvm -- env HOME="$HOME" ACCEL=kvm \
+    bash scripts/boot.sh custom "$run_dir/custom"
+python3 scripts/compare.py "$run_dir/baseline" "$run_dir/custom" \
+    > "$run_dir/comparison.md"
+cat "$run_dir/comparison.md"
+```
+
+If your account already has read/write access to `/dev/kvm`, use `ACCEL=kvm bash scripts/boot.sh …` directly. If KVM is unavailable, set `ACCEL=tcg` for **both** runs and omit sudo. Software emulation changes timer behavior. Each invocation needs a new result directory so previous captures survive reruns.
+
+## Read the evidence
+
+- `timers.tap` contains the test protocol and each program's diagnostics. Start here if a test fails.
+- `kernel-release.txt`, `kernel.config`, and `clocksource.txt` describe the running guest. The stock config comes from the Ubuntu package. The custom kernel exposes its config through `/proc/config.gz`.
+- `test-files.sha256` identifies the installed test suite. `host-manifest.txt` records the QEMU binary, guest filesystem and kernel image hashes alongside the machine settings.
+- `scripts/compare.py` checks that both guests ran the same binaries with the same emulator, guest filesystem and settings. It requires a complete test plan from each guest and reports the outcome of each top-level program. Read those outcomes even when the harness exit code is zero.
+
+The default test list comes from the pinned kernel source. Some other binaries installed alongside it exercise clock changes and are excluded by the upstream default list. The VM has no network interface or persistent disk. Timing assertions can be sensitive to WSL and host scheduling. Treat a changed outcome as a finding to investigate by repeating the run under comparable load.
+
+To trace a sleep-latency result yourself, open `~/ubuntu-kernel-timers-lab/src/tools/testing/selftests/timers/nsleep-lat.c` and look for `nanosleep_lat_test`. It takes ten samples and compares the average excess sleep time with a 40 ms bound. The corresponding `Large rel latency` or `Large abs latency` line in `timers.tap` gives the excess in nanoseconds. Divide by 1,000,000 to read milliseconds. Some clock IDs are skipped inside a program even when the program as a whole passes.
+
+## References
+
+- [Linux kernel selftests](https://docs.kernel.org/dev-tools/kselftest.html)
+- [Ubuntu Base images and checksums](https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/)
+- [Ubuntu kernel build documentation](https://ubuntu.com/kernel/docs/how-to/develop-customise/build-kernel/)

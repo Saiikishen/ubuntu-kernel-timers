@@ -1,0 +1,34 @@
+#!/bin/bash
+# PID 1 in each disposable Ubuntu Base guest.
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C HOME=/root
+set -eu
+mount -t devtmpfs devtmpfs /dev
+exec </dev/console >/dev/console 2>&1
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+ln -sfn /proc/self/fd /dev/fd
+ln -sfn /proc/self/fd/0 /dev/stdin
+ln -sfn /proc/self/fd/1 /dev/stdout
+ln -sfn /proc/self/fd/2 /dev/stderr
+mkdir -p /dev/shm /dev/pts
+mount -t tmpfs -o mode=1777 tmpfs /dev/shm
+finish() {
+    echo "timerlab: guest shutting down (status $?)"
+    sync
+    # Apply the serial settings after pending output has drained (TCSADRAIN).
+    # A reboot can otherwise discard the end of the result archive.
+    stty -F /dev/ttyS0 drain -echo || sleep 1
+    echo b > /proc/sysrq-trigger
+}
+trap finish EXIT
+mkdir -p /run /tmp
+chmod 1777 /tmp
+echo "timerlab: $(uname -srmo)"
+cat /etc/os-release
+# Keep kernel messages out of the base64 result stream.
+echo 1 > /proc/sys/kernel/printk
+/bin/bash /opt/lab/run-timers.sh /opt/kselftest /run/timer-results "$(cat /opt/lab/source-id)"
+tar -C /run/timer-results -czf /run/results.tgz .
+echo TIMERLAB_RESULT_BEGIN
+base64 /run/results.tgz
+echo TIMERLAB_RESULT_END

@@ -1,0 +1,2 @@
+CapEff:	0000000000000000
+Cpus_allowed_list:	0-15
