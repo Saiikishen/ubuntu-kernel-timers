@@ -1,0 +1,13 @@
+{
+  "wsl_boot_id": "2fb12c90-05e5-4748-8157-9969e111e79e",
+  "wsl_distro": "",
+  "period_s": 0.1,
+  "requested_duration_s": 480.0,
+  "qpc": {
+    "implementation": "QueryPerformanceCounter()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-07
+  },
+  "utc": "GetSystemTimePreciseAsFileTime, converted to Unix ns"
+}

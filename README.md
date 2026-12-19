@@ -22,7 +22,7 @@ python timerlab.py run
 
 This checks the lab, prepares the instrumented image, boots the stock kernel and records the guest and host together. The WSL collectors use root privileges and temporary kernel probes. The VM and build use a non-root account. Capture observes the host clocks without setting them. A fresh checkout still needs the Linux lab inputs for live work.
 
-**[Setup, commands and interpretation](USAGE.md)** · [Fresh-checkout capture](results/v1-live/report.md) · [Kernel comparison](results/comparison.md) · [Investigation index](#what-the-experiments-show)
+**[Setup, commands and interpretation](USAGE.md)** · [Full nine-program comparison](results/v1-comparison/README.md) · [Traced sleep test](results/v1-live/report.md) · [Investigation index](#what-the-experiments-show)
 
 ## What the experiments show
 
@@ -43,6 +43,12 @@ A five-minute clock trace found why WSL kept slowing down. Ubuntu's network time
 Native Windows NTP measurements then found Windows about 2.68 seconds behind multiple public time services. The Windows Time event log and 19 WSL boot journals show when the discrepancy was first visible and what the morning synchronization and hibernation can explain. [Windows clock history and network measurements](WINDOWS-NTP.md)
 
 ## Recorded result
+
+### Fresh checkout of v1.0.0
+
+Both kernels completed all nine programs. Each passed seven and failed `nsleep-lat` and `set-timer-lat`. The same program verdicts hid a difference in one-shot timer latency. One of 12 cases reached the 40 ms limit on the stock kernel and all 12 did on the custom build. A single pair of boots cannot isolate the effect of the kernel configuration. [Full results and verification](results/v1-comparison/README.md)
+
+### Original comparison
 
 On December 19, 2026, **both kernels passed seven programs and failed the same two**, `nsleep-lat` and `set-timer-lat`. Both guests selected `kvm-clock`. The packaged harness returned zero on each run even though two programs emitted `not ok`. The comparison reads those individual records. [Full comparison](results/comparison.md) · [Baseline TAP](results/baseline/timers.tap) · [Custom TAP](results/custom/timers.tap)
 

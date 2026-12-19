@@ -1,0 +1,4 @@
+before_epoch	after_epoch	before_raw_ns	after_raw_ns	before_offset_ns	after_offset_ns	wall_minus_mono_change_ns	phc_minus_raw_change_ns	mono_rate_residual_ns	combined_bracket_width_ns	flags
+283	284	1111257732725	1111357675222	-82527309	2915600706	3006454692	-1897	-33	3005	wall-minus-monotonic
+633	634	1146257563077	1146357620485	204196417	2879060988	2683206071	3392	9	2925	wall-minus-monotonic
+983	984	1181257640784	1181357420010	143741089	2908443804	2773017629	-26	-5	2525	wall-minus-monotonic

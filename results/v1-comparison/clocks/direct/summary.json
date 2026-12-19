@@ -1,0 +1,77 @@
+{
+  "trials": 3771,
+  "failed_reads": 0,
+  "valid_epochs": 1257,
+  "missing_or_all_failed_epochs": 0,
+  "first_raw_ns": 1082949312830,
+  "last_raw_ns": 1208557447382,
+  "first_offset_ns": 2276502658,
+  "last_offset_ns": 782650915,
+  "min_offset_ns": -82527309,
+  "max_offset_ns": 2915600706,
+  "median_bracket_ns": 1423,
+  "max_bracket_ns": 5139,
+  "event_threshold_ns": 5000000,
+  "gaps_over_three_periods": 0,
+  "intervals_with_width_at_least_threshold": 0,
+  "largest_gap_ns": 115044844,
+  "events_or_gaps": 3,
+  "steady_intervals": [
+    {
+      "tick_us": 9167,
+      "freq_scaled_ppm": -2184533,
+      "intervals": 955,
+      "elapsed_raw_ns": 95508889458,
+      "offset_rate_ms_per_s": -83.33335574485976,
+      "phc_minus_raw_rate_ms_per_s": 6.640219602583581e-05
+    },
+    {
+      "tick_us": 9212,
+      "freq_scaled_ppm": -3210150,
+      "intervals": 86,
+      "elapsed_raw_ns": 8607617048,
+      "offset_rate_ms_per_s": -78.84852383827845,
+      "phc_minus_raw_rate_ms_per_s": -0.00045866352766208703
+    },
+    {
+      "tick_us": 9270,
+      "freq_scaled_ppm": -7002,
+      "intervals": 85,
+      "elapsed_raw_ns": 8499457063,
+      "offset_rate_ms_per_s": -72.9983354702665,
+      "phc_minus_raw_rate_ms_per_s": -0.0017722308482000034
+    },
+    {
+      "tick_us": 9274,
+      "freq_scaled_ppm": 648624,
+      "intervals": 86,
+      "elapsed_raw_ns": 8606458422,
+      "offset_rate_ms_per_s": -72.59000966100292,
+      "phc_minus_raw_rate_ms_per_s": -9.550966956382283e-05
+    },
+    {
+      "tick_us": 10000,
+      "freq_scaled_ppm": 1,
+      "intervals": 4,
+      "elapsed_raw_ns": 399863481,
+      "offset_rate_ms_per_s": -4.5015363631068875e-05,
+      "phc_minus_raw_rate_ms_per_s": 4.751621716612826e-05
+    },
+    {
+      "tick_us": 10000,
+      "freq_scaled_ppm": 2,
+      "intervals": 18,
+      "elapsed_raw_ns": 1792319354,
+      "offset_rate_ms_per_s": 0.00014450549753980952,
+      "phc_minus_raw_rate_ms_per_s": -0.00014171581612012208
+    },
+    {
+      "tick_us": 10000,
+      "freq_scaled_ppm": 3,
+      "intervals": 10,
+      "elapsed_raw_ns": 992780835,
+      "offset_rate_ms_per_s": 4.532722471420392e-05,
+      "phc_minus_raw_rate_ms_per_s": -3.525450811104749e-05
+    }
+  ]
+}
