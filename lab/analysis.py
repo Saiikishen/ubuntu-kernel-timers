@@ -1,28 +1,21 @@
 """Replay observed events into new tables. Never consume cached verdicts."""
-import csv
 import json
 import shutil
 
-from . import ROOT, VERSION, execute
+from . import BOUND_NS, ROOT, VERSION, execute, rows, sleep_diagnosis
 
 ARCHIVE = ROOT / "results"
 TRIALS = ("rep1", "rep2-repeat")  # rep2 stopped before the trace was complete
-BOUND_NS = 40_000_000
 DERIVED = {
     "host-lapic.tsv", "delivery-wakes.tsv", "nsleep-lapic.tsv",
     "nsleep-guest-deadlines.tsv", "nsleep-tick-countdowns.tsv",
     "nsleep-countdown-groups.tsv", "nsleep-clock-groups.tsv", "nsleep-clock-samples.tsv",
     "stages.tsv", "wakes.tsv", "shared-wakes.tsv", "joined-steps.tsv", "tick-writes.tsv",
     "tracking-direct.tsv", "writer-during-sleep.tsv", "historical-join.tsv", "phc-comparison.tsv",
-    "join-summary.json", "events.tsv", "summary.json", "clocks.tsv", "report.md",
+    "join-summary.json", "events.tsv", "summary.json", "clocks.tsv", "report.md", "report.json",
     "nsleep-countdown-report.md", "nsleep-clock-report.md", "pidfile-location.txt",
     "rate-bounds.tsv", "growth-bounds.tsv", "sync-cycles.tsv", "archived-brackets.tsv",
 }
-
-
-def rows(path):
-    with path.open(encoding="utf-8", newline="") as stream:
-        return list(csv.DictReader(stream, delimiter="\t"))
 
 
 def read_json(path):
@@ -109,10 +102,10 @@ def trial_summary(path):
                 unique_injections=sum(int(r["unique_injections"]) for r in groups),
                 reconstructed=len(complete), agreement=agree, max_error_ns=max(errors, default=None),
                 sampled_tick_us=sorted(ticks), failed_all_lengths=len(failures),
-                failures_above_bound_both_receivers=external)
+                failures_above_bound_both_receivers=external, diagnosis=sleep_diagnosis.diagnose(path))
 
 
-def analyze(out, mode):
+def analyze(out, mode, oneshot=None):
     guests = [out / "guest"]
     if (out / "guest-2").is_dir():
         guests.append(out / "guest-2")
@@ -153,6 +146,10 @@ def analyze(out, mode):
     if (out / "baseline").exists() or (out / "custom").exists():
         execute("scripts/compare.py", out / "baseline", out / "custom", save_stdout=out / "comparison.md")
         result["comparison"] = "comparison.md"
+    if oneshot is not None:
+        # Separate experiments have separate pass criteria and observation windows.
+        result["oneshot"] = {"report": "oneshot/report.json", "status": oneshot["status"],
+                             "paired": oneshot["paired"]}
     result["failed_clocks"] = sum(v == "FAIL" for t in result["trials"] for v in t["clock_verdicts"].values())
     result["status"] = "FAIL" if result["failed_clocks"] else "PASS"
     (out / "report.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
@@ -183,12 +180,14 @@ def markdown(result, out):
                       f"{t['kernel']} with {t['clocksource']}. "
                       f"WSL tick samples were {ticks} microseconds."])
         if t["failed_all_lengths"]:
-            lines.append(f"Failing clocks were {fails}. Across all sleep lengths, WSL RAW and Windows "
-                         f"both exceeded 40 ms for {t['failures_above_bound_both_receivers']} of "
-                         f"{t['failed_all_lengths']} failing groups.")
+            lines.append(f"Failing clocks were {fails}.")
     lines.extend(["", "Reconstruction uses the matched host timer deadlines and measured guest overhead. "
                   "Only complete groups enter the agreement and error columns. Windows receipt times include "
                   "transport delay. Agreement alone cannot identify the cause."])
+    for t in trials:
+        lines.extend(["", f"## Sleep diagnosis for {t['directory']}", "",
+                      *sleep_diagnosis.markdown(t["diagnosis"])])
+    lines.extend(["", "## Host clocks"])
     if "discipline" in result:
         tick = result["discipline"]
         tasks = ", ".join(tick["tasks"]) or "none recorded"
@@ -198,7 +197,7 @@ def markdown(result, out):
     if "clocks" in result:
         c = result["clocks"]
         steps, w = c["steps"], c["windows"]
-        lines.extend(["", "## Host clocks", "",
+        lines.extend(["",
                       "Host boot IDs match." if c["same_boot_verified"] else
                       "Separate clock study. Its events cannot be assigned to these guest sleeps.", "",
                       f"Hyper-V fell inside {w['phc_within_windows_bracket']}/{w['overlap_samples']} Windows time brackets. "
@@ -209,6 +208,12 @@ def markdown(result, out):
     else:
         lines.extend(["", "No separate host clock trace was supplied."])
     lines.extend(["", "Zero events describe only the observation window. Missing observers provide no evidence about clock changes."])
+    if "oneshot" in result:
+        paired = result["oneshot"]["paired"]
+        lines.extend(["", "## Separate one-shot study", "",
+                      f"{paired['failed']}/{paired['cases']} marked one-shot cases reached 40 ms. "
+                      "These results have their own verdict and do not change the nsleep-lat status.",
+                      "", "[Study report](oneshot/report.md) | [Explore cases](oneshot/report.html)"])
     for label, name in (("Stock and custom kernels", "comparison.md"), ("Repeat tests", "repeats/report.md"),
                         ("KVM delivery", "host-delivery/report.md"), ("Controls", "controls/report.md"),
                         ("Signal wakes", "trace/wakes.tsv"), ("Windows rate bounds", "windows-ntp/rate-bounds.tsv")):

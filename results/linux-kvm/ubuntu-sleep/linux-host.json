@@ -1,0 +1,21 @@
+{
+  "version": "1.1.0.dev0",
+  "host": {
+    "kind": "virtualized-linux",
+    "release": "6.8.0-155-generic",
+    "hypervisor": true,
+    "detector": "unavailable",
+    "boot_id": "36593cc2-d485-4cf8-84da-013bed368108",
+    "clocksource": "kvm-clock",
+    "cpu": "AMD Ryzen 9 6900HS with Radeon Graphics"
+  },
+  "machine": "pc-i440fx-10.0",
+  "workloads": [
+    "nsleep"
+  ],
+  "variants": [
+    "baseline"
+  ],
+  "setting": "default",
+  "repeats": 1
+}

@@ -1,8 +1,34 @@
 # TimerLab · Ubuntu kernel timer diagnostics for QEMU/KVM
 
-**TimerLab is a diagnostic tool for Linux timer latency.** It runs Linux kernel selftests in QEMU/KVM and checks whether a late wakeup in the guest also appears on the host. It connects guest timer events to KVM deadlines and WSL clock adjustments. Separate Windows measurements help explain why the host clock changed.
+**TimerLab checks whether a timer that appears late inside a Linux VM also ran late on the host.** It boots Ubuntu under QEMU/KVM, runs Linux timer selftests and compares guest delays with host clock readings. When KVM traces are available, it reconstructs timer deadlines and checks how much a slowing host clock could explain.
 
 TimerLab works with the packaged Ubuntu kernel alone. For comparisons it accepts a second kernel image. The separate [ubuntu-kernel-build](https://github.com/Saiikishen/ubuntu-kernel-build) project produces the small QEMU kernel used in these experiments. Both kernels use the existing Linux timer implementation.
+
+## New in the v1.1 development version
+
+- **Linux/KVM capture** runs on x86-64 Linux as an ordinary user with KVM access. Compare two kernels on one-shot timers, repeat a run or keep the guest tick active during idle. [Linux setup](LINUX.md)
+- **One-shot replay** rebuilds 168 marked timer measurements and two separate control studies. The offline HTML explorer filters by run, clock, mode, idle tick setting and finding. [One-shot results](results/oneshot/report.md)
+- **Failure analysis** checks whether the host clock slowed enough to explain a missed deadline. It reports inconclusive cases and flags sleep results where measurement overhead could change the verdict. [How the checks work](USAGE.md#how-timerlab-weighs-the-evidence)
+
+## Did the same delays return on a different Linux host kernel?
+
+The custom guest missed **9 of 12** one-shot deadlines directly under WSL2 and **0 of 12** when Ubuntu's generic kernel hosted KVM. Its median delay fell from **79.734 ms to 3.081 ms**. Stock Ubuntu missed three deadlines on the nested host, all on alarm clocks.
+
+| Immediate KVM host | Stock failures | Custom failures | Stock median | Custom median |
+| --- | ---: | ---: | ---: | ---: |
+| [Earlier WSL2 pair 07](results/oneshot/07) | 1/12 | 12/12 | 27.636 ms | 90.005 ms |
+| [Fresh WSL2 control](results/linux-kvm/wsl-control/report.md) | 0/12 | 9/12 | 24.032 ms | 79.734 ms |
+| [Ubuntu 6.8.0-155-generic inside WSL2](results/linux-kvm/paired-ubuntu/report.md) | 3/12 | 0/12 | 13.750 ms | 3.081 ms |
+
+Each column compares the same guest kernel across hosts. The guest image, test binary, QEMU and recorded VM settings matched. During all nine custom failures in the fresh WSL2 run, the host's adjusted clock advanced only 917–951 ms per raw second. The nested Ubuntu host advanced about 1,000 ms per raw second. This supports a host clock explanation for the custom guest's repeated misses.
+
+**WSL2 remained underneath both environments.** These were single pairs on one computer. None of the 12 matching waits overlapped in the nested run, and two guest passes crossed the limit on the wider host marker interval. Independent Linux hardware remains untested. These runs cannot establish a kernel performance ranking.
+
+**The probe can affect a borderline result.** In the [stock sleep control](results/linux-kvm/ubuntu-sleep/report.md), one of 59 groups failed. The full loop averaged 40.197 ms late against a 40 ms limit. The ten individual calls averaged 34.084 ms late. The marker writes and any scheduling delays around them occupied 6.069 ms per call, enough to explain the threshold crossing. An uninstrumented rerun would be needed to measure the effect of removing them.
+
+[Study methods, raw captures and verification](results/linux-kvm/README.md) · [Interactive comparison](results/linux-kvm/index.html) · [All one-shot cases](results/oneshot/report.html)
+
+Open the HTML files locally from a checkout to use the interactive views. The comparison switches between guest delays and the lower and upper bounds from host timestamps.
 
 ## Try TimerLab
 
@@ -16,6 +42,19 @@ This offline replay uses only the Python standard library. On systems with a `py
 
 **Expected result** — The recorded kernel test shows `FAIL`. Seven of 19 one-second groups exceeded 40 ms of mean delay. The reconstruction reproduced 19 of 19 verdicts, with a maximum difference of 0.546 ms. A completed diagnosis exits successfully. Use `--fail-on-test` to treat a failing traced test as an error in automation.
 
+### Run on Linux
+
+The v1.1 development backend measures one-shot timers and sleeps on x86-64 Linux/KVM without Windows, root access or privileged tracing. After [preparing the guest images](LINUX.md), run
+
+```bash
+python3 timerlab.py doctor --host linux
+python3 timerlab.py run --host linux
+```
+
+Use `--compare` to boot both kernels together for one-shot timers and `--periodic` to test the idle tick control. Sleep measurements use the packaged kernel alone. Each report compares guest delays, host RAW intervals and adjusted clock rates with the recorded WSL controls. [Linux host guide and limits](LINUX.md)
+
+### Run on Windows with WSL2
+
 For a new measurement on a prepared Windows + WSL2/KVM machine, use Windows Python from PowerShell.
 
 ```powershell
@@ -26,7 +65,7 @@ This checks the lab, prepares the guest filesystem, boots the stock kernel and r
 
 **[Setup, commands and interpretation](USAGE.md)** · [Full nine-program comparison](results/v1-comparison/README.md) · [One-shot timer study](ONE-SHOT.md) · [Traced sleep test](results/v1-live/report.md) · [Investigation index](#what-the-experiments-show)
 
-## Why the custom kernel missed more one-shot deadlines
+## Why the custom kernel missed more one-shot deadlines under WSL2
 
 Both kernels passed seven of nine programs in the [v1.0.0 comparison](results/v1-comparison/README.md). Inside `set-timer-lat`, the stock kernel missed the 40 ms limit on **1 of 12** one-shot timers and the custom kernel missed it on **12 of 12**. We repeated that program with both guests running side by side on the same WSL host. Every one-shot timer fired exactly once. The failures were late deliveries.
 
@@ -45,11 +84,17 @@ Even printing test output mattered. [Controls with the original binary](ONE-SHOT
 
 [Full study and reproduction steps](ONE-SHOT.md) · [Boot summaries](results/oneshot/boots.tsv) · [Individual timers](results/oneshot/cases.tsv) · [Serial controls](results/oneshot/native/native-boots.tsv)
 
-The follow-up study is separate from the v1.0 replay. To verify the recorded results from the current checkout without starting a VM, run
+### Explore individual timers offline
+
+The v1.1 development version can rebuild this study from the recorded captures. From the checkout, run
 
 ```sh
-python -B -m unittest discover -s tests -p test_oneshot.py -v
+python timerlab.py oneshot
 ```
+
+Open the printed `report.html` path. Choose **Inconclusive** to see all 13 late timers that lacked a KVM trace. Choose **Clock stretch** to see the other 47 late timers. For those cases, the recorded host clock slowdown was large enough to explain crossing the 40 ms limit, assuming other delays stayed fixed. No individual kernel setting has been isolated as the cause.
+
+The command also writes Markdown, JSON and regenerated tables to a new directory. `python timerlab.py replay --full` includes the same study alongside the sleep diagnosis. [How to read the evidence and exit codes](USAGE.md#inspect-one-shot-timers)
 
 ## What the experiments show
 

@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 from lab import ROOT, VERSION
-from lab import analysis, live
+from lab import analysis, linux_host, linux_report, live, oneshot
 
 
 def parser():
@@ -16,10 +16,14 @@ def parser():
     cli.add_argument("--version", action="version", version="TimerLab " + VERSION)
     commands = cli.add_subparsers(dest="action")
     replay = commands.add_parser("replay", help="recompute the published results offline")
-    replay.add_argument("--full", action="store_true", help="also rebuild repeat, signal, delivery, control and Windows tables")
+    replay.add_argument("--full", action="store_true",
+                        help="also rebuild repeat, signal, delivery, control, Windows and one-shot studies")
+    shots = commands.add_parser("oneshot", help="analyze paired one-shot timers offline and build an interactive report")
+    shots.add_argument("directory", type=Path, nargs="?", default=oneshot.ARCHIVE,
+                       help="study root or individual pair (default: bundled one-shot study)")
     doctor = commands.add_parser("doctor", help="check prerequisites for a live run")
     doctor.add_argument("--offline", action="store_true", help="check the bundled inputs only")
-    run = commands.add_parser("run", help="trace nsleep-lat on a prepared Windows + WSL2 host")
+    run = commands.add_parser("run", help="measure timers on Linux/KVM or Windows + WSL2")
     analyze = commands.add_parser("analyze", help="recompute a saved run or one nsleep trial")
     analyze.add_argument("directory", type=Path)
     report = commands.add_parser("report", help="print a saved report")
@@ -27,15 +31,26 @@ def parser():
     report.add_argument("--json", action="store_true")
     for command in (run, doctor):
         command.add_argument("--minimal", action="store_true", help="skip external WSL clock monitors")
-        command.add_argument("--compare", action="store_true", help="also include stock and custom timer suite boots")
+        command.add_argument("--host", choices=("linux", "wsl"),
+                             help="live backend (default: Linux on Linux, Windows/WSL on Windows)")
+        command.add_argument("--compare", action="store_true",
+                             help="include a second kernel (paired one-shot boots on Linux, full suites on Windows)")
+        command.add_argument("--workload", choices=("oneshot", "nsleep", "both"),
+                             help="Linux workload (default: both)")
+        command.add_argument("--periodic", action="store_true", help="Linux guest idle tick control (nohz=off)")
+        command.add_argument("--repeat", type=int, help="Linux repetitions per workload, 1 to 99")
+        command.add_argument("--machine", help="Linux QEMU machine (default: pc-i440fx-10.0 if present, else pc)")
+        command.add_argument("--allow-wsl", action="store_true", help="permit a labeled WSL control on the Linux backend")
         command.add_argument("--custom-kernel", help="absolute Linux path to the second kernel image for --compare")
         command.add_argument("--distro", help="WSL distribution (default: WSL default)")
         command.add_argument("--linux-user", help="non-root WSL user (default: distribution login)")
         command.add_argument("--lab-dir", help="absolute Linux path to prepared images")
         command.add_argument("--qemu-bin", help="absolute Linux path to QEMU")
-    for command in (replay, run, analyze):
+    for command in (replay, run, analyze, shots):
         command.add_argument("--output", type=Path, help="new directory (default: runs/<unique ID>)")
-        command.add_argument("--fail-on-test", action="store_true", help="exit 1 for a diagnosed nsleep-lat failure")
+        command.add_argument("--fail-on-test", action="store_true",
+                             help="exit 1 if an included one-shot check fails" if command is shots
+                             else "exit 1 for a failed primary measurement")
     return cli
 
 
@@ -47,6 +62,22 @@ def main():
             cli.error("--custom-kernel requires a live --compare")
         if not args.custom_kernel.startswith("/"):
             cli.error("--custom-kernel requires an absolute Linux path")
+    linux = False
+    if args.action in ("run", "doctor"):
+        linux = (args.host or ("linux" if sys.platform == "linux" else "wsl")) == "linux"
+        specific = args.workload or args.periodic or args.repeat is not None or args.machine or args.allow_wsl
+        if getattr(args, "offline", False) and (args.host or specific):
+            cli.error("--offline does not check a live host")
+        if linux and (args.distro or args.linux_user or args.minimal):
+            cli.error("--distro, --linux-user and --minimal require the Windows/WSL backend")
+        if not linux and specific:
+            cli.error("Linux measurement options require --host linux")
+        args.workload = args.workload or "both"
+        if linux and args.workload == "nsleep" and args.compare:
+            cli.error("--compare pairs Linux one-shot tests. nsleep uses the stock kernel only.")
+        args.repeat = 1 if args.repeat is None else args.repeat
+        if not 1 <= args.repeat <= 99:
+            cli.error("--repeat requires an integer from 1 to 99")
     if args.action == "report":
         path = args.directory / ("report.json" if args.json else "report.md")
         print(path.read_text(encoding="utf-8"), end="")
@@ -55,6 +86,8 @@ def main():
         if args.offline:
             analysis.check_archive()
             print("Bundled timer inputs found. Run 'replay' to verify the measurements.")
+        elif linux:
+            linux_host.preflight(args)
         else:
             live.preflight(args)
         return 0
@@ -64,21 +97,43 @@ def main():
         cli.error("the published results are read-only inputs")
     if args.action == "run" and not out.is_relative_to(ROOT):
         cli.error("live output must be inside this checkout")
-    if args.action == "analyze":
+    if args.action in ("analyze", "oneshot"):
         source = args.directory.resolve(strict=True)
         if not source.is_dir() or out.is_relative_to(source):
             cli.error("choose a capture directory and a separate new output directory")
     out.mkdir(parents=True, exist_ok=False)
     print(f"Output: {out}", flush=True)
-    if args.action == "run":
-        live.capture(args, out)
-    elif args.action == "replay":
-        analysis.prepare_replay(out, args.full)
+    if linux:
+        linux_host.capture(args, out)
+        failed = linux_report.analyze(out)["status"] == "FAIL"
+    elif args.action == "analyze" and (source / "linux-host.json").is_file():
+        linux_report.import_capture(source, out)
+        failed = linux_report.analyze(out)["status"] == "FAIL"
+    elif args.action == "oneshot":
+        failed = oneshot.replay(source, out)["status"] == "FAIL"
     else:
-        analysis.import_run(source, out)
-    failed = analysis.analyze(out, args.action)
+        study = None
+        if args.action == "run":
+            live.capture(args, out)
+        elif args.action == "replay":
+            analysis.prepare_replay(out, args.full)
+            if args.full:
+                study = oneshot.ARCHIVE
+        else:
+            analysis.import_run(source, out)
+            if (source / "oneshot").is_dir():
+                study = source / "oneshot"
+        related = None
+        if study:
+            print("Regenerating the separate one-shot study...", flush=True)
+            (out / "oneshot").mkdir()
+            related = oneshot.replay(study, out / "oneshot")
+        failed = analysis.analyze(out, args.action, related)
     print((out / "report.md").read_text(encoding="utf-8"))
     print(f"Saved {out / 'report.md'} and report.json")
+    explorer = (out if args.action == "oneshot" else out / "oneshot") / "report.html"
+    if explorer.is_file():
+        print(f"Explore one-shot timers: {explorer}")
     return int(args.fail_on_test and failed)
 
 

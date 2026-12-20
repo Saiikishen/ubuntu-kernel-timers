@@ -36,21 +36,31 @@ def save(path, rows):
         table.writerows(rows)
 
 
+def read_shots(tap, prefix=''):
+    """Check every clock/mode separately, including the non-latency checks."""
+    label = '^' + prefix + r'(CLOCK_\S+)\s+(ABSTIME|RELTIME) '
+    require(len(re.findall('^' + prefix + '# Totals: .*$', tap, re.M)) == 1,
+            'missing or duplicate selftest totals')
+    shots = re.findall(label + r'ONE-SHOT max latency:\s+(\d+) ns : \[(OK|FAILED)\]$', tap, re.M)
+    require([s[:2] for s in shots] == CASES, 'missing or out-of-order one-shot case')
+    for clock, mode, late, verdict in shots:
+        require((int(late) >= LIMIT) == (verdict == 'FAILED'), 'invalid latency verdict')
+    for key, value in (('timer fired early', 0), ('count', 1)):
+        checks = re.findall(label + rf'ONE-SHOT {key}:\s+{value} : \[OK\]$', tap, re.M)
+        require(checks == CASES, 'unexpected one-shot ' + key)
+    return shots
+
+
 def guest(trial, variant, mode, boot, writes, window):
     require(field(trial, 'host-boot-id.txt') == boot, 'different host boots')
     require(field(trial, 'runner-exit.txt') == '0', 'incomplete guest run')
     for name in ('clocksource.txt', 'clocksource-after.txt'):
         require(field(trial, name) == 'kvm-clock', 'unexpected clocksource')
-    cmdline = field(trial, 'kernel-cmdline.txt').split()
-    require(('nohz=off' in cmdline) == (mode == 'periodic'), 'unexpected guest tick mode')
     tap = field(trial, 'timers.tap')
     require('[UNSUPPORTED]' not in tap and tap.count('PERIODIC max latency:') == 12,
             'expected a full set-timer-lat run')
     require(field(trial, 'test-exit.txt') == ('1' if '[FAILED]' in tap else '0'), 'incorrect selftest exit')
-    shots = re.findall(r'^(CLOCK_\S+)\s+(ABSTIME|RELTIME) ONE-SHOT max latency:\s+(\d+) ns : \[(OK|FAILED)\]', tap, re.M)
-    require([s[:2] for s in shots] == CASES, 'missing or out-of-order one-shot case')
-    for key, value in (('timer fired early', 0), ('count', 1)):
-        require(len(re.findall(r'ONE-SHOT ' + key + rf':\s+{value} : \[OK\]', tap)) == 12, 'unexpected ' + key)
+    shots = read_shots(tap)
     host = clocks['HostClocks'](trial)
     markers, _ = clocks['match_markers'](trial, 12)
     local = interrupts(trial/'interrupts-after.txt') - interrupts(trial/'interrupts-before.txt')
@@ -62,11 +72,10 @@ def guest(trial, variant, mode, boot, writes, window):
     rows = []
     for index, (clock, flags, late, status) in enumerate(shots):
         start, end = [int(m['before_ns']) for m in markers[2*index:2*index+2]]
-        require((int(late) >= LIMIT) == (status == 'FAILED'), 'invalid latency verdict')
         elapsed = end - start
         mono = host.interpolate(end) - host.interpolate(start)
         count, ticks = host.sampled_ticks(start, end)
-        require(count >= 2 and elapsed > 0, 'clock sample gap')
+        require(count >= 2 and elapsed > 0 and mono > 0, 'clock sample gap')
         row = dict(pair=trial.parent.name, treatment=mode, guest=variant, clock=clock, flags=flags,
                    start_raw_ns=start, end_raw_ns=end, late_ns=int(late), verdict=status,
                    raw_excess_ns=elapsed-SECOND, marker_minus_guest_ns=elapsed-SECOND-int(late),
@@ -115,6 +124,11 @@ def analyze(root):
                 require(common.setdefault(name, value) == value, 'different '+name)
             settings = meta['settings'].removesuffix(r'\ nohz=off')
             require(common.setdefault('settings', settings) == settings, 'different arguments')
+            cmdline = field(trial, 'kernel-cmdline.txt').split()
+            require([arg for arg in cmdline if arg.startswith('nohz=')] ==
+                    (['nohz=off'] if mode == 'periodic' else []), 'unexpected guest tick mode')
+            options = [arg for arg in cmdline if arg != 'nohz=off']
+            require(common.setdefault('cmdline', options) == options, 'different guest command lines')
             require(images.setdefault(variant, meta['kernel_sha256']) == meta['kernel_sha256'], 'different kernel')
             identity = field(trial, 'boot-id.txt')
             require(identity and identity not in seen, 'duplicate guest boot')

@@ -6,6 +6,8 @@ import sys
 import tempfile
 import unittest
 
+from lab import VERSION
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -31,6 +33,8 @@ class TimerLab(unittest.TestCase):
         trials = report["trials"]
         self.assertEqual([t["groups"] for t in trials], [8, 11])
         self.assertEqual([t["agreement"] for t in trials], [8, 11])
+        self.assertEqual([t["diagnosis"]["clock_stretch_supported"] for t in trials], [5, 2])
+        self.assertNotIn("oneshot", report)
         self.assertEqual(sum(t["timers"] for t in trials), 190)
         self.assertEqual(sum(t["unique_injections"] for t in trials), 180)
         self.assertEqual(max(t["max_error_ns"] for t in trials), 546264)
@@ -70,7 +74,14 @@ class TimerLab(unittest.TestCase):
         self.cli("analyze", source, "--output", dest)
         saved = json.loads((source / "report.json").read_text())
         result = json.loads((dest / "report.json").read_text())
-        self.assertEqual(result, saved)
+        # The original capture predates per-group diagnoses. Compare every
+        # original measurement without rewriting the published fixture.
+        self.assertEqual(result["version"], VERSION)
+        self.assertEqual(saved["version"], "1.0.0")
+        new = result["trials"][0].pop("diagnosis")
+        self.assertEqual(new["clock_stretch_supported"], 6)
+        self.assertEqual(new["inconclusive"], 0)
+        self.assertEqual(result, {**saved, "version": VERSION})
         self.assertTrue(result["clocks"]["same_boot_verified"])
         self.assertEqual(result["clocks"]["steps"]["joined_to_ntp"], 4)
         self.assertEqual(result["trials"][0]["failures_above_bound_both_receivers"], 6)

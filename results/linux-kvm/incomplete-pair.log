@@ -1,0 +1,48 @@
+Linux (none) 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+crw------- 1 root root 10, 232 Dec 20 14:58 /dev/kvm
+6.8.0-155-generic 12
+Linux host 6.8.0-155-generic (virtualized-linux), clocksource kvm-clock
+KVM ready. pc-i440fx-10.0, oneshot, nsleep, baseline, custom.
+Round 1, oneshot, default. Starting 2 guest(s).
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/host/lab/linux_host.py", line 174, in capture
+    _batch(out, plan, env, workload, repeat)
+  File "/host/lab/linux_host.py", line 156, in _batch
+    raise RuntimeError(f"{name} failed in {folder}. Inspect {name}.log and serial.log.")
+RuntimeError: boot failed in /host/runs/linux/01-oneshot-baseline. Inspect boot.log and serial.log.
+runs/linux/01-oneshot-baseline/boot.log
+runs/linux/01-oneshot-baseline/sampler.log
+runs/linux/01-oneshot-baseline/serial.log
+timerlab: Linux 6.8.0-155-generic x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+qemu-system-x86_64: terminating on signal 15 from pid 188 (timeout)
+runs/linux/01-oneshot-custom/boot.log
+Collected 13 guest result files in /host/runs/linux/01-oneshot-custom
+runs/linux/01-oneshot-custom/sampler.log
+runs/linux/01-oneshot-custom/serial.log
+IcCa5BhdT5nBwWLHfvt4tPZ2e+v2HjUbvz3uPGI1u38Wz/Nbum1
+tPL9L2/1/U9L3/+Snf9gIWB7/nMIar//5eemXj/S3jT9H/C9xYBG/2fP3/9HsUjOfzlq/f8g9Gky
+9+M5MMXK/DFHQJf3rB4E6e8uYqxnftro8INSr588Juu6zt6+/eEF/k9Zyf8xxO3/fx+EoHKIQyyr
+azFNuhRNWFcpCbsQyeQFeDhFmrfO/+NSr3+nQ197Xfs+vWPdRxho9H/Oy/nfFACt/x+C7MCPAk+/
+T9+8/hWh9D/sQ8f13fh9P/kNZsp37fddBLzgxtMP2ntP24Dww1CvPwuDie5Ftwozvp8xmvwfEVzy
+f3PV5v+DkK0452a1J2KCbWlbjmUxNRV0ohCVSAs9VRpNNXGkw5Gc2BTLiUMtGzFbK8EgAP1gFvc9
+NennTxy7cahs7bQx4rugIv+H2tMqepv8jyv3/4TR1v8PQcldPsLZ6//GiVuvbamlllpqqaWWWmqp
+pZZaaqmlllpqqaWWWvpB6P8y2kWRAHgAAA==
+TIMERLAB_RESULT_END
+timerlab: guest shutting down (status 0)
+sysrq: Resetting
+HOST_EXIT=2
+[  268.417061] sysrq: Resetting

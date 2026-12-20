@@ -1,10 +1,17 @@
 """TimerLab command-line support. The existing capture scripts remain usable directly."""
+import csv
 from pathlib import Path
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.0.0"
+VERSION = "1.1.0.dev0"
+BOUND_NS = 40_000_000
+
+
+def rows(path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream, delimiter="\t"))
 
 
 def execute(script, *arguments, save_stdout=None):

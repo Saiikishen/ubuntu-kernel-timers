@@ -3,10 +3,17 @@ set -euo pipefail
 clock=${1:?clocksource}; out=${2:?new capture directory}; port=${3:?loopback TCP port}
 kind=${4:-markers}
 case "$clock" in kvm-clock|hpet) ;; *) exit 2;; esac
-[[ -d "$out" && ! -e "$out/serial.log" && "$port" =~ ^[0-9]+$ ]]
+[[ -d "$out" && ! -e "$out/serial.log" ]]
+[[ "$port" =~ ^[0-9]+$ || ( $port == local && $kind == nsleep-lite ) ]]
 here=$(cd "$(dirname "$0")" && pwd)
 source "$here/../scripts/lab-paths.sh"
 kernel=$lab/baseline/vmlinuz
+machine=pc-i440fx-10.0
+timeout_opts=()
+if [[ $port == local ]]; then
+    timeout_opts=(--foreground)
+    machine=${TIMERLAB_MACHINE:-pc-i440fx-10.0}
+fi
 # The loader splits LD_PRELOAD on spaces or colons. A private guest run
 # directory keeps its paths usable even when the lab path contains spaces.
 scratch=$(mktemp -d /tmp/timerlab-io.XXXXXXXX)
@@ -59,18 +66,21 @@ fi
         case $name in kernel) path=$kernel;; initramfs) path=$image;; qemu) path=$qemu;; shim) path=$scratch/qemu-stamp.so;; esac
         printf '%s_sha256=%s\n' "$name" "$(sha256sum < "$path" | cut -d' ' -f1)"
     done
-    echo 'settings=pc-i440fx-10.0,kvm,Nehalem-v1,2-vcpus,1024MiB,no-nic,isa-debugcon-port-e9'
+    echo "settings=$machine,kvm,Nehalem-v1,2-vcpus,1024MiB,no-nic,isa-debugcon-port-e9"
+    if [[ $port == local ]]; then echo "variant=baseline"; fi
     printf 'workload=%s\n' "$kind"
     printf 'cmdline=%s\n' "$cmdline"
 } > "$out/host-manifest.txt"
 # QEMU logs each debugcon byte on the same synchronous path that handles the
-# guest OUT instruction. Keep this tiny log on the WSL Linux filesystem.
-timeout -k 5s "$limit" env LD_PRELOAD="$scratch/qemu-stamp.so" \
+# guest OUT instruction. Linux-only measurements do not need a TCP receiver.
+marks="socket,id=marks,host=127.0.0.1,port=$port,server=on,wait=on,nodelay=on"
+if [[ $port == local ]]; then marks="null,id=marks"; fi
+timeout "${timeout_opts[@]}" -k 5s "$limit" env LD_PRELOAD="$scratch/qemu-stamp.so" \
     TIMERLAB_PORT_FILE="$scratch/port.bin" TIMERLAB_STAMPS="$scratch/raw.tsv" \
-    "$qemu" -machine pc-i440fx-10.0 -accel kvm -cpu Nehalem-v1 -smp 2 -m 1024M \
+    "$qemu" -machine "$machine" -accel kvm -cpu Nehalem-v1 -smp 2 -m 1024M \
     -nic none -display none -monitor none -serial stdio -no-reboot -kernel "$kernel" \
     -initrd "$image" -append "$cmdline" \
-    -chardev "socket,id=marks,host=127.0.0.1,port=$port,server=on,wait=on,nodelay=on,logfile=$scratch/port.bin" \
+    -chardev "$marks,logfile=$scratch/port.bin" \
     -device isa-debugcon,iobase=0xe9,chardev=marks "${extra[@]}" </dev/null > "$out/serial.log" 2>&1
 cp "$scratch/raw.tsv" "$out/qemu-raw.tsv"
 cp "$scratch/port.bin" "$out/port.bin"

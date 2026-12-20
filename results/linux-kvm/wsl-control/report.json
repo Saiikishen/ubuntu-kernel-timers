@@ -1,0 +1,574 @@
+{
+  "version": "1.1.0.dev0",
+  "mode": "linux",
+  "status": "FAIL",
+  "threshold_ns": 40000000,
+  "plan": {
+    "version": "1.1.0.dev0",
+    "host": {
+      "kind": "wsl",
+      "release": "6.6.87.2-microsoft-standard-WSL2",
+      "hypervisor": true,
+      "detector": "wsl",
+      "boot_id": "c0a2d4a4-dc4b-4be3-abc4-190ff7d236d1",
+      "clocksource": "tsc",
+      "cpu": "AMD Ryzen 9 6900HS with Radeon Graphics"
+    },
+    "machine": "pc-i440fx-10.0",
+    "workloads": [
+      "oneshot"
+    ],
+    "variants": [
+      "baseline",
+      "custom"
+    ],
+    "setting": "default",
+    "repeats": 1
+  },
+  "trials": [
+    {
+      "directory": "01-oneshot-baseline",
+      "workload": "oneshot",
+      "variant": "baseline",
+      "boot_id": "0773953d-57f0-40a9-8bd8-25e6f76b8aa1",
+      "inputs": {
+        "variant": "baseline",
+        "qemu_version": "QEMU emulator version 11.1.50",
+        "kernel_sha256": "83c9ad01c3198d234cdf451e416bb10f969c369b04855be1b5bcf9133b0c13cd",
+        "image_sha256": "82480f9b2ed2b7c80d421222e4ae95fa240d6e6e56867f0e051f84256efafa76",
+        "qemu_sha256": "d053dde4a904e1a5ecc003a62af637e7b95f8e416bc86095da7123e38b2f0e13",
+        "shim_sha256": "5b5f53fef65ef1f15168bcb4966f21600bca757e9fc07652ea769bed5b4a4206",
+        "settings": " -machine pc-i440fx-10.0 -accel kvm -cpu host -smp 2 -m 1024M -nic none -display none -monitor none -serial stdio -no-reboot -append console=ttyS0\\,115200\\ rdinit=/init\\ panic=-1\\ loglevel=4"
+      },
+      "summary": {
+        "count": 12,
+        "failed": 0,
+        "confirmed": 0,
+        "agreement": 12,
+        "maximum_ns": 29686581,
+        "rate": 916.554,
+        "ticks": [
+          9166,
+          9167,
+          10000
+        ]
+      },
+      "measurement": {
+        "kernel": "6.8.0-155-generic",
+        "probe": "ca666762b7b2c9c8d885af74ba1491e7efae1fe3d9d619bc429bd48c15cea750",
+        "setting": "default",
+        "cases": 12,
+        "failed": 0,
+        "median_ns": 24031622.0,
+        "maximum_ns": 29686581,
+        "marker_agreement": 12,
+        "externally_corroborated": 0,
+        "median_host_rate": 916.554,
+        "sampled_tick_us": [
+          9166,
+          9167,
+          10000
+        ],
+        "rows": [
+          {
+            "clock": "CLOCK_REALTIME",
+            "mode": "ABSTIME",
+            "observed_ns": 4956470,
+            "verdict": "OK",
+            "start_raw_ns": 1159623723819,
+            "end_raw_ns": 1160628915542,
+            "raw_lower_ns": 5151716,
+            "raw_upper_ns": 5214867,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 916.553,
+            "sampled_tick_us": [
+              9166
+            ]
+          },
+          {
+            "clock": "CLOCK_REALTIME",
+            "mode": "RELTIME",
+            "observed_ns": 26682393,
+            "verdict": "OK",
+            "start_raw_ns": 1164655386294,
+            "end_raw_ns": 1165682366418,
+            "raw_lower_ns": 26889692,
+            "raw_upper_ns": 27012355,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 916.5537,
+            "sampled_tick_us": [
+              9166
+            ]
+          },
+          {
+            "clock": "CLOCK_MONOTONIC",
+            "mode": "ABSTIME",
+            "observed_ns": 29106202,
+            "verdict": "OK",
+            "start_raw_ns": 1179760755600,
+            "end_raw_ns": 1180790143674,
+            "raw_lower_ns": 29353498,
+            "raw_upper_ns": 29426036,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 916.5537,
+            "sampled_tick_us": [
+              9166
+            ]
+          },
+          {
+            "clock": "CLOCK_MONOTONIC",
+            "mode": "RELTIME",
+            "observed_ns": 29686581,
+            "verdict": "OK",
+            "start_raw_ns": 1184906810010,
+            "end_raw_ns": 1185936767721,
+            "raw_lower_ns": 29935930,
+            "raw_upper_ns": 29980936,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 916.5537,
+            "sampled_tick_us": [
+              9166
+            ]
+          },
+          {
+            "clock": "CLOCK_BOOTTIME",
+            "mode": "ABSTIME",
+            "observed_ns": 10894567,
+            "verdict": "OK",
+            "start_raw_ns": 1200086569175,
+            "end_raw_ns": 1201097793395,
+            "raw_lower_ns": 11191918,
+            "raw_upper_ns": 11248957,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 916.5537,
+            "sampled_tick_us": [
+              9166
+            ]
+          },
+          {
+            "clock": "CLOCK_BOOTTIME",
+            "mode": "RELTIME",
+            "observed_ns": 29519643,
+            "verdict": "OK",
+            "start_raw_ns": 1205099539105,
+            "end_raw_ns": 1206129363874,
+            "raw_lower_ns": 29800803,
+            "raw_upper_ns": 29857632,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 916.553,
+            "sampled_tick_us": [
+              9166
+            ]
+          },
+          {
+            "clock": "CLOCK_REALTIME_ALARM",
+            "mode": "ABSTIME",
+            "observed_ns": 25515454,
+            "verdict": "OK",
+            "start_raw_ns": 1220231940155,
+            "end_raw_ns": 1221257799979,
+            "raw_lower_ns": 25820980,
+            "raw_upper_ns": 25881836,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 916.5536,
+            "sampled_tick_us": [
+              9166
+            ]
+          },
+          {
+            "clock": "CLOCK_REALTIME_ALARM",
+            "mode": "RELTIME",
+            "observed_ns": 29129327,
+            "verdict": "OK",
+            "start_raw_ns": 1225245574554,
+            "end_raw_ns": 1226274948180,
+            "raw_lower_ns": 29346645,
+            "raw_upper_ns": 29417199,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 916.5537,
+            "sampled_tick_us": [
+              9166
+            ]
+          },
+          {
+            "clock": "CLOCK_BOOTTIME_ALARM",
+            "mode": "ABSTIME",
+            "observed_ns": 758520,
+            "verdict": "OK",
+            "start_raw_ns": 1240249523720,
+            "end_raw_ns": 1241250619769,
+            "raw_lower_ns": 1063437,
+            "raw_upper_ns": 1129302,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 1000.0,
+            "sampled_tick_us": [
+              10000
+            ]
+          },
+          {
+            "clock": "CLOCK_BOOTTIME_ALARM",
+            "mode": "RELTIME",
+            "observed_ns": 653000,
+            "verdict": "OK",
+            "start_raw_ns": 1245254800194,
+            "end_raw_ns": 1246255758099,
+            "raw_lower_ns": 916897,
+            "raw_upper_ns": 987972,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 1000.0,
+            "sampled_tick_us": [
+              10000
+            ]
+          },
+          {
+            "clock": "CLOCK_TAI",
+            "mode": "ABSTIME",
+            "observed_ns": 16606380,
+            "verdict": "OK",
+            "start_raw_ns": 1260360888368,
+            "end_raw_ns": 1261377738777,
+            "raw_lower_ns": 16816315,
+            "raw_upper_ns": 16870618,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 960.4682,
+            "sampled_tick_us": [
+              9167
+            ]
+          },
+          {
+            "clock": "CLOCK_TAI",
+            "mode": "RELTIME",
+            "observed_ns": 22547790,
+            "verdict": "OK",
+            "start_raw_ns": 1265389043832,
+            "end_raw_ns": 1266411951171,
+            "raw_lower_ns": 22877963,
+            "raw_upper_ns": 22935482,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 939.8148,
+            "sampled_tick_us": [
+              9167
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "source": "results/oneshot/07/baseline",
+        "differences": [],
+        "same_failed_cases": [],
+        "count": 12,
+        "failed": 1,
+        "confirmed": 1,
+        "agreement": 12,
+        "maximum_ns": 40586174,
+        "rate": 916.667,
+        "ticks": [
+          9167,
+          9171,
+          9383
+        ]
+      }
+    },
+    {
+      "directory": "01-oneshot-custom",
+      "workload": "oneshot",
+      "variant": "custom",
+      "boot_id": "607183b0-3479-4467-9116-7adfbb825888",
+      "inputs": {
+        "variant": "custom",
+        "qemu_version": "QEMU emulator version 11.1.50",
+        "kernel_sha256": "07085e601c8e8022a238f29a42b71b86ceeab4d099edbd0d6c0b4c552deb64f5",
+        "image_sha256": "82480f9b2ed2b7c80d421222e4ae95fa240d6e6e56867f0e051f84256efafa76",
+        "qemu_sha256": "d053dde4a904e1a5ecc003a62af637e7b95f8e416bc86095da7123e38b2f0e13",
+        "shim_sha256": "5b5f53fef65ef1f15168bcb4966f21600bca757e9fc07652ea769bed5b4a4206",
+        "settings": " -machine pc-i440fx-10.0 -accel kvm -cpu host -smp 2 -m 1024M -nic none -display none -monitor none -serial stdio -no-reboot -append console=ttyS0\\,115200\\ rdinit=/init\\ panic=-1\\ loglevel=4"
+      },
+      "summary": {
+        "count": 12,
+        "failed": 9,
+        "confirmed": 9,
+        "agreement": 12,
+        "maximum_ns": 90240802,
+        "rate": 925.402,
+        "ticks": [
+          9166,
+          9167,
+          9999,
+          10000,
+          10833
+        ]
+      },
+      "measurement": {
+        "kernel": "6.8.12-timerlab",
+        "probe": "ca666762b7b2c9c8d885af74ba1491e7efae1fe3d9d619bc429bd48c15cea750",
+        "setting": "default",
+        "cases": 12,
+        "failed": 9,
+        "median_ns": 79733537.0,
+        "maximum_ns": 90240802,
+        "marker_agreement": 12,
+        "externally_corroborated": 9,
+        "median_host_rate": 925.402,
+        "sampled_tick_us": [
+          9166,
+          9167,
+          9999,
+          10000,
+          10833
+        ],
+        "rows": [
+          {
+            "clock": "CLOCK_REALTIME",
+            "mode": "ABSTIME",
+            "observed_ns": 89954445,
+            "verdict": "FAILED",
+            "start_raw_ns": 1159388224221,
+            "end_raw_ns": 1160478459414,
+            "raw_lower_ns": 90196359,
+            "raw_upper_ns": 90266422,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 916.5541,
+            "sampled_tick_us": [
+              9166
+            ]
+          },
+          {
+            "clock": "CLOCK_REALTIME",
+            "mode": "RELTIME",
+            "observed_ns": 90056068,
+            "verdict": "FAILED",
+            "start_raw_ns": 1164749039233,
+            "end_raw_ns": 1165839377101,
+            "raw_lower_ns": 90315486,
+            "raw_upper_ns": 90365220,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 916.5538,
+            "sampled_tick_us": [
+              9166
+            ]
+          },
+          {
+            "clock": "CLOCK_MONOTONIC",
+            "mode": "ABSTIME",
+            "observed_ns": 90014288,
+            "verdict": "FAILED",
+            "start_raw_ns": 1180276671619,
+            "end_raw_ns": 1181366924546,
+            "raw_lower_ns": 90223030,
+            "raw_upper_ns": 90292522,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 916.5542,
+            "sampled_tick_us": [
+              9166
+            ]
+          },
+          {
+            "clock": "CLOCK_MONOTONIC",
+            "mode": "RELTIME",
+            "observed_ns": 64594344,
+            "verdict": "FAILED",
+            "start_raw_ns": 1185637774238,
+            "end_raw_ns": 1186702590870,
+            "raw_lower_ns": 64783248,
+            "raw_upper_ns": 64864893,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 938.5646,
+            "sampled_tick_us": [
+              9166,
+              9999
+            ]
+          },
+          {
+            "clock": "CLOCK_BOOTTIME",
+            "mode": "ABSTIME",
+            "observed_ns": 90240802,
+            "verdict": "FAILED",
+            "start_raw_ns": 1200810545770,
+            "end_raw_ns": 1201901148584,
+            "raw_lower_ns": 90572867,
+            "raw_upper_ns": 90630667,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 916.5544,
+            "sampled_tick_us": [
+              9166
+            ]
+          },
+          {
+            "clock": "CLOCK_BOOTTIME",
+            "mode": "RELTIME",
+            "observed_ns": 90211220,
+            "verdict": "FAILED",
+            "start_raw_ns": 1206171589191,
+            "end_raw_ns": 1207262081901,
+            "raw_lower_ns": 90466560,
+            "raw_upper_ns": 90516174,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 916.5542,
+            "sampled_tick_us": [
+              9166
+            ]
+          },
+          {
+            "clock": "CLOCK_REALTIME_ALARM",
+            "mode": "ABSTIME",
+            "observed_ns": 89891756,
+            "verdict": "FAILED",
+            "start_raw_ns": 1221699905363,
+            "end_raw_ns": 1222790020417,
+            "raw_lower_ns": 90084075,
+            "raw_upper_ns": 90136014,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 916.5537,
+            "sampled_tick_us": [
+              9166
+            ]
+          },
+          {
+            "clock": "CLOCK_REALTIME_ALARM",
+            "mode": "RELTIME",
+            "observed_ns": 84744,
+            "verdict": "OK",
+            "start_raw_ns": 1227039315405,
+            "end_raw_ns": 1228039596979,
+            "raw_lower_ns": 252419,
+            "raw_upper_ns": 312733,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 1083.3326,
+            "sampled_tick_us": [
+              10833
+            ]
+          },
+          {
+            "clock": "CLOCK_BOOTTIME_ALARM",
+            "mode": "ABSTIME",
+            "observed_ns": 283397,
+            "verdict": "OK",
+            "start_raw_ns": 1242044856974,
+            "end_raw_ns": 1243045360275,
+            "raw_lower_ns": 474436,
+            "raw_upper_ns": 523981,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 1000.001,
+            "sampled_tick_us": [
+              10000
+            ]
+          },
+          {
+            "clock": "CLOCK_BOOTTIME_ALARM",
+            "mode": "RELTIME",
+            "observed_ns": 397381,
+            "verdict": "OK",
+            "start_raw_ns": 1247049870491,
+            "end_raw_ns": 1248050508004,
+            "raw_lower_ns": 593690,
+            "raw_upper_ns": 660487,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 999.9999,
+            "sampled_tick_us": [
+              10000
+            ]
+          },
+          {
+            "clock": "CLOCK_TAI",
+            "mode": "ABSTIME",
+            "observed_ns": 51411182,
+            "verdict": "FAILED",
+            "start_raw_ns": 1262297728231,
+            "end_raw_ns": 1263349334369,
+            "raw_lower_ns": 51577504,
+            "raw_upper_ns": 51633269,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 950.7403,
+            "sampled_tick_us": [
+              9167
+            ]
+          },
+          {
+            "clock": "CLOCK_TAI",
+            "mode": "RELTIME",
+            "observed_ns": 69575318,
+            "verdict": "FAILED",
+            "start_raw_ns": 1267548236732,
+            "end_raw_ns": 1268618057811,
+            "raw_lower_ns": 69793536,
+            "raw_upper_ns": 69881795,
+            "external": "corroborated",
+            "host_mono_ms_per_raw_s": 934.25,
+            "sampled_tick_us": [
+              9167
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "source": "results/oneshot/07/custom",
+        "differences": [],
+        "same_failed_cases": [
+          [
+            "CLOCK_BOOTTIME",
+            "ABSTIME",
+            1000000000
+          ],
+          [
+            "CLOCK_BOOTTIME",
+            "RELTIME",
+            1000000000
+          ],
+          [
+            "CLOCK_MONOTONIC",
+            "ABSTIME",
+            1000000000
+          ],
+          [
+            "CLOCK_MONOTONIC",
+            "RELTIME",
+            1000000000
+          ],
+          [
+            "CLOCK_REALTIME",
+            "ABSTIME",
+            1000000000
+          ],
+          [
+            "CLOCK_REALTIME",
+            "RELTIME",
+            1000000000
+          ],
+          [
+            "CLOCK_REALTIME_ALARM",
+            "ABSTIME",
+            1000000000
+          ],
+          [
+            "CLOCK_TAI",
+            "ABSTIME",
+            1000000000
+          ],
+          [
+            "CLOCK_TAI",
+            "RELTIME",
+            1000000000
+          ]
+        ],
+        "count": 12,
+        "failed": 12,
+        "confirmed": 12,
+        "agreement": 12,
+        "maximum_ns": 90421894,
+        "rate": 916.667,
+        "ticks": [
+          9167,
+          9171,
+          9383
+        ]
+      }
+    }
+  ],
+  "one_shot_pairs": [
+    {
+      "round": "01",
+      "overlapping": 5,
+      "total": 12
+    }
+  ]
+}

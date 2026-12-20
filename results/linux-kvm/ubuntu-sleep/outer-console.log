@@ -1,0 +1,64 @@
+Linux (none) 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+crw------- 1 root root 10, 232 Dec 20 15:11 /dev/kvm
+6.8.0-155-generic 12
+Output: /host/runs/nsleep
+Linux host 6.8.0-155-generic (virtualized-linux), clocksource kvm-clock
+KVM ready. pc-i440fx-10.0. nsleep (baseline)
+Round 1, nsleep, default. Starting 1 guest(s).
+host uptime 31.69
+/tmp/timerlab-io.QyKMFzh8/port.bin 0
+host uptime 61.86
+/tmp/timerlab-io.QyKMFzh8/port.bin 206
+host uptime 91.89
+/tmp/timerlab-io.QyKMFzh8/port.bin 600
+host uptime 122.05
+/tmp/timerlab-io.QyKMFzh8/port.bin 824
+host uptime 152.07
+/tmp/timerlab-io.QyKMFzh8/port.bin 1214
+host uptime 182.09
+/tmp/timerlab-io.QyKMFzh8/port.bin 1248
+host uptime 212.12
+/tmp/timerlab-io.QyKMFzh8/port.bin 1248
+Collected 01-nsleep-baseline
+# TimerLab 1.1.0.dev0 | Linux/KVM
+
+**FAIL** across 1 guest boots. The host ran 6.8.0-155-generic using kvm-clock. Guest machine pc-i440fx-10.0, default idle ticks.
+
+The Linux host is virtualized. Outer scheduling can affect the measured intervals.
+
+## Observed delays
+
+| Run | Failed | Confirmed by RAW | Max excess | MONO ms per RAW s | Tick samples (us) |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [01-nsleep-baseline](01-nsleep-baseline/timers.tap) | 1/59 | 1 | 40.197 ms | 1000.000 | 10000 |
+
+Each one-shot case fails at 40 ms or more. Each nsleep group averages ten sleeps and fails above 40 ms. RAW confirmation counts failures whose entire host marker interval meets the corresponding failure criterion. The rate is the median for one-second measurements.
+
+## Failed measurements
+
+| Run | Clock | Mode | Request (ns) | Guest excess (ms) | RAW bounds (ms) | MONO ms per RAW s |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| 01-nsleep-baseline | CLOCK_BOOTTIME_ALARM | relative | 1000000000 | 40.197104 | 40.055585 to 40.059504 | 1000.000 |
+
+## Comparison with recorded WSL runs
+
+| Run | WSL failures | WSL rate | Same failed cases | Different inputs |
+| --- | ---: | ---: | ---: | --- |
+| 01-nsleep-baseline | No matching capture | — | — | — |
+
+Shared failures match clock, mode and duration. The WSL one-shot reference uses pair 07 for default ticks or 03 for periodic ticks. The WSL sleep control ran the stock guest alone. A second guest changes the load. Even matching binaries do not guarantee matching CPU features or scheduling.
+
+RAW is a second interval measurement on the Linux host. Marker overhead, nested clocks and scheduling can affect it. This mode does not trace KVM deadlines or collect Windows receipts. A similar delay alone cannot identify its cause.
+
+[Per-case evidence and capture identities](report.json)
+
+Saved /host/runs/nsleep/report.md and report.json
+1.5M	runs/nsleep
+0379efbea8ef57e25f32957c8024ee2c2a2bdac0baf364174baed620467fd768  /tmp/run.tgz
+[  244.756039] watchdog: BUG: soft lockup - CPU#2 stuck for 26s! [swapper/2:0]
+[  273.301447] watchdog: BUG: soft lockup - CPU#2 stuck for 53s! [swapper/2:0]
+[  304.594226] watchdog: BUG: soft lockup - CPU#2 stuck for 82s! [swapper/2:0]
+[  332.285592] watchdog: BUG: soft lockup - CPU#2 stuck for 108s! [swapper/2:0]
+HOST_DONE
+HOST_EXIT=0
+[  348.293872] sysrq: Resetting

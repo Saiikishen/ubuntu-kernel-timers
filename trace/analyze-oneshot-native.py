@@ -47,13 +47,10 @@ def analyze(root):
             verdicts = re.findall(r'^(ok|not ok) 1 selftests: timers: set-timer-lat\b', tap, re.M)
             require('1..1' in tap.splitlines() and verdicts == ['not ok' if '[FAILED]' in tap else 'ok'],
                     'test output and program status disagree')
-            shots = re.findall(r'^# (CLOCK_\S+)\s+(ABSTIME|RELTIME) ONE-SHOT max latency:\s+(\d+) ns : \[(OK|FAILED)\]', tap, re.M)
-            require([s[:2] for s in shots] == tools['CASES'], 'incomplete one-shot case list')
-            for key, value in (('timer fired early', 0), ('count', 1)):
-                require(len(re.findall(r'ONE-SHOT ' + key + rf':\s+{value} : \[OK\]', tap)) == 12, 'unexpected ' + key)
+            shots = tools['read_shots'](tap, prefix='# ')
             pm = []
             if mode != 'original' and variant == 'baseline':
-                activity['analyze'](path)
+                activity['analyze'](path, native=True)
                 by_case = {int(row['shot']): row for row in tsv(path/'oneshot-pm.tsv')}
                 require(set(by_case) == set(range(1, 13)), 'incomplete PM summary')
                 pm = [by_case[i] for i in range(1, 13)]
@@ -64,14 +61,13 @@ def analyze(root):
             timing = tools['clocks']['HostClocks'](path)
             rate = (timing.mono[-1]-timing.mono[0]) / (timing.middle[-1]-timing.middle[0])
             for i,(clock, flags, value, outcome) in enumerate(shots):
-                require((int(value) >= 40_000_000) == (outcome == 'FAILED'), 'incorrect threshold result')
                 if pm:
                     require((clock, flags) == (pm[i]['clock'], pm[i]['mode']), 'incorrect PM case order')
                 details.append(dict(pair=pair.name, mode=mode, guest=variant, clock=clock, flags=flags,
                                     late_ns=value, verdict=outcome, prior_pm_count=pm[i]['prior_pm_count'] if pm else ''))
             late = [int(s[2]) for s in shots]
             results.append(dict(pair=pair.name, mode=mode, guest=variant,
-                                failed=sum(x >= 40_000_000 for x in late), median_ms=round(median(late)/1e6,3),
+                                failed=sum(x >= tools['LIMIT'] for x in late), median_ms=round(median(late)/1e6,3),
                                 maximum_ms=round(max(late)/1e6,3), changed_devices=changed,
                                 pm_windows=sum(int(r['prior_pm_count']) > 0 for r in pm) if pm else '',
                                 host_mono_ms_per_raw_s_entire_boot=round(rate*1000,3)))

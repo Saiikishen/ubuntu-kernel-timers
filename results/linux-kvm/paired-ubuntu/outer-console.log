@@ -1,0 +1,84 @@
+Linux (none) 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+crw------- 1 root root 10, 232 Dec 20 15:03 /dev/kvm
+6.8.0-155-generic 12
+Output: /host/runs/oneshot
+Linux host 6.8.0-155-generic (virtualized-linux), clocksource kvm-clock
+KVM ready. pc-i440fx-10.0, oneshot, baseline, custom.
+Round 1, oneshot, default. Starting 2 guest(s).
+host uptime 31.69
+/tmp/timerlab-shot.2gLA4t7h/port.bin 3
+/tmp/timerlab-shot.Ftuu0iIs/port.bin 0
+host uptime 61.78
+/tmp/timerlab-shot.2gLA4t7h/port.bin 9
+/tmp/timerlab-shot.Ftuu0iIs/port.bin 0
+host uptime 91.89
+/tmp/timerlab-shot.2gLA4t7h/port.bin 15
+/tmp/timerlab-shot.Ftuu0iIs/port.bin 3
+host uptime 121.91
+/tmp/timerlab-shot.2gLA4t7h/port.bin 21
+/tmp/timerlab-shot.Ftuu0iIs/port.bin 9
+host uptime 151.94
+/tmp/timerlab-shot.Ftuu0iIs/port.bin 15
+Completed runs/oneshot/01-oneshot-custom/timers.tap
+host uptime 182.00
+/tmp/timerlab-shot.Ftuu0iIs/port.bin 21
+Completed runs/oneshot/01-oneshot-custom/timers.tap
+# TimerLab 1.1.0.dev0 | Linux/KVM
+
+**FAIL** across 2 guest boots. The host ran 6.8.0-155-generic using kvm-clock. Guest machine pc-i440fx-10.0, default idle ticks.
+
+The Linux host is virtualized. Outer scheduling can affect the measured intervals.
+
+## Observed delays
+
+| Run | Failed | Confirmed by RAW | Max excess | MONO ms per RAW s | Tick samples (us) |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [01-oneshot-baseline](01-oneshot-baseline/timers.tap) | 3/12 | 3 | 89.671 ms | 999.997 | 10000 |
+| [01-oneshot-custom](01-oneshot-custom/timers.tap) | 0/12 | 0 | 38.087 ms | 1000.000 | 10000 |
+
+Each one-shot case fails at 40 ms or more. Each nsleep group averages ten sleeps and fails above 40 ms. RAW confirmation counts failures whose entire host marker interval exceeds the corresponding limit. The rate is the median for one-second measurements.
+
+## Comparison with recorded WSL runs
+
+| Run | WSL failures | WSL rate | Same failed cases | Different inputs |
+| --- | ---: | ---: | ---: | --- |
+| 01-oneshot-baseline | No matching capture | — | — | — |
+| 01-oneshot-custom | No matching capture | — | — | — |
+
+Shared failures match clock, mode and duration. The WSL one-shot reference uses pair 07 for default ticks or 03 for periodic ticks. The WSL sleep control ran the stock guest alone. A second guest changes the load. Even matching binaries do not guarantee matching CPU features or scheduling.
+
+RAW is a second interval measurement on the Linux host. Marker overhead, nested clocks and scheduling can affect it. This mode does not trace KVM deadlines or collect Windows receipts. A similar delay alone cannot identify its cause.
+
+[Per-case evidence and capture identities](report.json)
+
+Saved /host/runs/oneshot/report.md and report.json
+Output: /host/runs/nsleep
+Linux host 6.8.0-155-generic (virtualized-linux), clocksource kvm-clock
+KVM ready. pc-i440fx-10.0, nsleep, baseline, custom.
+Round 1, nsleep, default. Starting 2 guest(s).
+host uptime 212.05
+/tmp/timerlab-io.XPdJG001/port.bin 0
+/tmp/timerlab-io.jixPklCY/port.bin 0
+Completed runs/oneshot/01-oneshot-baseline/timers.tap
+Completed runs/oneshot/01-oneshot-custom/timers.tap
+TimerLab error: boot failed in /host/runs/nsleep/01-nsleep-custom. Inspect boot.log and serial.log.
+runs/nsleep/01-nsleep-baseline/boot.log
+runs/nsleep/01-nsleep-baseline/sampler.log
+runs/nsleep/01-nsleep-baseline/serial.log
+runs/nsleep/01-nsleep-custom/boot.log
+/host/runs/nsleep/01-nsleep-custom/serial.log: guest did not emit exactly one complete result archive
+runs/nsleep/01-nsleep-custom/sampler.log
+runs/nsleep/01-nsleep-custom/serial.log
+ntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+timerlab: guest shutting down (status 1)
+sysrq: Resetting
+220K	runs/nsleep
+1.9M	runs/oneshot
+8647d42ca6bde0f2defb9b81dfca70c431a2197c02adb78a9f6d7f84065fdccb  /tmp/run.tgz
+HOST_DONE
+HOST_EXIT=0
+[  429.648179] sysrq: Resetting

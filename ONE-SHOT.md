@@ -86,6 +86,18 @@ The custom guest has no ftrace support and exposes no serial power controls. In 
 
 ## Reproduce
 
+### Replay the captures offline
+
+With Python 3.10 or newer, use the v1.1 development command from the checkout.
+
+```sh
+python timerlab.py oneshot
+```
+
+Open the printed HTML file to filter the paired cases or read the Markdown report for the separate controls. The host RAW lower bound reaches 40 ms in all 60 failed cases. For 47, a matched KVM deadline also reproduces the failure and the estimated clock stretch is enough to move both delays below the threshold when subtracted. Pair 07 supplies the other 13 failures. Its missing KVM trace prevents that check. [Diagnosis rules and JSON fields](USAGE.md#how-timerlab-weighs-the-evidence)
+
+### Capture new pairs
+
 With the [prepared WSL lab](USAGE.md#run-a-live-measurement) and a [second kernel image](USAGE.md#select-a-comparison-kernel), use the checkout on a mounted Windows drive. Build the common guest and marker shim as the ordinary WSL user. Each pair needs a new directory. The paired collector uses temporary tracing privileges in WSL and launches QEMU as the specified non-root account. To override image selection, replace `sudo bash trace/oneshot-pair.sh` in both loops with `sudo env CUSTOM_KERNEL="/path/to/bzImage" bash trace/oneshot-pair.sh`.
 
 ```bash
@@ -99,10 +111,10 @@ do
     read -r id mode first <<< "$pair"
     sudo bash trace/oneshot-pair.sh "$(id -un)" "runs/repeat/$id" "$mode" "$first" || break
 done
-python3 -B trace/analyze-oneshot.py runs/repeat
+python3 -B timerlab.py oneshot runs/repeat --output runs/paired-report
 ```
 
-To reanalyze the saved data without a VM, run `python -B trace/analyze-oneshot.py results/oneshot`. This regenerates tables in place. The optional plot uses Matplotlib via `python -B trace/plot-oneshot.py results/oneshot`. The regression tests use temporary directories and run with `python -B -m unittest discover -s tests -p test_oneshot.py -v`.
+The CLI writes tables to the new output directory. Low-level `trace/analyze-oneshot*.py` scripts regenerate tables in place. The optional static plot requires Matplotlib and can be built with `python3 -B trace/plot-oneshot.py runs/paired-report`. Run the offline one-shot tests with `python3 -B -m unittest discover -s tests -p "test_oneshot*.py" -v`.
 
 ### Supplemental controls
 
@@ -123,4 +135,4 @@ done
 python3 -B trace/analyze-oneshot-native.py runs/repeat/native
 ```
 
-The saved supplementary captures can be reanalyzed with `python -B trace/analyze-oneshot-activity.py results/oneshot/activity` and `python -B trace/analyze-oneshot-native.py results/oneshot/native`.
+Run `python3 -B timerlab.py oneshot runs/repeat --output runs/with-controls` to include both supplemental studies. The native control analyzer checks the original kernel and QEMU hashes against `results/v1-comparison`. With different images, keep those controls outside the paired study directory.

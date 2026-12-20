@@ -138,7 +138,7 @@ def measure(number, case, window, pid, details):
                 prior_work_queued_in_delayed_timer=summarize(queued))
 
 
-def analyze(path):
+def analyze(path, *, native=False):
     def text(name):
         return (path / name).read_text(encoding="utf-8").strip()
     if text("runner-exit.txt") != "0" or "[mono]" not in text("trace-clock.txt"):
@@ -152,7 +152,16 @@ def analyze(path):
         for key in ("overrun", "commit overrun", "dropped events"):
             if re.findall(rf"^{key}:\s*(\d+)$", block, re.M) != ["0"]:
                 raise ValueError(f"missing or nonzero guest trace counter: {key}")
-    cases = LATENCY.findall(text("timers.tap"))
+    tap = text("timers.tap")
+    # The native caller validates its own TAP with the kselftest '# ' prefix.
+    if not native:
+        tools = runpy.run_path(str(Path(__file__).with_name("analyze-oneshot.py")))
+        tools["require"](tools["props"](path / "host-manifest.txt")["variant"] == "baseline",
+                         "expected a stock activity capture")
+        tools["require"](text("test-exit.txt") == ("1" if "[FAILED]" in tap else "0"),
+                         "incorrect activity selftest exit")
+        tools["read_shots"](tap)
+    cases = LATENCY.findall(tap)
     events = parser["read_events"](path / "trace.txt.gz")
     pid = one({int(attr(e, "pid")) for e in events if e.name == "signal_generate"
                and attr(e, "sig") == "64" and attr(e, "comm") in ("oneshot-traced", "set-timer-lat")}, "target PID")

@@ -1,0 +1,22 @@
+{
+  "version": "1.1.0.dev0",
+  "host": {
+    "kind": "wsl",
+    "release": "6.6.87.2-microsoft-standard-WSL2",
+    "hypervisor": true,
+    "detector": "wsl",
+    "boot_id": "c0a2d4a4-dc4b-4be3-abc4-190ff7d236d1",
+    "clocksource": "tsc",
+    "cpu": "AMD Ryzen 9 6900HS with Radeon Graphics"
+  },
+  "machine": "pc-i440fx-10.0",
+  "workloads": [
+    "oneshot"
+  ],
+  "variants": [
+    "baseline",
+    "custom"
+  ],
+  "setting": "default",
+  "repeats": 1
+}

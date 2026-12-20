@@ -12,6 +12,14 @@ image=$lab/trace/guest-oneshot.cpio.gz
 shim=$lab/trace/qemu-stamp.so
 cmdline="console=ttyS0,115200 rdinit=/init panic=-1 loglevel=4"
 limit=265s
+machine=pc-i440fx-10.0
+timeout_opts=()
+if [[ ${TIMERLAB_LINUX_CAPTURE:-0} == 1 ]]; then
+    # Keep QEMU in the Python launcher's process group for coordinated cleanup.
+    timeout_opts=(--foreground)
+    limit=420s
+    machine=${TIMERLAB_MACHINE:-pc-i440fx-10.0}
+fi
 case $mode in
     default|plain) ;;
     periodic) cmdline+=" nohz=off" ;;
@@ -35,7 +43,7 @@ cleanup() {
 trap cleanup EXIT
 cp "$shim" "$scratch/stamp.so"
 touch "$scratch/port.bin"
-settings=(-machine pc-i440fx-10.0 -accel kvm -cpu host -smp 2 -m 1024M
+settings=(-machine "$machine" -accel kvm -cpu host -smp 2 -m 1024M
           -nic none -display none -monitor none -serial stdio -no-reboot -append "$cmdline")
 {
     echo "variant=$variant"
@@ -53,7 +61,7 @@ if [[ $image == */guest-oneshot-native.cpio.gz ]]; then
     exit 0
 fi
 printf '%s\n' "$scratch/qemu.pid" > "$out/pidfile-location.txt"
-timeout -k 5s "$limit" env LD_PRELOAD="$scratch/stamp.so" \
+timeout "${timeout_opts[@]}" -k 5s "$limit" env LD_PRELOAD="$scratch/stamp.so" \
     TIMERLAB_PORT_FILE="$scratch/port.bin" TIMERLAB_STAMPS="$scratch/raw.tsv" \
     "$qemu" "${settings[@]}" -kernel "$kernel" -initrd "$image" -pidfile "$scratch/qemu.pid" \
     -chardev "null,id=marks,logfile=$scratch/port.bin" \
