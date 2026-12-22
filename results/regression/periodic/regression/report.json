@@ -1,0 +1,882 @@
+{
+  "version": "1.1.0.dev0",
+  "mode": "regression",
+  "kind": "latency",
+  "status": "INCONCLUSIVE",
+  "kernels": {
+    "baseline": {
+      "release": "6.8.0-155-generic",
+      "sha256": "83c9ad01c3198d234cdf451e416bb10f969c369b04855be1b5bcf9133b0c13cd"
+    },
+    "custom": {
+      "release": "6.8.12-timerlab",
+      "sha256": "07085e601c8e8022a238f29a42b71b86ceeab4d099edbd0d6c0b4c552deb64f5"
+    }
+  },
+  "counts": {
+    "regression": 0,
+    "improvement": 0,
+    "unchanged": 2,
+    "inconclusive": 10
+  },
+  "cases": [
+    {
+      "name": "CLOCK_REALTIME ABSTIME",
+      "clock": "CLOCK_REALTIME",
+      "mode": "ABSTIME",
+      "classification": "unchanged",
+      "median_delta_ns": -62415,
+      "baseline_median_ns": 250520,
+      "custom_median_ns": 160829,
+      "votes": {
+        "unchanged": 2
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 135315,
+          "custom_ns": 100393,
+          "delta_ns": -34922,
+          "raw_lower_delta_ns": -20604,
+          "raw_upper_delta_ns": 126765,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 496681847,
+          "baseline_rate": 999.9998,
+          "custom_rate": 999.9999,
+          "observed": "unchanged",
+          "exclusions": []
+        },
+        {
+          "round": 2,
+          "baseline_ns": 256779,
+          "custom_ns": 160829,
+          "delta_ns": -95950,
+          "raw_lower_delta_ns": -238791,
+          "raw_upper_delta_ns": -15416,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 636113429,
+          "baseline_rate": 1000.0007,
+          "custom_rate": 1000.0014,
+          "observed": "unchanged",
+          "exclusions": []
+        },
+        {
+          "round": 3,
+          "baseline_ns": 250520,
+          "custom_ns": 188105,
+          "delta_ns": -62415,
+          "raw_lower_delta_ns": -191775,
+          "raw_upper_delta_ns": -29847,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 629879671,
+          "baseline_rate": 942.8128,
+          "custom_rate": 942.8111,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_REALTIME RELTIME",
+      "clock": "CLOCK_REALTIME",
+      "mode": "RELTIME",
+      "classification": "inconclusive",
+      "median_delta_ns": -43152,
+      "baseline_median_ns": 221459,
+      "custom_median_ns": 150073,
+      "votes": {
+        "unchanged": 1
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 164786,
+          "custom_ns": 150073,
+          "delta_ns": -14713,
+          "raw_lower_delta_ns": -88883,
+          "raw_upper_delta_ns": 75599,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 496829778,
+          "baseline_rate": 990.1159,
+          "custom_rate": 1000.0007,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock",
+            "rate_mismatch"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 351487,
+          "custom_ns": 146292,
+          "delta_ns": -205195,
+          "raw_lower_delta_ns": -315350,
+          "raw_upper_delta_ns": -144255,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 635281785,
+          "baseline_rate": 976.1737,
+          "custom_rate": 976.1736,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 3,
+          "baseline_ns": 221459,
+          "custom_ns": 178307,
+          "delta_ns": -43152,
+          "raw_lower_delta_ns": -195983,
+          "raw_upper_delta_ns": -24407,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 628251580,
+          "baseline_rate": 999.9979,
+          "custom_rate": 1000.0007,
+          "observed": "unchanged",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_MONOTONIC ABSTIME",
+      "clock": "CLOCK_MONOTONIC",
+      "mode": "ABSTIME",
+      "classification": "inconclusive",
+      "median_delta_ns": -96929,
+      "baseline_median_ns": 224560,
+      "custom_median_ns": 127631,
+      "votes": {
+        "unchanged": 1
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 122926,
+          "custom_ns": 139223,
+          "delta_ns": 16297,
+          "raw_lower_delta_ns": -42535,
+          "raw_upper_delta_ns": 88704,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 497065206,
+          "baseline_rate": 1012.1177,
+          "custom_rate": 1013.0381,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 224560,
+          "custom_ns": 127631,
+          "delta_ns": -96929,
+          "raw_lower_delta_ns": -68936,
+          "raw_upper_delta_ns": 55371,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 635183017,
+          "baseline_rate": 974.6319,
+          "custom_rate": 974.6312,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 3,
+          "baseline_ns": 276600,
+          "custom_ns": 121254,
+          "delta_ns": -155346,
+          "raw_lower_delta_ns": -464153,
+          "raw_upper_delta_ns": -312765,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 627129837,
+          "baseline_rate": 1000.0006,
+          "custom_rate": 1000.0,
+          "observed": "unchanged",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_MONOTONIC RELTIME",
+      "clock": "CLOCK_MONOTONIC",
+      "mode": "RELTIME",
+      "classification": "inconclusive",
+      "median_delta_ns": -4243,
+      "baseline_median_ns": 168052,
+      "custom_median_ns": 147554,
+      "votes": {},
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 168052,
+          "custom_ns": 420509,
+          "delta_ns": 252457,
+          "raw_lower_delta_ns": -2561065,
+          "raw_upper_delta_ns": -2412343,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 496197621,
+          "baseline_rate": 1006.1193,
+          "custom_rate": 970.1221,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock",
+            "rate_mismatch"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 151797,
+          "custom_ns": 147554,
+          "delta_ns": -4243,
+          "raw_lower_delta_ns": -87261,
+          "raw_upper_delta_ns": 59238,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 634221108,
+          "baseline_rate": 980.6807,
+          "custom_rate": 974.6321,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock",
+            "rate_mismatch"
+          ]
+        },
+        {
+          "round": 3,
+          "baseline_ns": 276965,
+          "custom_ns": 126905,
+          "delta_ns": -150060,
+          "raw_lower_delta_ns": -384776,
+          "raw_upper_delta_ns": -250150,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 626395986,
+          "baseline_rate": 951.1812,
+          "custom_rate": 951.1804,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_BOOTTIME ABSTIME",
+      "clock": "CLOCK_BOOTTIME",
+      "mode": "ABSTIME",
+      "classification": "inconclusive",
+      "median_delta_ns": -38108,
+      "baseline_median_ns": 183267,
+      "custom_median_ns": 139332,
+      "votes": {},
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 183267,
+          "custom_ns": 107342,
+          "delta_ns": -75925,
+          "raw_lower_delta_ns": -115029,
+          "raw_upper_delta_ns": 27492,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 492998277,
+          "baseline_rate": 990.8737,
+          "custom_rate": 990.9399,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 177440,
+          "custom_ns": 139332,
+          "delta_ns": -38108,
+          "raw_lower_delta_ns": -109644,
+          "raw_upper_delta_ns": 24501,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 633637333,
+          "baseline_rate": 978.2905,
+          "custom_rate": 978.2898,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 3,
+          "baseline_ns": 250986,
+          "custom_ns": 320731,
+          "delta_ns": 69745,
+          "raw_lower_delta_ns": -94356,
+          "raw_upper_delta_ns": 75808,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 624823278,
+          "baseline_rate": 948.0944,
+          "custom_rate": 948.8289,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_BOOTTIME RELTIME",
+      "clock": "CLOCK_BOOTTIME",
+      "mode": "RELTIME",
+      "classification": "unchanged",
+      "median_delta_ns": -117498,
+      "baseline_median_ns": 197994,
+      "custom_median_ns": 126618,
+      "votes": {
+        "unchanged": 2
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 197994,
+          "custom_ns": 195169,
+          "delta_ns": -2825,
+          "raw_lower_delta_ns": -69853,
+          "raw_upper_delta_ns": 237652,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 492219364,
+          "baseline_rate": 1000.0006,
+          "custom_rate": 1000.0,
+          "observed": "unchanged",
+          "exclusions": []
+        },
+        {
+          "round": 2,
+          "baseline_ns": 191737,
+          "custom_ns": 74239,
+          "delta_ns": -117498,
+          "raw_lower_delta_ns": -193217,
+          "raw_upper_delta_ns": -52720,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 633335002,
+          "baseline_rate": 971.4191,
+          "custom_rate": 971.4206,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 3,
+          "baseline_ns": 247072,
+          "custom_ns": 126618,
+          "delta_ns": -120454,
+          "raw_lower_delta_ns": -330313,
+          "raw_upper_delta_ns": -176520,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 623251871,
+          "baseline_rate": 999.9997,
+          "custom_rate": 1000.0002,
+          "observed": "unchanged",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_REALTIME_ALARM ABSTIME",
+      "clock": "CLOCK_REALTIME_ALARM",
+      "mode": "ABSTIME",
+      "classification": "inconclusive",
+      "median_delta_ns": -36691,
+      "baseline_median_ns": 204172,
+      "custom_median_ns": 189748,
+      "votes": {
+        "unchanged": 1
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 149442,
+          "custom_ns": 189748,
+          "delta_ns": 40306,
+          "raw_lower_delta_ns": -82036,
+          "raw_upper_delta_ns": 55586,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 492007757,
+          "baseline_rate": 999.9996,
+          "custom_rate": 997.181,
+          "observed": "unchanged",
+          "exclusions": []
+        },
+        {
+          "round": 2,
+          "baseline_ns": 272111,
+          "custom_ns": 231057,
+          "delta_ns": -41054,
+          "raw_lower_delta_ns": -59498,
+          "raw_upper_delta_ns": 86149,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 632892020,
+          "baseline_rate": 931.4294,
+          "custom_rate": 931.43,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 3,
+          "baseline_ns": 204172,
+          "custom_ns": 167481,
+          "delta_ns": -36691,
+          "raw_lower_delta_ns": -209179,
+          "raw_upper_delta_ns": -59084,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 622463714,
+          "baseline_rate": 980.0987,
+          "custom_rate": 980.0977,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_REALTIME_ALARM RELTIME",
+      "clock": "CLOCK_REALTIME_ALARM",
+      "mode": "RELTIME",
+      "classification": "inconclusive",
+      "median_delta_ns": -186039,
+      "baseline_median_ns": 337003,
+      "custom_median_ns": 176728,
+      "votes": {
+        "unchanged": 1
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 150759,
+          "custom_ns": 197602,
+          "delta_ns": 46843,
+          "raw_lower_delta_ns": -59008,
+          "raw_upper_delta_ns": 127466,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 491008716,
+          "baseline_rate": 978.1082,
+          "custom_rate": 978.1082,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 445749,
+          "custom_ns": 176728,
+          "delta_ns": -269021,
+          "raw_lower_delta_ns": -476998,
+          "raw_upper_delta_ns": -284662,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 631715523,
+          "baseline_rate": 999.9998,
+          "custom_rate": 999.9996,
+          "observed": "unchanged",
+          "exclusions": []
+        },
+        {
+          "round": 3,
+          "baseline_ns": 337003,
+          "custom_ns": 150964,
+          "delta_ns": -186039,
+          "raw_lower_delta_ns": -321788,
+          "raw_upper_delta_ns": -211519,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 621489934,
+          "baseline_rate": 958.1397,
+          "custom_rate": 958.139,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_BOOTTIME_ALARM ABSTIME",
+      "clock": "CLOCK_BOOTTIME_ALARM",
+      "mode": "ABSTIME",
+      "classification": "inconclusive",
+      "median_delta_ns": -1128,
+      "baseline_median_ns": 200094,
+      "custom_median_ns": 158138,
+      "votes": {},
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 200094,
+          "custom_ns": 198966,
+          "delta_ns": -1128,
+          "raw_lower_delta_ns": -160693,
+          "raw_upper_delta_ns": -39001,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 490850407,
+          "baseline_rate": 976.9832,
+          "custom_rate": 976.9822,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 345515,
+          "custom_ns": 139434,
+          "delta_ns": -206081,
+          "raw_lower_delta_ns": -301273,
+          "raw_upper_delta_ns": -142732,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 630162233,
+          "baseline_rate": 978.6052,
+          "custom_rate": 978.6062,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 3,
+          "baseline_ns": 66398,
+          "custom_ns": 158138,
+          "delta_ns": 91740,
+          "raw_lower_delta_ns": 16288,
+          "raw_upper_delta_ns": 169729,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 619851529,
+          "baseline_rate": 978.1847,
+          "custom_rate": 978.5984,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_BOOTTIME_ALARM RELTIME",
+      "clock": "CLOCK_BOOTTIME_ALARM",
+      "mode": "RELTIME",
+      "classification": "inconclusive",
+      "median_delta_ns": -219223,
+      "baseline_median_ns": 366280,
+      "custom_median_ns": 147057,
+      "votes": {},
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 231214,
+          "custom_ns": 184695,
+          "delta_ns": -46519,
+          "raw_lower_delta_ns": -189342,
+          "raw_upper_delta_ns": -41249,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 489439965,
+          "baseline_rate": 976.9825,
+          "custom_rate": 976.9827,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 366280,
+          "custom_ns": 147057,
+          "delta_ns": -219223,
+          "raw_lower_delta_ns": -311379,
+          "raw_upper_delta_ns": -188233,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 628803594,
+          "baseline_rate": 954.4485,
+          "custom_rate": 954.448,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 3,
+          "baseline_ns": 386808,
+          "custom_ns": 145379,
+          "delta_ns": -241429,
+          "raw_lower_delta_ns": -795794,
+          "raw_upper_delta_ns": -616773,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 618225452,
+          "baseline_rate": 976.3149,
+          "custom_rate": 976.3148,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_TAI ABSTIME",
+      "clock": "CLOCK_TAI",
+      "mode": "ABSTIME",
+      "classification": "inconclusive",
+      "median_delta_ns": 31059,
+      "baseline_median_ns": 189408,
+      "custom_median_ns": 241346,
+      "votes": {},
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 166986,
+          "custom_ns": 198045,
+          "delta_ns": 31059,
+          "raw_lower_delta_ns": -156612,
+          "raw_upper_delta_ns": -9584,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 488536100,
+          "baseline_rate": 974.3476,
+          "custom_rate": 974.3469,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 189408,
+          "custom_ns": 298272,
+          "delta_ns": 108864,
+          "raw_lower_delta_ns": 86191,
+          "raw_upper_delta_ns": 217069,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 628496245,
+          "baseline_rate": 972.4722,
+          "custom_rate": 991.4603,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock",
+            "rate_mismatch"
+          ]
+        },
+        {
+          "round": 3,
+          "baseline_ns": 341588,
+          "custom_ns": 241346,
+          "delta_ns": -100242,
+          "raw_lower_delta_ns": -314358,
+          "raw_upper_delta_ns": -191174,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 617274594,
+          "baseline_rate": 942.2385,
+          "custom_rate": 942.2386,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_TAI RELTIME",
+      "clock": "CLOCK_TAI",
+      "mode": "RELTIME",
+      "classification": "inconclusive",
+      "median_delta_ns": -99854,
+      "baseline_median_ns": 253039,
+      "custom_median_ns": 153185,
+      "votes": {
+        "unchanged": 1
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 253039,
+          "custom_ns": 153185,
+          "delta_ns": -99854,
+          "raw_lower_delta_ns": -389755,
+          "raw_upper_delta_ns": -218981,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 487462323,
+          "baseline_rate": 982.048,
+          "custom_rate": 982.0482,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 77130,
+          "custom_ns": 145573,
+          "delta_ns": 68443,
+          "raw_lower_delta_ns": 106451,
+          "raw_upper_delta_ns": 289619,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 626796366,
+          "baseline_rate": 999.9993,
+          "custom_rate": 999.9983,
+          "observed": "unchanged",
+          "exclusions": []
+        },
+        {
+          "round": 3,
+          "baseline_ns": 325376,
+          "custom_ns": 156415,
+          "delta_ns": -168961,
+          "raw_lower_delta_ns": -315539,
+          "raw_upper_delta_ns": -161428,
+          "baseline_failed": false,
+          "custom_failed": false,
+          "newly_late": false,
+          "recovered": false,
+          "overlap_ns": 615319010,
+          "baseline_rate": 977.7655,
+          "custom_rate": 978.4338,
+          "observed": "unchanged",
+          "exclusions": [
+            "host_clock"
+          ]
+        }
+      ]
+    }
+  ],
+  "host": {
+    "kind": "wsl",
+    "release": "6.6.87.2-microsoft-standard-WSL2",
+    "hypervisor": true,
+    "detector": "wsl",
+    "boot_id": "2d65a097-16f3-4f71-9413-4c8014cf1108",
+    "clocksource": "tsc",
+    "cpu": "AMD Ryzen 9 6900HS with Radeon Graphics"
+  },
+  "setting": "periodic",
+  "rounds": 3,
+  "policy": {
+    "delta_ms": 10,
+    "threshold_ns": 40000000,
+    "min_rounds": 3,
+    "votes_required": 2,
+    "max_rate_error_ms_per_raw_s": 5
+  },
+  "measurements": {
+    "total": 36,
+    "eligible": 9,
+    "excluded_by_reason": {
+      "host_clock": 27,
+      "rate_mismatch": 4
+    },
+    "baseline_failed": 0,
+    "custom_failed": 0,
+    "newly_late": 0,
+    "recovered": 0
+  }
+}

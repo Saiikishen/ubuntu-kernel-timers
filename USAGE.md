@@ -15,6 +15,7 @@ This is equivalent to `python timerlab.py replay`. The command prints the destin
 | Command | What it does |
 | --- | --- |
 | `python timerlab.py doctor --offline` | Check that key inputs exist. Replay performs the full analysis. |
+| `python timerlab.py regress` | Compare the bundled stock and custom timer suites. Supply a raw comparison directory to check another pair. |
 | `python timerlab.py oneshot` | Rebuild the paired one-shot study, controls and offline HTML explorer. |
 | `python timerlab.py replay --full` | Also regenerate the repeat, signal, KVM delivery, tick control and Windows history tables. The one-shot study has its own reports under `oneshot/`. Existing PNG figures are illustrations. |
 | `python timerlab.py analyze results/v1-live --output runs/check` | Recompute a simultaneous capture from the release test. Also accepts a previous run directory or a traced `nsleep` trial with KVM and Windows markers. |
@@ -22,6 +23,44 @@ This is equivalent to `python timerlab.py replay`. The command prints the destin
 | `python -B -m unittest discover -s tests -v` | Run the offline regression suite. |
 
 The historical sleep study uses the two complete trials, `rep1` and `rep2-repeat`. The interrupted `rep2` remains in the repository for inspection. The original clock-offset study ran on another WSL boot. Its events cannot explain individual sleeps in the earlier trace. For simultaneous evidence use [the release capture](results/v1-live/report.md).
+
+## Check for kernel regressions
+
+The stock kernel is the baseline. The custom kernel is the candidate. Paired `run --compare`, `analyze` and `replay` commands add a `regression` section to the main JSON report and write `regression/report.md` and `regression/report.json`. The main test verdict stays independent. Use `regress` for a standalone report from the original captures. It ignores cached verdicts and writes to a new directory.
+
+```sh
+python timerlab.py regress results/v1-comparison --fail-on-regression
+python timerlab.py regress results/regression/default
+python timerlab.py regress results/regression/periodic
+```
+
+**Functional comparison.** Windows `run --compare` and archived suite pairs use the nine top-level TAP outcomes. TimerLab checks the boot identities, kernel images, guest settings, clocksource, QEMU and test binaries. A pass becoming a failure or timeout, or a failure becoming a timeout, triggers a regression. Shared failures remain visible. Lost coverage can make the result inconclusive. One-shot threshold crossings inside `set-timer-lat` are reported separately because a single run lacks evidence for a repeatable latency change.
+
+**Latency comparison.** The [Linux backend](LINUX.md) pairs one-shot waits by round, clock and mode. The [two recorded comparisons](results/regression/README.md) each span three rounds. Both return `INCONCLUSIVE` because host clock changes left too few comparable waits. The [earlier host study](results/linux-kvm/README.md) used single rounds. To test new kernels, run the following on a prepared Linux/KVM host. Add `--allow-wsl` only for an explicitly labelled WSL control. The account needs access to `/dev/kvm`.
+
+```sh
+python3 timerlab.py run --host linux --compare --workload oneshot --repeat 3 --output runs/paired --fail-on-regression
+python3 timerlab.py report runs/paired/regression --json
+python3 timerlab.py regress runs/paired --delta-ms 15 --output runs/alternate-threshold
+```
+
+1. For each wait, subtract stock excess latency from custom excess latency. A newly missed 40 ms deadline or an increase of at least 10 ms counts as a slowdown. Apply the reverse rule for an improvement. The 10 ms default is a screening choice, one quarter of the selftest limit. Use `regress --delta-ms N` with a positive integer to change it. The selftest limit stays fixed.
+2. Require overlap even at the shortest host marker intervals. The full host RAW bounds must support both guest verdicts and the direction of the change. With no threshold crossing, the RAW difference interval must also fall entirely in the same change category as the guest delta.
+3. Exclude unstable clock intervals. The two adjusted rates must each be within 5 ms per RAW second of 1,000 and of each other. For thresholds below 10 ms, the tolerance tightens to half the selected threshold. This conservative screen can exclude a real slowdown that only occurs during a clock adjustment. Every exclusion remains in the JSON evidence.
+4. Require at least three paired rounds. For each clock and mode, at least two thirds of **all** rounds must support the same classification. Excluded rounds remain in the denominator. A single repeatable regression triggers the overall alert. Otherwise, any unresolved case makes the result inconclusive. Reported medians include excluded observations.
+
+This is a repeatability check. It does not establish statistical significance or identify a causal kernel change. Review even isolated deadline misses when they matter to the workload. Keep different guest tick settings and different hosts in separate runs.
+
+### Use a comparison in automation
+
+Add `--fail-on-regression` to `regress`, `replay`, a paired `analyze` or `run --compare`. Linux capture defaults to three rounds with this flag. Choose either this flag or `--fail-on-test`. Without either flag, a completed report exits successfully.
+
+| Exit with `--fail-on-regression` | Meaning |
+| ---: | --- |
+| 0 | `NO_REGRESSION` within the reported scope. Shared test failures can remain. |
+| 1 | `REGRESSION` detected. Inspect the affected program or clock and mode. |
+| 2 | Invalid arguments, failed capture, incomplete data or incompatible inputs. |
+| 3 | `INCONCLUSIVE`. Inspect coverage and exclusions before repeating. |
 
 ## Inspect one-shot timers
 

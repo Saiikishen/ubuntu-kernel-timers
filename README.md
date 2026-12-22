@@ -6,9 +6,27 @@ TimerLab works with the packaged Ubuntu kernel alone. For comparisons it accepts
 
 ## New in the v1.1 development version
 
+- **Automated regression detection** flags new failures across nine timer programs and checks for repeatable latency changes in paired kernel boots. [Run the detector](#check-for-a-kernel-regression) · [Decision rules and exit codes](USAGE.md#check-for-kernel-regressions)
 - **Linux/KVM capture** runs on x86-64 Linux as an ordinary user with KVM access. Compare two kernels on one-shot timers, repeat a run or keep the guest tick active during idle. [Linux setup](LINUX.md)
 - **One-shot replay** rebuilds 168 marked timer measurements and two separate control studies. The offline HTML explorer filters by run, clock, mode, idle tick setting and finding. [One-shot results](results/oneshot/report.md)
 - **Failure analysis** checks whether the host clock slowed enough to explain a missed deadline. It reports inconclusive cases and flags sleep results where measurement overhead could change the verdict. [How the checks work](USAGE.md#how-timerlab-weighs-the-evidence)
+
+## Did the custom kernel regress?
+
+**The custom kernel missed five deadlines with default guest ticks. All five coincided with a slowing WSL2 clock.** The two kernels met every deadline with periodic guest ticks enabled. These measurements leave the kernel's contribution unresolved.
+
+We booted stock Ubuntu `6.8.0-155-generic` and the custom `6.8.12-timerlab` kernel side by side in QEMU/KVM. Three paired rounds per setting produced **12 guest boots and 144 one-shot measurements**. Each wait requested one second. The selftest counts a delay of 40 ms or more as a miss.
+
+| Guest tick policy | Stock misses | Custom misses | Stock median delay | Custom median delay | Eligible pairs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Default](results/regression/default/regression/report.md) | 0/36 | 5/36 | 0.799 ms | 11.957 ms | 14/36 |
+| [Periodic, `nohz=off`](results/regression/periodic/regression/report.md) | 0/36 | 0/36 | 0.223 ms | 0.155 ms | 9/36 |
+
+**Why both comparisons returned `INCONCLUSIVE`.** The host's raw timestamps agreed with all 144 guest verdicts. During the five misses, its adjusted clock advanced only 916–959 ms per raw second. TimerLab keeps those observations in the report and excludes them from the regression decision. Neither setting had enough comparable waits for every clock and mode. The two batches also ran on different WSL2 boots, so the experiment cannot isolate the effect of `nohz=off`.
+
+The [archived nine-program comparison](results/regression/suite/report.md) returned `NO_REGRESSION` for program outcomes. Both kernels passed seven tests and failed `nsleep-lat` and `set-timer-lat`. Inside `set-timer-lat`, **11 additional one-shot waits** crossed the limit on the custom kernel. The detector reports these individual changes even when the program verdict stays the same.
+
+[Study methods, raw measurements and offline replay](results/regression/README.md)
 
 ## Did the same delays return on a different Linux host kernel?
 
@@ -17,7 +35,7 @@ The custom guest missed **9 of 12** one-shot deadlines directly under WSL2 and *
 | Immediate KVM host | Stock failures | Custom failures | Stock median | Custom median |
 | --- | ---: | ---: | ---: | ---: |
 | [Earlier WSL2 pair 07](results/oneshot/07) | 1/12 | 12/12 | 27.636 ms | 90.005 ms |
-| [Fresh WSL2 control](results/linux-kvm/wsl-control/report.md) | 0/12 | 9/12 | 24.032 ms | 79.734 ms |
+| [WSL2 control for the host comparison](results/linux-kvm/wsl-control/report.md) | 0/12 | 9/12 | 24.032 ms | 79.734 ms |
 | [Ubuntu 6.8.0-155-generic inside WSL2](results/linux-kvm/paired-ubuntu/report.md) | 3/12 | 0/12 | 13.750 ms | 3.081 ms |
 
 Each column compares the same guest kernel across hosts. The guest image, test binary, QEMU and recorded VM settings matched. During all nine custom failures in the fresh WSL2 run, the host's adjusted clock advanced only 917–951 ms per raw second. The nested Ubuntu host advanced about 1,000 ms per raw second. This supports a host clock explanation for the custom guest's repeated misses.
@@ -41,6 +59,26 @@ python timerlab.py
 This offline replay uses only the Python standard library. On systems with a `python3` command, use `python3 timerlab.py`. It rebuilds two complete guest traces and a separate clock study, compares the stock and custom kernel runs, and prints a new `runs/<id>/report.md` alongside `report.json`. No VM, administrator privileges or network connection are needed.
 
 **Expected result** — The recorded kernel test shows `FAIL`. Seven of 19 one-second groups exceeded 40 ms of mean delay. The reconstruction reproduced 19 of 19 verdicts, with a maximum difference of 0.546 ms. A completed diagnosis exits successfully. Use `--fail-on-test` to treat a failing traced test as an error in automation.
+
+### Check for a kernel regression
+
+Rebuild the program comparison and the two latency reports offline with Python 3.10 or newer.
+
+```sh
+python timerlab.py regress --fail-on-regression
+python timerlab.py regress results/regression/default
+python timerlab.py regress results/regression/periodic
+```
+
+Each command writes `report.md` and `report.json` to a new directory. For automation, `--fail-on-regression` returns **0** for no regression, **1** for a regression, **2** for invalid inputs or execution errors and **3** for inconclusive evidence. GitHub Actions runs the program check and tests the recorded latency findings on Ubuntu and Windows.
+
+On a [prepared Linux/KVM host](LINUX.md) with both kernel images, run
+
+```sh
+python3 timerlab.py run --host linux --workload oneshot --compare --repeat 3 --fail-on-regression
+```
+
+Open `regression/report.md` in the printed run directory. The [decision rules](USAGE.md#check-for-kernel-regressions) explain which waits count and when the result is inconclusive.
 
 ### Run on Linux
 

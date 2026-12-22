@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 from lab import ROOT, VERSION
-from lab import analysis, linux_host, linux_report, live, oneshot
+from lab import analysis, linux_host, linux_report, live, oneshot, regression
 
 
 def parser():
@@ -21,6 +21,10 @@ def parser():
     shots = commands.add_parser("oneshot", help="analyze paired one-shot timers offline and build an interactive report")
     shots.add_argument("directory", type=Path, nargs="?", default=oneshot.ARCHIVE,
                        help="study root or individual pair (default: bundled one-shot study)")
+    regress = commands.add_parser("regress", help="compare stock and custom kernel outcomes or repeated latency")
+    regress.add_argument("directory", nargs="?", type=Path, default=ROOT / "results/v1-comparison",
+                         help="paired raw capture directory (default: bundled nine-program comparison)")
+    regress.add_argument("--delta-ms", type=int, help="positive latency change threshold in ms (Linux pairs, default 10)")
     doctor = commands.add_parser("doctor", help="check prerequisites for a live run")
     doctor.add_argument("--offline", action="store_true", help="check the bundled inputs only")
     run = commands.add_parser("run", help="measure timers on Linux/KVM or Windows + WSL2")
@@ -46,17 +50,25 @@ def parser():
         command.add_argument("--linux-user", help="non-root WSL user (default: distribution login)")
         command.add_argument("--lab-dir", help="absolute Linux path to prepared images")
         command.add_argument("--qemu-bin", help="absolute Linux path to QEMU")
-    for command in (replay, run, analyze, shots):
+    for command in (replay, run, analyze, shots, regress):
         command.add_argument("--output", type=Path, help="new directory (default: runs/<unique ID>)")
-        command.add_argument("--fail-on-test", action="store_true",
-                             help="exit 1 if an included one-shot check fails" if command is shots
-                             else "exit 1 for a failed primary measurement")
+        gate = command.add_mutually_exclusive_group()
+        if command is not regress:
+            gate.add_argument("--fail-on-test", action="store_true",
+                              help="exit 1 if an included one-shot check fails" if command is shots
+                              else "exit 1 for a failed primary measurement")
+        if command is not shots:
+            gate.add_argument("--fail-on-regression", action="store_true",
+                              help="require a pair and exit 1 on regression or 3 on inconclusive evidence")
+    cli.set_defaults(fail_on_test=False, fail_on_regression=False)
     return cli
 
 
 def main():
     cli = parser()
     args = cli.parse_args(sys.argv[1:] or ["replay"])
+    if args.action == "run" and args.fail_on_regression and not args.compare:
+        cli.error("--fail-on-regression requires run --compare")
     if args.action in ("run", "doctor") and args.custom_kernel is not None:
         if not args.compare or getattr(args, "offline", False):
             cli.error("--custom-kernel requires a live --compare")
@@ -75,7 +87,8 @@ def main():
         args.workload = args.workload or "both"
         if linux and args.workload == "nsleep" and args.compare:
             cli.error("--compare pairs Linux one-shot tests. nsleep uses the stock kernel only.")
-        args.repeat = 1 if args.repeat is None else args.repeat
+        if args.repeat is None:
+            args.repeat = 3 if linux and args.fail_on_regression else 1
         if not 1 <= args.repeat <= 99:
             cli.error("--repeat requires an integer from 1 to 99")
     if args.action == "report":
@@ -97,18 +110,26 @@ def main():
         cli.error("the published results are read-only inputs")
     if args.action == "run" and not out.is_relative_to(ROOT):
         cli.error("live output must be inside this checkout")
-    if args.action in ("analyze", "oneshot"):
+    if args.action in ("analyze", "oneshot", "regress"):
         source = args.directory.resolve(strict=True)
         if not source.is_dir() or out.is_relative_to(source):
             cli.error("choose a capture directory and a separate new output directory")
     out.mkdir(parents=True, exist_ok=False)
     print(f"Output: {out}", flush=True)
-    if linux:
+    capture = None
+    if args.action == "regress":
+        result = regression.evaluate(source, args.delta_ms)
+        regression.write(out, result)
+        verdict = result["status"]
+        failed = False
+    elif linux:
         linux_host.capture(args, out)
-        failed = linux_report.analyze(out)["status"] == "FAIL"
+        capture = linux_report.analyze(out)
+        failed = capture["status"] == "FAIL"
     elif args.action == "analyze" and (source / "linux-host.json").is_file():
         linux_report.import_capture(source, out)
-        failed = linux_report.analyze(out)["status"] == "FAIL"
+        capture = linux_report.analyze(out)
+        failed = capture["status"] == "FAIL"
     elif args.action == "oneshot":
         failed = oneshot.replay(source, out)["status"] == "FAIL"
     else:
@@ -129,11 +150,17 @@ def main():
             (out / "oneshot").mkdir()
             related = oneshot.replay(study, out / "oneshot")
         failed = analysis.analyze(out, args.action, related)
+    if args.action in ("run", "analyze", "replay"):
+        verdict = regression.attach(out, capture)
+        if args.fail_on_regression and verdict is None:
+            cli.error("--fail-on-regression requires a paired comparison")
     print((out / "report.md").read_text(encoding="utf-8"))
     print(f"Saved {out / 'report.md'} and report.json")
     explorer = (out if args.action == "oneshot" else out / "oneshot") / "report.html"
     if explorer.is_file():
         print(f"Explore one-shot timers: {explorer}")
+    if args.fail_on_regression:
+        return {"NO_REGRESSION": 0, "REGRESSION": 1, "INCONCLUSIVE": 3}[verdict]
     return int(args.fail_on_test and failed)
 
 

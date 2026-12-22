@@ -23,8 +23,8 @@ jobs:
           python-version: "3.12"
       - name: Run regression tests
         run: python -B -m unittest discover -s tests -v
-      - name: Replay archived traces
-        run: python -B timerlab.py replay --full
+      - name: Replay archived traces and check paired program outcomes
+        run: python -B timerlab.py replay --full --fail-on-regression
       - name: Check for changes to the checkout
         shell: bash
         run: |

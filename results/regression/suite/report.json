@@ -1,0 +1,154 @@
+{
+  "version": "1.1.0.dev0",
+  "mode": "regression",
+  "kind": "suite",
+  "status": "NO_REGRESSION",
+  "kernels": {
+    "baseline": {
+      "release": "6.8.0-155-generic",
+      "sha256": "83c9ad01c3198d234cdf451e416bb10f969c369b04855be1b5bcf9133b0c13cd"
+    },
+    "custom": {
+      "release": "6.8.12-timerlab",
+      "sha256": "07085e601c8e8022a238f29a42b71b86ceeab4d099edbd0d6c0b4c552deb64f5"
+    }
+  },
+  "clocksource": "kvm-clock",
+  "counts": {
+    "regression": 0,
+    "improvement": 0,
+    "unchanged": 9,
+    "coverage_loss": 0,
+    "changed": 0
+  },
+  "cases": [
+    {
+      "name": "posix_timers",
+      "baseline": "PASS",
+      "custom": "PASS",
+      "classification": "unchanged"
+    },
+    {
+      "name": "nanosleep",
+      "baseline": "PASS",
+      "custom": "PASS",
+      "classification": "unchanged"
+    },
+    {
+      "name": "nsleep-lat",
+      "baseline": "FAIL",
+      "custom": "FAIL",
+      "classification": "unchanged"
+    },
+    {
+      "name": "set-timer-lat",
+      "baseline": "FAIL",
+      "custom": "FAIL",
+      "classification": "unchanged"
+    },
+    {
+      "name": "mqueue-lat",
+      "baseline": "PASS",
+      "custom": "PASS",
+      "classification": "unchanged"
+    },
+    {
+      "name": "inconsistency-check",
+      "baseline": "PASS",
+      "custom": "PASS",
+      "classification": "unchanged"
+    },
+    {
+      "name": "raw_skew",
+      "baseline": "PASS",
+      "custom": "PASS",
+      "classification": "unchanged"
+    },
+    {
+      "name": "threadtest",
+      "baseline": "PASS",
+      "custom": "PASS",
+      "classification": "unchanged"
+    },
+    {
+      "name": "rtcpie",
+      "baseline": "PASS",
+      "custom": "PASS",
+      "classification": "unchanged"
+    }
+  ],
+  "one_shot": {
+    "count": 12,
+    "baseline_failed": 1,
+    "custom_failed": 12,
+    "newly_late": [
+      {
+        "clock": "CLOCK_REALTIME",
+        "mode": "ABSTIME",
+        "baseline_ns": 16850002,
+        "custom_ns": 88472331
+      },
+      {
+        "clock": "CLOCK_REALTIME",
+        "mode": "RELTIME",
+        "baseline_ns": 30440612,
+        "custom_ns": 87506745
+      },
+      {
+        "clock": "CLOCK_MONOTONIC",
+        "mode": "ABSTIME",
+        "baseline_ns": 537334,
+        "custom_ns": 88618985
+      },
+      {
+        "clock": "CLOCK_MONOTONIC",
+        "mode": "RELTIME",
+        "baseline_ns": 24303910,
+        "custom_ns": 87391590
+      },
+      {
+        "clock": "CLOCK_BOOTTIME",
+        "mode": "ABSTIME",
+        "baseline_ns": 31001422,
+        "custom_ns": 88479631
+      },
+      {
+        "clock": "CLOCK_REALTIME_ALARM",
+        "mode": "ABSTIME",
+        "baseline_ns": 29061139,
+        "custom_ns": 88334925
+      },
+      {
+        "clock": "CLOCK_REALTIME_ALARM",
+        "mode": "RELTIME",
+        "baseline_ns": 4454644,
+        "custom_ns": 87609851
+      },
+      {
+        "clock": "CLOCK_BOOTTIME_ALARM",
+        "mode": "ABSTIME",
+        "baseline_ns": 26425906,
+        "custom_ns": 88397735
+      },
+      {
+        "clock": "CLOCK_BOOTTIME_ALARM",
+        "mode": "RELTIME",
+        "baseline_ns": 27476456,
+        "custom_ns": 87305526
+      },
+      {
+        "clock": "CLOCK_TAI",
+        "mode": "ABSTIME",
+        "baseline_ns": 28508816,
+        "custom_ns": 88134428
+      },
+      {
+        "clock": "CLOCK_TAI",
+        "mode": "RELTIME",
+        "baseline_ns": 22686834,
+        "custom_ns": 87376060
+      }
+    ],
+    "recovered": []
+  }
+}

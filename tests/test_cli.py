@@ -29,6 +29,9 @@ class TimerLab(unittest.TestCase):
         self.cli("replay", "--output", dest)
         report = json.loads(self.cli("report", dest, "--json"))
         self.assertEqual(report["status"], "FAIL")
+        self.assertEqual(report["regression"]["status"], "NO_REGRESSION")
+        self.assertEqual(report["regression"]["kind"], "suite")
+        self.assertIn("Kernel regression check", self.cli("report", dest))
         self.assertEqual(report["failed_clocks"], 7)
         trials = report["trials"]
         self.assertEqual([t["groups"] for t in trials], [8, 11])

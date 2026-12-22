@@ -60,7 +60,14 @@ def import_capture(source, out):
 
 
 def _inputs(folder, name):
-    data = dict(s.split("=", 1) for s in _text(folder, "host-manifest.txt").splitlines() if "=" in s)
+    data = {}
+    for line in _text(folder, "host-manifest.txt").splitlines():
+        if not line.strip():
+            continue
+        key, sep, value = line.partition("=")
+        if not sep or not key.strip() or key in data or not value.strip():
+            raise ValueError(f"Invalid or duplicate host manifest field in {folder}")
+        data[key] = value
     if name == "nsleep":
         data["image_sha256"] = data.pop("initramfs_sha256")
     for item in ("kernel", "image", "qemu", "shim"):
@@ -132,7 +139,8 @@ def _overlap(trials):
     return output
 
 
-def analyze(out):
+def read_capture(out, *, write_tables=False):
+    """Validate the original boot records without trusting any cached reports."""
     plan = _plan(out)
     host = plan["host"]
     if (out / PARENT).is_file():
@@ -155,7 +163,7 @@ def analyze(out):
                     or inputs["cmdline"] != _text(trial, "kernel-cmdline.txt")
                     or not inputs["settings"].startswith(f"{machine},kvm,")):
                 raise ValueError(f"Unexpected sleep VM settings in {folder}")
-            result = linux_sleep.analyze(trial, table_dir=trial)
+            result = linux_sleep.analyze(trial, table_dir=trial if write_tables else None)
         if result["setting"] != plan["setting"]:
             raise ValueError(f"Guest idle tick mismatch in {folder}")
         for key, value in (("qemu", inputs["qemu_sha256"]), ("shim", inputs["shim_sha256"]),
@@ -175,8 +183,12 @@ def analyze(out):
     if common["kernel-baseline"] == common.get("kernel-custom"):
         raise ValueError("The comparison must use different kernel images")
     status = "FAIL" if any(t["summary"]["failed"] for t in trials) else "PASS"
-    report = dict(version=VERSION, mode="linux", status=status, threshold_ns=BOUND_NS, plan=plan, trials=trials,
-                  one_shot_pairs=_overlap(trials))
+    return dict(version=VERSION, mode="linux", status=status, threshold_ns=BOUND_NS, plan=plan, trials=trials,
+                one_shot_pairs=_overlap(trials))
+
+
+def analyze(out):
+    report = read_capture(out, write_tables=True)
     (out / "report.md").write_text(markdown(report), encoding="utf-8")
     (out / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report

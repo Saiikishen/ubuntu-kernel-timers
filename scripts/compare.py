@@ -72,7 +72,8 @@ def collect(directory):
     return results
 
 
-def compare(baseline, custom):
+def read_pair(baseline, custom):
+    """Validate paired guests before interpreting their top-level TAP results."""
     stock_host = host_manifest(baseline, "baseline")
     custom_host = host_manifest(custom, "custom")
     for key in ("qemu_version", "qemu_sha256", "initramfs_sha256", "settings"):
@@ -93,7 +94,11 @@ def compare(baseline, custom):
     ):
         raise ValueError("Kernel release and build identity are identical in both runs")
 
-    before, after = collect(baseline), collect(custom)
+    return stock_host, custom_host, releases, collect(baseline), collect(custom)
+
+
+def compare(baseline, custom):
+    stock_host, custom_host, releases, before, after = read_pair(baseline, custom)
     lines = ["# Ubuntu kernel timers selftests", "", "| Guest | Kernel | Clocksource | Runner exit |",
              "|---|---|---|---:|"]
     for label, directory, release in zip(["Baseline", "Custom"], [baseline, custom], releases):
