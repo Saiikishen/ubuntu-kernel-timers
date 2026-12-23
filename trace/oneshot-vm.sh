@@ -23,6 +23,13 @@ fi
 case $mode in
     default|plain) ;;
     periodic) cmdline+=" nohz=off" ;;
+    stress)
+        case ${4:-} in idle|cpu|memory|io) ;; *) exit 2 ;; esac
+        case ${5:-} in periodic) cmdline+=" nohz=off" ;; default) ;; *) exit 2 ;; esac
+        image=$lab/trace/guest-stress.cpio.gz
+        cmdline+=" lab.shots=only lab.stress=$4"
+        limit=100s
+        ;;
     original|observe|awake|quiet)
         image=$lab/trace/guest-oneshot-native.cpio.gz
         [[ $mode == original ]] || cmdline+=" lab.native=$mode"

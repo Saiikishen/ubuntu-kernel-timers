@@ -1,0 +1,8 @@
+profile=memory
+workers=2
+start_ns=4679744622
+ready_ns=5300603273
+stop_ns=66595904550
+work0=245719105536
+work1=248135024640
+cpu_ns=122405946372

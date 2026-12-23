@@ -48,7 +48,7 @@ def _file(path):
         raise ValueError(f"Missing or unreadable {path}. See LINUX.md for guest preparation.")
 
 
-def preflight(args):
+def preflight(args, *, stress=False):
     if sys.platform != "linux" or platform.machine() != "x86_64":
         raise ValueError("Run the Linux backend from x86-64 Linux with /dev/kvm. See LINUX.md.")
     if os.geteuid() == 0:
@@ -86,8 +86,11 @@ def preflight(args):
     if machine not in machines:
         raise ValueError("Unsupported QEMU machine " + machine)
     workloads = list(IMAGES) if args.workload == "both" else [args.workload]
-    for name in workloads:
-        _file(lab / "trace" / IMAGES[name])
+    if stress:
+        _file(lab / "trace/guest-stress.cpio.gz")
+    else:
+        for name in workloads:
+            _file(lab / "trace" / IMAGES[name])
     _file(lab / "trace/qemu-stamp.so")
     _file(lab / "baseline/vmlinuz")
     env = dict(os.environ, LAB_DIR=str(lab), QEMU_BIN=binary, TIMERLAB_MACHINE=machine,
@@ -103,8 +106,10 @@ def preflight(args):
     plan = dict(version=VERSION, host=host, machine=machine, workloads=workloads,
                 variants=["baseline", "custom"] if args.compare else ["baseline"],
                 setting="periodic" if args.periodic else "default", repeats=args.repeat)
-    print(f"KVM ready. {machine}. " + ", ".join(
-        f"{w} ({' + '.join(variants_for(plan, w))})" for w in workloads), flush=True)
+    tests = ", ".join(f"{w} ({' + '.join(variants_for(plan, w))})" for w in workloads)
+    print(f"KVM ready. {machine}. {tests}", flush=True)
+    if stress:
+        print(f"Guest load: idle, {', '.join(args.profiles)}. {args.repeat} round(s).", flush=True)
     return plan, env
 
 
@@ -129,7 +134,7 @@ def _stop(process):
         process.wait()
 
 
-def _batch(out, plan, env, workload, repeat):
+def _batch(out, plan, env, workload, repeat, *, profile=None):
     jobs = []
 
     def start(command, folder, name):
@@ -141,14 +146,16 @@ def _batch(out, plan, env, workload, repeat):
 
     variants = variants_for(plan, workload)
     setting = plan["setting"]
-    print(f"Round {repeat}, {workload}, {setting}. Starting {len(variants)} guest(s).", flush=True)
+    print(f"Round {repeat}, {profile or workload}, {setting}. Starting {len(variants)} guest(s).", flush=True)
     # Start the pair together, reversing launch order between repetitions.
     try:
         for variant in (variants if repeat % 2 else reversed(variants)):
             folder = out / f"{repeat:02}-{workload}-{variant}"
             folder.mkdir()
             (folder / "host-boot-id.txt").write_text(BOOT.read_text())
-            if workload == "oneshot":
+            if profile is not None:
+                cmd = ["bash", "trace/oneshot-vm.sh", variant, str(folder), "stress", profile, setting]
+            elif workload == "oneshot":
                 cmd = ["bash", "trace/oneshot-vm.sh", variant, str(folder),
                        "periodic" if setting == "periodic" else "plain"]
             else:

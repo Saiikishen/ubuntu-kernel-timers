@@ -6,10 +6,30 @@ TimerLab works with the packaged Ubuntu kernel alone. For comparisons it accepts
 
 ## New in the v1.1 development version
 
+- **Guest stress testing** measures one-shot timer delays during CPU work, memory sweeps and file I/O. Each round includes an idle control. An offline chart shows the median, 95th percentile and worst delay. [Run or replay the study](#test-timer-delays-under-load) · [Results](results/stress/README.md)
 - **Automated regression detection** flags new failures across nine timer programs and checks for repeatable latency changes in paired kernel boots. [Run the detector](#check-for-a-kernel-regression) · [Decision rules and exit codes](USAGE.md#check-for-kernel-regressions)
 - **Linux/KVM capture** runs on x86-64 Linux as an ordinary user with KVM access. Compare two kernels on one-shot timers, repeat a run or keep the guest tick active during idle. [Linux setup](LINUX.md)
 - **One-shot replay** rebuilds 168 marked timer measurements and two separate control studies. The offline HTML explorer filters by run, clock, mode, idle tick setting and finding. [One-shot results](results/oneshot/report.md)
 - **Failure analysis** checks whether the host clock slowed enough to explain a missed deadline. It reports inconclusive cases and flags sleep results where measurement overhead could change the verdict. [How the checks work](USAGE.md#how-timerlab-weighs-the-evidence)
+
+## How did load change timer delays?
+
+**Both kernels recorded lower median delays and higher 95th-percentile delays under every workload.** The largest increase was on the custom kernel during memory sweeps. Its 95th percentile rose from 0.806 ms at idle to 5.321 ms, about **6.6 times** the idle value. All 384 one-second waits stayed below the selftest's 40 ms limit for excess delay.
+
+We ran four rounds on one WSL2 host boot, rotating the workload order across 32 QEMU/KVM guest boots. Each kernel and workload combination includes 48 waits. P95 is the third-largest delay in a sample of 48.
+
+| Guest activity | Stock median | Stock P95 | Custom median | Custom P95 |
+| --- | ---: | ---: | ---: | ---: |
+| Idle | 0.376 ms | 0.839 ms | 0.353 ms | 0.806 ms |
+| CPU | 0.168 ms | 2.426 ms | 0.134 ms | 3.596 ms |
+| Memory | 0.284 ms | 2.273 ms | 0.190 ms | 5.321 ms |
+| File I/O | 0.172 ms | 2.046 ms | 0.110 ms | 3.749 ms |
+
+All three workloads kept both vCPUs busy. The memory workers swept 192 MiB in total per pass. File I/O used 4 KiB reads and writes on guest tmpfs. Physical disk latency remains untested.
+
+Host timestamps confirmed all 384 deadline verdicts. Of 288 comparisons with idle, 286 also passed the host clock checks. Recording the timestamps can take longer than the small differences in guest medians, so the data gives limited evidence for an improvement in typical wakeup time.
+
+[Study design and limits](STRESS.md) · [Full results](results/stress/report.md) · [Offline chart](results/stress/report.html) · [Raw evidence](results/stress/) · [JSON data](results/stress/report.json)
 
 ## Did the custom kernel regress?
 
@@ -59,6 +79,25 @@ python timerlab.py
 This offline replay uses only the Python standard library. On systems with a `python3` command, use `python3 timerlab.py`. It rebuilds two complete guest traces and a separate clock study, compares the stock and custom kernel runs, and prints a new `runs/<id>/report.md` alongside `report.json`. No VM, administrator privileges or network connection are needed.
 
 **Expected result** — The recorded kernel test shows `FAIL`. Seven of 19 one-second groups exceeded 40 ms of mean delay. The reconstruction reproduced 19 of 19 verdicts, with a maximum difference of 0.546 ms. A completed diagnosis exits successfully. Use `--fail-on-test` to treat a failing traced test as an error in automation.
+
+### Test timer delays under load
+
+Rebuild the stress report and interactive chart from the recorded guest boots offline.
+
+```sh
+python timerlab.py analyze results/stress
+```
+
+Open `report.html` in the printed output directory. Expand a workload to see the change from idle for each matching kernel, round, clock and timer mode.
+
+For a fresh study, [prepare the stress guest](STRESS.md#run-a-new-study). On Linux/KVM, use `python3 timerlab.py stress --compare`. On Windows with Ubuntu in WSL2, check the setup and start the study from PowerShell.
+
+```powershell
+python timerlab.py stress --allow-wsl --distro Ubuntu --compare --check
+python timerlab.py stress --allow-wsl --distro Ubuntu --compare
+```
+
+The four-round study took about 18 minutes on the test machine. Add `--profiles cpu --repeat 1` for a short CPU check with an idle control. Use `--fail-on-test` to return exit code 1 if any wait misses its deadline.
 
 ### Check for a kernel regression
 

@@ -1,0 +1,54 @@
+{
+  "version": "1.1.0.dev0",
+  "host": {
+    "kind": "wsl",
+    "release": "6.6.87.2-microsoft-standard-WSL2",
+    "hypervisor": true,
+    "detector": "wsl",
+    "boot_id": "704bd966-c3be-48f9-988b-45b0c31e2336",
+    "clocksource": "tsc",
+    "cpu": "AMD Ryzen 9 6900HS with Radeon Graphics"
+  },
+  "machine": "pc-i440fx-10.0",
+  "workloads": [
+    "oneshot"
+  ],
+  "variants": [
+    "baseline",
+    "custom"
+  ],
+  "setting": "default",
+  "repeats": 4,
+  "profiles": [
+    "idle",
+    "cpu",
+    "memory",
+    "io"
+  ],
+  "orders": [
+    [
+      "idle",
+      "cpu",
+      "io",
+      "memory"
+    ],
+    [
+      "cpu",
+      "memory",
+      "idle",
+      "io"
+    ],
+    [
+      "memory",
+      "io",
+      "cpu",
+      "idle"
+    ],
+    [
+      "io",
+      "idle",
+      "memory",
+      "cpu"
+    ]
+  ]
+}

@@ -1,6 +1,6 @@
 # TimerLab on a Linux KVM host
 
-The Linux backend runs two instrumented Ubuntu timer selftests. It checks each guest measurement against timestamps taken by QEMU on the Linux host. It also measures how quickly the host's adjusted monotonic clock advances against its raw clock.
+The Linux backend runs two instrumented Ubuntu timer selftests. It checks each guest measurement against timestamps taken by QEMU on the Linux host. It also measures how quickly the host's adjusted monotonic clock advances against its raw clock. The [stress command](STRESS.md) runs the one-shot cases at idle and under guest CPU, memory and file I/O load.
 
 ## Prepare a host
 
@@ -14,7 +14,7 @@ python3 timerlab.py doctor --host linux
 python3 timerlab.py run --host linux
 ```
 
-Preparation reuses a prepared source tree and refreshes the two guest images and the QEMU timestamp shim under `$LAB_DIR/trace`. Skip it when those three files are already prepared and you want identical binary inputs. The default lab is `~/ubuntu-kernel-timers-lab`. Both live commands accept `--lab-dir` and `--qemu-bin`, or use `LAB_DIR` and `QEMU_BIN`. The backend looks for the local QEMU build and then for a system installation. It prefers `pc-i440fx-10.0` and uses QEMU's `pc` alias if necessary. Supply `--machine pc-i440fx-10.0` to require the original machine.
+Preparation reuses a prepared source tree and refreshes the one-shot, sleep and stress guest images and the QEMU timestamp shim under `$LAB_DIR/trace`. Skip it when the needed files are already prepared and you want identical binary inputs. The default lab is `~/ubuntu-kernel-timers-lab`. Both live commands accept `--lab-dir` and `--qemu-bin`, or use `LAB_DIR` and `QEMU_BIN`. The backend looks for the local QEMU build and then for a system installation. It prefers `pc-i440fx-10.0` and uses QEMU's `pc` alias if necessary. Supply `--machine pc-i440fx-10.0` to require the original machine.
 
 ## Compare two kernels
 

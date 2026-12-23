@@ -37,7 +37,7 @@ def _case(shot, start, end, host):
                 sampled_tick_us=[int(tick) for tick in values.split(",") if tick])
 
 
-def analyze(trial: Path) -> dict:
+def analyze(trial: Path, *, profile=None) -> dict:
     """Return the 12 one-shot results. No KVM trace means no timer attribution."""
     reader = load("analyze-oneshot.py")
     field, require, clocks = reader["field"], reader["require"], reader["clocks"]
@@ -53,9 +53,14 @@ def analyze(trial: Path) -> dict:
     tick = [arg for arg in cmdline if arg.startswith("nohz=")]
     require(tick in ([], ["nohz=off"]), "unexpected one-shot guest tick setting")
     tap = field(trial, "timers.tap")
-    require(tap.startswith("Setting timers for every 1 seconds\n") and
-            "[UNSUPPORTED]" not in tap and tap.count("PERIODIC max latency:") == 12 and
-            "lab.shots=only" not in cmdline, "expected a full one-second set-timer-lat run")
+    stress_flags = [arg for arg in cmdline if arg.startswith(("lab.shots=", "lab.stress="))]
+    valid = tap.startswith("Setting timers for every 1 seconds\n") and "[UNSUPPORTED]" not in tap
+    if profile is None:
+        require(valid and tap.count("PERIODIC max latency:") == 12 and not stress_flags,
+                "expected a full one-second set-timer-lat run")
+    else:
+        require(valid and "PERIODIC" not in tap and stress_flags == ["lab.shots=only", f"lab.stress={profile}"],
+                "unexpected stress profile or timer selection")
     require(field(trial, "test-exit.txt") == ("1" if "[FAILED]" in tap else "0"),
             "incorrect set-timer-lat exit")
     shots = reader["read_shots"](tap)

@@ -6,6 +6,9 @@ cd "$2"
 bin=/opt/lab/oneshot-traced
 uname -r > kernel-release.txt
 sha256sum "$bin" > probe.sha256
+if [[ -x /opt/lab/stress-worker ]]; then
+    bin=/opt/lab/stress-guest.sh
+fi
 cat /proc/cmdline > kernel-cmdline.txt
 cat /proc/sys/kernel/random/boot_id > boot-id.txt
 printf '%s\n' "$3" > selftest-source.txt

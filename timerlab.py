@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 from lab import ROOT, VERSION
-from lab import analysis, linux_host, linux_report, live, oneshot, regression
+from lab import analysis, linux_host, linux_report, live, oneshot, regression, stress
 
 
 def parser():
@@ -28,36 +28,43 @@ def parser():
     doctor = commands.add_parser("doctor", help="check prerequisites for a live run")
     doctor.add_argument("--offline", action="store_true", help="check the bundled inputs only")
     run = commands.add_parser("run", help="measure timers on Linux/KVM or Windows + WSL2")
+    load = commands.add_parser("stress", help="measure one-shot delays at idle and under guest load on Linux/KVM")
+    load.add_argument("--check", action="store_true", help="verify stress prerequisites without booting guests")
+    load.add_argument("--distro", help="WSL distribution when launched from Windows")
+    load.add_argument("--profiles", nargs="+", choices=stress.PROFILES, default=list(stress.PROFILES),
+                      help="guest workloads (default: cpu memory io). Every round also measures idle")
+    load.set_defaults(workload="oneshot")
     analyze = commands.add_parser("analyze", help="recompute a saved run or one nsleep trial")
     analyze.add_argument("directory", type=Path)
     report = commands.add_parser("report", help="print a saved report")
     report.add_argument("directory", type=Path)
     report.add_argument("--json", action="store_true")
-    for command in (run, doctor):
-        command.add_argument("--minimal", action="store_true", help="skip external WSL clock monitors")
-        command.add_argument("--host", choices=("linux", "wsl"),
-                             help="live backend (default: Linux on Linux, Windows/WSL on Windows)")
-        command.add_argument("--compare", action="store_true",
-                             help="include a second kernel (paired one-shot boots on Linux, full suites on Windows)")
-        command.add_argument("--workload", choices=("oneshot", "nsleep", "both"),
-                             help="Linux workload (default: both)")
+    for command in (run, doctor, load):
+        if command is not load:
+            command.add_argument("--minimal", action="store_true", help="skip external WSL clock monitors")
+            command.add_argument("--host", choices=("linux", "wsl"),
+                                 help="live backend (default: Linux on Linux, Windows/WSL on Windows)")
+            command.add_argument("--workload", choices=("oneshot", "nsleep", "both"),
+                                 help="Linux workload (default: both)")
+            command.add_argument("--distro", help="WSL distribution (default: WSL default)")
+            command.add_argument("--linux-user", help="non-root WSL user (default: distribution login)")
+        command.add_argument("--compare", action="store_true", help="include a second guest kernel")
         command.add_argument("--periodic", action="store_true", help="Linux guest idle tick control (nohz=off)")
-        command.add_argument("--repeat", type=int, help="Linux repetitions per workload, 1 to 99")
+        command.add_argument("--repeat", type=int, help="rounds per profile, 1 to 99 (default 4)" if command is load
+                             else "Linux repetitions per workload, 1 to 99")
         command.add_argument("--machine", help="Linux QEMU machine (default: pc-i440fx-10.0 if present, else pc)")
         command.add_argument("--allow-wsl", action="store_true", help="permit a labeled WSL control on the Linux backend")
         command.add_argument("--custom-kernel", help="absolute Linux path to the second kernel image for --compare")
-        command.add_argument("--distro", help="WSL distribution (default: WSL default)")
-        command.add_argument("--linux-user", help="non-root WSL user (default: distribution login)")
         command.add_argument("--lab-dir", help="absolute Linux path to prepared images")
         command.add_argument("--qemu-bin", help="absolute Linux path to QEMU")
-    for command in (replay, run, analyze, shots, regress):
+    for command in (replay, run, analyze, shots, regress, load):
         command.add_argument("--output", type=Path, help="new directory (default: runs/<unique ID>)")
         gate = command.add_mutually_exclusive_group()
         if command is not regress:
             gate.add_argument("--fail-on-test", action="store_true",
                               help="exit 1 if an included one-shot check fails" if command is shots
                               else "exit 1 for a failed primary measurement")
-        if command is not shots:
+        if command not in (shots, load):
             gate.add_argument("--fail-on-regression", action="store_true",
                               help="require a pair and exit 1 on regression or 3 on inconclusive evidence")
     cli.set_defaults(fail_on_test=False, fail_on_regression=False)
@@ -69,12 +76,19 @@ def main():
     args = cli.parse_args(sys.argv[1:] or ["replay"])
     if args.action == "run" and args.fail_on_regression and not args.compare:
         cli.error("--fail-on-regression requires run --compare")
-    if args.action in ("run", "doctor") and args.custom_kernel is not None:
+    if args.action in ("run", "doctor", "stress") and args.custom_kernel is not None:
         if not args.compare or getattr(args, "offline", False):
             cli.error("--custom-kernel requires a live --compare")
         if not args.custom_kernel.startswith("/"):
             cli.error("--custom-kernel requires an absolute Linux path")
     linux = False
+    if args.action == "stress":
+        if len(args.profiles) != len(set(args.profiles)):
+            cli.error("choose each stress profile once")
+        if args.repeat is None:
+            args.repeat = 4
+        if not 1 <= args.repeat <= 99:
+            cli.error("--repeat requires an integer from 1 to 99")
     if args.action in ("run", "doctor"):
         linux = (args.host or ("linux" if sys.platform == "linux" else "wsl")) == "linux"
         specific = args.workload or args.periodic or args.repeat is not None or args.machine or args.allow_wsl
@@ -108,16 +122,33 @@ def main():
     out = (args.output or ROOT / "runs" / f"{args.action}-{stamp}-{secrets.token_hex(3)}").resolve()
     if out.is_relative_to(ROOT / "results"):
         cli.error("the published results are read-only inputs")
-    if args.action == "run" and not out.is_relative_to(ROOT):
+    if args.action in ("run", "stress") and not out.is_relative_to(ROOT):
         cli.error("live output must be inside this checkout")
+    if args.action == "stress":
+        if sys.platform == "win32":
+            return stress.from_windows(args, out)
+        if args.distro:
+            cli.error("--distro applies only when launching from Windows")
+        if args.check:
+            linux_host.preflight(args, stress=True)
+            return 0
     if args.action in ("analyze", "oneshot", "regress"):
         source = args.directory.resolve(strict=True)
         if not source.is_dir() or out.is_relative_to(source):
             cli.error("choose a capture directory and a separate new output directory")
+    stress_replay = args.action == "analyze" and (source / stress.PLAN).is_file()
+    if stress_replay and args.fail_on_regression:
+        cli.error("stress contrasts load with idle. Use --fail-on-test for missed deadlines")
     out.mkdir(parents=True, exist_ok=False)
     print(f"Output: {out}", flush=True)
     capture = None
-    if args.action == "regress":
+    if args.action == "stress" or stress_replay:
+        if stress_replay:
+            stress.import_capture(source, out)
+        else:
+            stress.capture(args, out)
+        failed = stress.analyze(out)["status"] == "FAIL"
+    elif args.action == "regress":
         result = regression.evaluate(source, args.delta_ms)
         regression.write(out, result)
         verdict = result["status"]
@@ -150,15 +181,16 @@ def main():
             (out / "oneshot").mkdir()
             related = oneshot.replay(study, out / "oneshot")
         failed = analysis.analyze(out, args.action, related)
-    if args.action in ("run", "analyze", "replay"):
+    if args.action in ("run", "analyze", "replay") and not stress_replay:
         verdict = regression.attach(out, capture)
         if args.fail_on_regression and verdict is None:
             cli.error("--fail-on-regression requires a paired comparison")
     print((out / "report.md").read_text(encoding="utf-8"))
     print(f"Saved {out / 'report.md'} and report.json")
-    explorer = (out if args.action == "oneshot" else out / "oneshot") / "report.html"
+    explorer = (out if (out / "report.html").is_file() else out / "oneshot") / "report.html"
     if explorer.is_file():
-        print(f"Explore one-shot timers: {explorer}")
+        label = "timer delays under load" if args.action == "stress" or stress_replay else "one-shot timers"
+        print(f"Explore {label}: {explorer}")
     if args.fail_on_regression:
         return {"NO_REGRESSION": 0, "REGRESSION": 1, "INCONCLUSIVE": 3}[verdict]
     return int(args.fail_on_test and failed)

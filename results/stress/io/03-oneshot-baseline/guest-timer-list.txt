@@ -1,0 +1,229 @@
+Timer List Version: v0.9
+HRTIMER_MAX_CLOCK_BASES: 8
+now at 4693425694 nsecs
+
+cpu: 0
+ clock 0:
+  .base:       000000001d2c46fb
+  .index:      0
+  .resolution: 1 nsecs
+  .get_time:   ktime_get
+  .offset:     0 nsecs
+active timers:
+ #0: <00000000536bf50f>, tick_nohz_highres_handler, S:01
+ # expires at 4694000000-4694000000 nsecs [in 574306 to 574306 nsecs]
+ #1: <000000005e0990ca>, watchdog_timer_fn, S:01
+ # expires at 8072183598-8072183598 nsecs [in 3378757904 to 3378757904 nsecs]
+ clock 1:
+  .base:       00000000764f0180
+  .index:      1
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_real
+  .offset:     1797997524226255267 nsecs
+active timers:
+ clock 2:
+  .base:       0000000094dfb789
+  .index:      2
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_boottime
+  .offset:     0 nsecs
+active timers:
+ clock 3:
+  .base:       0000000088fe6bd9
+  .index:      3
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_clocktai
+  .offset:     1797997524226255267 nsecs
+active timers:
+ clock 4:
+  .base:       0000000049756bb3
+  .index:      4
+  .resolution: 1 nsecs
+  .get_time:   ktime_get
+  .offset:     0 nsecs
+active timers:
+ clock 5:
+  .base:       0000000095c72211
+  .index:      5
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_real
+  .offset:     1797997524226255267 nsecs
+active timers:
+ clock 6:
+  .base:       0000000019926200
+  .index:      6
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_boottime
+  .offset:     0 nsecs
+active timers:
+ clock 7:
+  .base:       00000000ede6a23a
+  .index:      7
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_clocktai
+  .offset:     1797997524226255267 nsecs
+active timers:
+  .expires_next   : 4694000000 nsecs
+  .hres_active    : 1
+  .nr_events      : 385
+  .nr_retries     : 0
+  .nr_hangs       : 0
+  .max_hang_time  : 0
+  .nohz_mode      : 2
+  .last_tick      : 4630000000 nsecs
+  .tick_stopped   : 0
+  .idle_jiffies   : 4294671897
+  .idle_calls     : 212
+  .idle_sleeps    : 112
+  .idle_entrytime : 4693047855 nsecs
+  .idle_waketime  : 4691088078 nsecs
+  .idle_exittime  : 4691093027 nsecs
+  .idle_sleeptime : 4375218964 nsecs
+  .iowait_sleeptime: 19212227 nsecs
+  .last_jiffies   : 4294671960
+  .next_timer     : 5132000000
+  .idle_expires   : 5132000000 nsecs
+jiffies: 4294671961
+
+cpu: 1
+ clock 0:
+  .base:       0000000093ae16d9
+  .index:      0
+  .resolution: 1 nsecs
+  .get_time:   ktime_get
+  .offset:     0 nsecs
+active timers:
+ #0: <000000003f9e31d5>, tick_nohz_highres_handler, S:01
+ # expires at 4694000000-4694000000 nsecs [in 574306 to 574306 nsecs]
+ #1: <00000000009fd2b1>, watchdog_timer_fn, S:01
+ # expires at 8074183598-8074183598 nsecs [in 3380757904 to 3380757904 nsecs]
+ clock 1:
+  .base:       0000000046af750d
+  .index:      1
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_real
+  .offset:     1797997524226255267 nsecs
+active timers:
+ clock 2:
+  .base:       00000000298497ce
+  .index:      2
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_boottime
+  .offset:     0 nsecs
+active timers:
+ clock 3:
+  .base:       00000000f137c5c7
+  .index:      3
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_clocktai
+  .offset:     1797997524226255267 nsecs
+active timers:
+ clock 4:
+  .base:       00000000dc077fd9
+  .index:      4
+  .resolution: 1 nsecs
+  .get_time:   ktime_get
+  .offset:     0 nsecs
+active timers:
+ clock 5:
+  .base:       00000000b7278019
+  .index:      5
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_real
+  .offset:     1797997524226255267 nsecs
+active timers:
+ clock 6:
+  .base:       00000000f9f5e2dc
+  .index:      6
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_boottime
+  .offset:     0 nsecs
+active timers:
+ clock 7:
+  .base:       0000000035fbfd31
+  .index:      7
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_clocktai
+  .offset:     1797997524226255267 nsecs
+active timers:
+  .expires_next   : 4694000000 nsecs
+  .hres_active    : 1
+  .nr_events      : 433
+  .nr_retries     : 0
+  .nr_hangs       : 0
+  .max_hang_time  : 0
+  .nohz_mode      : 2
+  .last_tick      : 4158000000 nsecs
+  .tick_stopped   : 0
+  .idle_jiffies   : 4294671425
+  .idle_calls     : 32
+  .idle_sleeps    : 17
+  .idle_entrytime : 4692733227 nsecs
+  .idle_waketime  : 4690203245 nsecs
+  .idle_exittime  : 4690257158 nsecs
+  .idle_sleeptime : 4052555468 nsecs
+  .iowait_sleeptime: 0 nsecs
+  .last_jiffies   : 4294671425
+  .next_timer     : 5628000000
+  .idle_expires   : 5628000000 nsecs
+jiffies: 4294671961
+
+Tick Device: mode:     1
+Broadcast device
+Clock Event Device: hpet
+ max_delta_ns:   21474836451
+ min_delta_ns:   1920
+ mult:           429496730
+ shift:          32
+ mode:           1
+ next_event:     9223372036854775807 nsecs
+ set_next_event: hpet_clkevt_set_next_event
+ shutdown:       hpet_clkevt_set_state_shutdown
+ periodic:       hpet_clkevt_set_state_periodic
+ oneshot:        hpet_clkevt_set_state_oneshot
+ resume:         hpet_clkevt_legacy_resume
+ event_handler:  tick_handle_oneshot_broadcast
+
+ retries:        0
+
+tick_broadcast_mask: 0
+tick_broadcast_oneshot_mask: 0
+
+Tick Device: mode:     1
+Per CPU device: 0
+Clock Event Device: lapic-deadline
+ max_delta_ns:   1335280804010
+ min_delta_ns:   1000
+ mult:           13814880
+ shift:          25
+ mode:           3
+ next_event:     4694000000 nsecs
+ set_next_event: lapic_next_deadline
+ shutdown:       lapic_timer_shutdown
+ periodic:       lapic_timer_set_periodic
+ oneshot:        lapic_timer_set_oneshot
+ oneshot stopped: lapic_timer_shutdown
+ event_handler:  hrtimer_interrupt
+
+ retries:        1
+Wakeup Device: <NULL>
+
+Tick Device: mode:     1
+Per CPU device: 1
+Clock Event Device: lapic-deadline
+ max_delta_ns:   1335280804010
+ min_delta_ns:   1000
+ mult:           13814880
+ shift:          25
+ mode:           3
+ next_event:     4694000000 nsecs
+ set_next_event: lapic_next_deadline
+ shutdown:       lapic_timer_shutdown
+ periodic:       lapic_timer_set_periodic
+ oneshot:        lapic_timer_set_oneshot
+ oneshot stopped: lapic_timer_shutdown
+ event_handler:  hrtimer_interrupt
+
+ retries:        2
+Wakeup Device: <NULL>
+

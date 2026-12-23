@@ -30,10 +30,14 @@ elif [[ ${TRACE_GUEST:-0} == oneshot-activity ]]; then
         "$lab/src/tools/testing/selftests/timers/set-timer-lat.c" "$rootfs/opt/lab/oneshot-traced"
     install -m 0755 "$project/trace/oneshot-guest.sh" "$rootfs/opt/lab/oneshot-guest.sh"
     install -m 0755 "$project/trace/oneshot-activity.sh" "$rootfs/opt/lab/run-timers.sh"
-elif [[ ${TRACE_GUEST:-0} == oneshot ]]; then
+elif [[ ${TRACE_GUEST:-0} == oneshot || ${TRACE_GUEST:-0} == stress ]]; then
     python3 "$project/trace/oneshot-build.py" \
         "$lab/src/tools/testing/selftests/timers/set-timer-lat.c" "$rootfs/opt/lab/oneshot-traced"
     install -m 0755 "$project/trace/oneshot-guest.sh" "$rootfs/opt/lab/run-timers.sh"
+    if [[ $TRACE_GUEST == stress ]]; then
+        gcc -O2 -Wall -Wextra -Werror -pthread "$project/trace/stress-worker.c" -o "$rootfs/opt/lab/stress-worker"
+        install -m 0755 "$project/trace/stress-guest.sh" "$rootfs/opt/lab/stress-guest.sh"
+    fi
 elif [[ ${TRACE_GUEST:-0} == nsleep || ${TRACE_GUEST:-0} == nsleep-lite ]]; then
     python3 "$project/trace/nsleep-build.py" \
         "$lab/src/tools/testing/selftests/timers/nsleep-lat.c" "$rootfs/opt/lab/nsleep-traced"

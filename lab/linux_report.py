@@ -16,8 +16,8 @@ def _text(folder, name):
     return (folder / name).read_text(encoding="utf-8").strip()
 
 
-def _plan(source):
-    p = json.loads(_text(source, PLAN))
+def read_plan(source, filename):
+    p = json.loads(_text(source, filename))
     if (not isinstance(p, dict) or p.get("workloads") not in (["oneshot"], ["nsleep"], ["oneshot", "nsleep"])
             or p.get("variants") not in (["baseline"], ["baseline", "custom"])
             or p.get("setting") not in ("default", "periodic")
@@ -28,18 +28,27 @@ def _plan(source):
         raise ValueError("Invalid Linux capture plan")
     host = p["host"]
     if (not all(isinstance(host.get(k), str) and host[k].strip() for k in ("boot_id", "release", "clocksource"))
-            or _text(source, DONE) != host["boot_id"]):
+            or not (source / DONE).is_file() or _text(source, DONE) != host["boot_id"]):
         raise ValueError("Incomplete Linux run or host boot mismatch")
     if (re.search("wsl|microsoft", host["release"], re.I) or host.get("detector") == "wsl") and host["kind"] != "wsl":
         raise ValueError("Inconsistent WSL host metadata")
     virtual = host.get("hypervisor") or host.get("detector") not in (None, "none", "unavailable")
     if virtual and host["kind"] == "linux-no-virtualization-detected":
         raise ValueError("Inconsistent virtualization metadata")
+    return p
+
+
+def check_folders(source, plan):
     found = {d.name for d in source.iterdir() if d.is_dir()
              and re.fullmatch(r"\d+-(oneshot|nsleep)-(baseline|custom)", d.name)}
-    if found != {folder for folder, _, _ in _trials(p)}:
+    if found != {folder for folder, _, _ in _trials(plan)}:
         raise ValueError("Guest folders do not match the Linux capture plan")
-    return p
+
+
+def _plan(source):
+    plan = read_plan(source, PLAN)
+    check_folders(source, plan)
+    return plan
 
 
 def _trials(plan):

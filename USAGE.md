@@ -16,6 +16,7 @@ This is equivalent to `python timerlab.py replay`. The command prints the destin
 | --- | --- |
 | `python timerlab.py doctor --offline` | Check that key inputs exist. Replay performs the full analysis. |
 | `python timerlab.py regress` | Compare the bundled stock and custom timer suites. Supply a raw comparison directory to check another pair. |
+| `python timerlab.py analyze results/stress` | Rebuild the [guest load study](STRESS.md) from the idle, CPU, memory and file I/O captures. |
 | `python timerlab.py oneshot` | Rebuild the paired one-shot study, controls and offline HTML explorer. |
 | `python timerlab.py replay --full` | Also regenerate the repeat, signal, KVM delivery, tick control and Windows history tables. The one-shot study has its own reports under `oneshot/`. Existing PNG figures are illustrations. |
 | `python timerlab.py analyze results/v1-live --output runs/check` | Recompute a simultaneous capture from the release test. Also accepts a previous run directory or a traced `nsleep` trial with KVM and Windows markers. |
@@ -86,6 +87,8 @@ A failed case receives `host_clock_stretch` only when the RAW lower bound also f
 For `nsleep-lat`, see `trials[].diagnosis` in the main JSON report. The test fails a group **above** 40 ms mean excess. TimerLab requires a failing RAW lower bound and Windows receipt mean, ten linked one-second countdowns and the same threshold check on the means. These calculations hold other delays fixed. They cannot identify a single kernel option or establish why a host clock changed.
 
 ## Run a live measurement
+
+To compare one-shot timers under CPU, memory and file I/O load, use [`timerlab.py stress`](STRESS.md). It includes a fresh idle control in each round. Add `--compare` to measure both kernels.
 
 The [Linux backend](LINUX.md) runs directly on an x86-64 Linux/KVM host. Use `python3 timerlab.py run --host linux` on a prepared machine. It measures one-shot and sleep delays against Linux RAW time, with optional paired guests. Its report and failure criteria are described in the Linux guide. The instructions below apply to the Windows backend.
 

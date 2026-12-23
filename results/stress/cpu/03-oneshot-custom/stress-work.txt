@@ -1,0 +1,8 @@
+profile=cpu
+workers=2
+start_ns=4428644689
+ready_ns=4428910698
+stop_ns=65540147195
+work0=44422987776
+work1=44368855040
+cpu_ns=122190855038
