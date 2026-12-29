@@ -4,6 +4,40 @@
 
 TimerLab works with the packaged Ubuntu kernel alone. For comparisons it accepts a second kernel image. The separate [ubuntu-kernel-build](https://github.com/Saiikishen/ubuntu-kernel-build) project produces the small QEMU kernel used in these experiments. Both kernels use the existing Linux timer implementation.
 
+## Install on Ubuntu
+
+The [TimerLab Debian prerelease](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/tag/v1.1.0-dev.0) installs `/usr/bin/timerlab` and the recorded traces. You can replay the experiments from any directory with Python 3.10 or newer. APT checks the Python dependency. QEMU and KVM are optional for replay and required for live capture.
+
+Download the [36.4 MB package](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/download/v1.1.0-dev.0/timerlab_1.1.0~dev0-1_all.deb) and its [SHA-256 checksum](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/download/v1.1.0-dev.0/timerlab_1.1.0~dev0-1_all.deb.sha256) into the same folder. Run these commands there on Ubuntu.
+
+```bash
+deb=./timerlab_1.1.0~dev0-1_all.deb
+sha256sum -c "$deb.sha256" &&
+    sudo apt-get install --no-install-recommends "$deb"
+timerlab --version
+timerlab doctor --offline
+timerlab replay --full --fail-on-regression
+```
+
+Expect `TimerLab 1.1.0.dev0`. A successful replay can show historical test failures. Both archived kernels failed the same two of nine programs, so the regression gate reports `NO_REGRESSION`. New reports go to `~/.local/state/timerlab/runs/` by default, or under `$XDG_STATE_HOME/timerlab/runs/` when configured.
+
+[Build, verify or remove the package](PACKAGING.md) · [Run from a source checkout](#try-timerlab) · [Latest stable release](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/latest)
+
+### Installation test results
+
+We installed and reinstalled the package with APT on **Ubuntu 24.04.4 LTS under WSL2**. A clean build of the tagged source passed **93 tests** and produced the same SHA-256 as the tested installer.
+
+| Check | Result |
+| --- | --- |
+| Dependency resolution | APT selected Python in a simulated empty installation and left QEMU optional. On the existing machine, only TimerLab needed installation. |
+| Offline replay outside the checkout | Rebuilt 190 timer observations, 168 one-shot cases and the earlier 384-wait stress study. All nine paired program outcomes were unchanged. |
+| Live QEMU/KVM check | Four guest boots covered stock and custom kernels at idle and under CPU load. All 48 waits stayed below 40 ms of excess delay. Host timestamps confirmed all 48 verdicts. |
+| Reinstallation | `dpkg --verify timerlab` passed. The installed command regenerated the live Markdown, JSON and HTML reports byte for byte. |
+
+The live check used temporary KVM access for the test process. It exercised installation and capture on one WSL2 host. The [separate stress study](#how-did-load-change-timer-delays) below covers more workloads and repetitions.
+
+[Installation evidence](results/packaging/README.md) · [Test log](results/packaging/installation-test.txt) · [Four-boot report](results/packaging/installed-smoke/report.md) · [Offline chart](results/packaging/installed-smoke/report.html)
+
 ## New in the v1.1 development version
 
 - **Guest stress testing** measures one-shot timer delays during CPU work, memory sweeps and file I/O. Each round includes an idle control. An offline chart shows the median, 95th percentile and worst delay. [Run or replay the study](#test-timer-delays-under-load) · [Results](results/stress/README.md)
@@ -70,10 +104,7 @@ Open the HTML files locally from a checkout to use the interactive views. The co
 
 ## Try TimerLab
 
-On Ubuntu you can [build and install the Debian package](PACKAGING.md) to use
-`timerlab` from any directory. Run `timerlab doctor --offline` and then
-`timerlab replay`. The package includes the recorded data. Reports go into
-your user state directory. Live capture uses separate QEMU/KVM prerequisites.
+With the [Ubuntu package](#install-on-ubuntu), replace `python timerlab.py` with `timerlab` in the examples below. Commands that read files relative to the repository still require a checkout or the corresponding installed input path.
 
 From the checkout, with Python 3.10 or newer, run
 

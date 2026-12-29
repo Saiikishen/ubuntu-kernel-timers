@@ -1,0 +1,38 @@
+Copying tracked inputs into an isolated build tree...
+dpkg-buildpackage: info: source package timerlab
+dpkg-buildpackage: info: source version 1.1.0~dev0-1
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by Saikishen P V <128302556+Saiikishen@users.noreply.github.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture amd64
+ debian/rules clean
+rm -rf debian/timerlab
+rm -f debian/files debian/timerlab.substvars
+ debian/rules binary
+python3 -B debian/check-version.py
+python3 -B -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 93 tests in 17.143s
+
+OK
+install -d debian/timerlab/usr/share/timerlab debian/timerlab/DEBIAN debian/timerlab/usr/share/doc/timerlab debian/timerlab/usr/share/man/man1
+install -D -m 0755 debian/launcher debian/timerlab/usr/bin/timerlab
+install -m 0644 timerlab.py debian/timerlab/usr/share/timerlab/
+cp -R lab trace scripts guest results debian/timerlab/usr/share/timerlab/
+find debian/timerlab/usr/share/timerlab -type d -exec chmod 0755 {} +
+find debian/timerlab/usr/share/timerlab -type f -exec chmod 0644 {} +
+chmod 0755 debian/timerlab/usr/share/timerlab/guest/init
+install -m 0644 debian/copyright *.md debian/timerlab/usr/share/doc/timerlab/
+gzip -n -9 -c debian/changelog > debian/timerlab/usr/share/doc/timerlab/changelog.Debian.gz
+gzip -n -9 -c debian/timerlab.1 > debian/timerlab/usr/share/man/man1/timerlab.1.gz
+cd debian/timerlab && find usr -type f -print0 | LC_ALL=C sort -z | xargs -0 md5sum > DEBIAN/md5sums
+dpkg-gencontrol -ptimerlab -Pdebian/timerlab
+find debian/timerlab -exec touch --date="@1798524000" {} +
+dpkg-deb --root-owner-group -Zxz -z4 --build debian/timerlab ..
+dpkg-deb: building package 'timerlab' in '../timerlab_1.1.0~dev0-1_all.deb'.
+ dpkg-genbuildinfo --build=binary -O../timerlab_1.1.0~dev0-1_amd64.buildinfo
+ dpkg-genchanges --build=binary -O../timerlab_1.1.0~dev0-1_amd64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+8974fe3cd062ca73cdbc0cd1306f34437fcc51a82bbb90273a88bbfc744e6170  timerlab_1.1.0~dev0-1_all.deb

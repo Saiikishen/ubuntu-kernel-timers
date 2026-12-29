@@ -1,13 +1,17 @@
 # TimerLab on Ubuntu with APT
 
-This local Debian package installs `/usr/bin/timerlab`. The code and published recordings live in `/usr/share/timerlab`. You can replay them without a VM, network connection or root privileges. The CLI version `1.1.0.dev0` maps to Debian version `1.1.0~dev0-1` so that a final 1.1.0 sorts after this preview.
+The [Debian prerelease](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/tag/v1.1.0-dev.0) installs `/usr/bin/timerlab`. The code and bundled recordings live in `/usr/share/timerlab`. You can replay them without a VM, network connection or root privileges. The CLI version `1.1.0.dev0` maps to Debian version `1.1.0~dev0-1` so that a final 1.1.0 sorts after this preview.
+
+For the prebuilt package, [download the installer](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/download/v1.1.0-dev.0/timerlab_1.1.0~dev0-1_all.deb) and [its checksum](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/download/v1.1.0-dev.0/timerlab_1.1.0~dev0-1_all.deb.sha256) and go to [Inspect and install](#inspect-and-install). The [installation study](results/packaging/README.md) records the test environment, exact digest and hardware prerequisites.
 
 ## Build as an ordinary user
 
-From the root of a Git checkout on Ubuntu, install any missing build prerequisites and build the binary package.
+To reproduce the published installer, use the tagged Git checkout on Ubuntu. The build reads the Git history for the trace archive, so use `git clone` instead of the GitHub source ZIP. A build from a newer `main` includes newer documentation and results and can have a different checksum.
 
 ```bash
 sudo apt-get install --no-install-recommends git make dpkg-dev python3
+git clone --depth 1 --branch v1.1.0-dev.0 https://github.com/Saiikishen/ubuntu-kernel-timers.git timerlab-preview
+cd timerlab-preview
 bash scripts/build-deb.sh
 ```
 
@@ -15,10 +19,9 @@ The helper stages the recordings from Git HEAD and the working copies of the tra
 
 ## Inspect and install
 
-From the checkout, run the following. If you received a prebuilt package, start in its directory and skip `cd dist`. Use a trusted copy of the checksum when verifying a download.
+From the source checkout, change into `dist/`. For the prebuilt package, start in the download folder. Compare the checksum with the [published test record](results/packaging/README.md). Stop if verification fails.
 
 ```bash
-cd dist
 deb=./timerlab_1.1.0~dev0-1_all.deb
 sha256sum -c "$deb.sha256"
 dpkg-deb --info "$deb"
@@ -66,4 +69,4 @@ Under WSL2, append `--allow-wsl` to live commands to label the run as a WSL cont
 
 Install a newer local package with APT. To replace the same build version after local edits, use `sudo apt-get install --reinstall ./timerlab_1.1.0~dev0-1_all.deb` in the package directory. Remove it with `sudo apt-get remove timerlab`. APT leaves user reports, source checkouts and prepared guest files in place.
 
-The package is a local build. It is not in an Ubuntu archive and does not add an APT source.
+This GitHub download installs a local package. It does not add an APT source or receive automatic updates from an Ubuntu archive.

@@ -14,9 +14,24 @@ from lab import ROOT, VERSION, linux_shot, stress
 
 
 STUDY = ROOT / "results/stress"
+INSTALLED = ROOT / "results/packaging/installed-smoke"
 
 
 class RecordedStress(unittest.TestCase):
+    def test_installed_package_recording(self):
+        with tempfile.TemporaryDirectory() as folder, redirect_stdout(io.StringIO()):
+            out = Path(folder)
+            stress.import_capture(INSTALLED, out)
+            rebuilt = stress.analyze(out)
+            saved = json.loads((INSTALLED / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(rebuilt, {**saved, "version": VERSION})
+        self.assertEqual(rebuilt["status"], "PASS")
+        self.assertEqual(len(rebuilt["trials"]), 4)
+        self.assertEqual({(s["variant"], s["profile"]) for s in rebuilt["summary"]},
+                         {(kernel, profile) for kernel in ("baseline", "custom") for profile in ("idle", "cpu")})
+        for row in rebuilt["summary"]:
+            self.assertEqual((row["count"], row["marker_agreement"], row["failed"]), (12, 12, 0))
+
     def test_offline_cli_rebuilds_every_measurement(self):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / "new report"
@@ -50,6 +65,9 @@ class RecordedStress(unittest.TestCase):
         extract = runpy.run_path(str(ROOT / "scripts/read-serial.py"))["extract"]
         logs = sorted(STUDY.glob("*/*/serial.log"))
         self.assertEqual(len(logs), 32)
+        extra = sorted(INSTALLED.glob("*/*/serial.log"))
+        self.assertEqual(len(extra), 4)
+        logs.extend(extra)
         for log in logs:
             with self.subTest(boot=log.parent), tempfile.TemporaryDirectory() as folder:
                 with redirect_stdout(io.StringIO()):

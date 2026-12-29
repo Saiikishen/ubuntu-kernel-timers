@@ -1,0 +1,17 @@
+Ubuntu 24.04.4 LTS x86_64 / 6.6.87.2-microsoft-standard-WSL2
+python3 3.12.3-0ubuntu2.1 install ok installed
+timerlab 1.1.0~dev0-1 install ok installed
+/usr/bin/timerlab
+timerlab_1.1.0~dev0-1_all.deb: OK
+Ran 93 tests in 17.143s
+PASS TimerLab 1.1.0.dev0, package 1.1.0~dev0-1
+PASS default replay, 190 timers and 7 expected archived clock failures
+PASS full replay and 168 one-shot cases
+PASS 9 unchanged selftests, existing and packaged outputs rejected
+PASS stress replay, 384 measurements across 32 VM boots
+PASS package file verification
+PASS reanalysis of live WSL2 stock + custom test, all 3 reports byte-identical after reinstall
+6.8.0-155-generic        idle 12 waits, 0 misses, 12 host confirmations
+6.8.0-155-generic        cpu 12 waits, 0 misses, 12 host confirmations
+6.8.12-timerlab          idle 12 waits, 0 misses, 12 host confirmations
+6.8.12-timerlab          cpu 12 waits, 0 misses, 12 host confirmations
