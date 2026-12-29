@@ -1,0 +1,21 @@
+Source: timerlab
+Section: utils
+Priority: optional
+Maintainer: Saikishen P V <128302556+Saiikishen@users.noreply.github.com>
+Build-Depends: dpkg-dev (>= 1.19.0), python3 (>= 3.10)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/Saiikishen/ubuntu-kernel-timers
+
+Package: timerlab
+Architecture: all
+Depends: python3 (>= 3.10)
+Suggests: qemu-system-x86, build-essential, bc, bison, flex, libelf-dev,
+ libssl-dev, rsync, curl, cpio, bzip2, xz-utils
+Description: replay Linux timer selftests and compare kernel latency
+ Reconstruct Linux timer deadlines, detect regressions and analyze
+ CPU, memory and file I/O stress measurements from bundled traces.
+ Offline reports require only Python and its standard library.
+ .
+ Live capture additionally needs an x86-64 Linux host with KVM access,
+ a compatible QEMU system emulator and prepared guest images.

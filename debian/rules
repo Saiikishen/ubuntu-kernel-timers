@@ -1,0 +1,38 @@
+#!/usr/bin/make -f
+# No compiled extensions or installation hooks. dpkg-dev is sufficient.
+pkg := debian/timerlab
+data := $(pkg)/usr/share/timerlab
+doc := $(pkg)/usr/share/doc/timerlab
+export PYTHONDONTWRITEBYTECODE := 1
+export LC_ALL := C.UTF-8
+export SOURCE_DATE_EPOCH ?= $(shell dpkg-parsechangelog -STimestamp)
+
+.PHONY: clean build build-arch build-indep binary binary-arch binary-indep
+clean:
+	rm -rf debian/timerlab
+	rm -f debian/files debian/timerlab.substvars
+
+build-arch binary-arch:
+build: build-indep
+build-indep:
+	python3 -B debian/check-version.py
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	python3 -B -m unittest discover -s tests -q
+endif
+
+binary: binary-indep
+binary-indep: build-indep
+	install -d $(data) $(pkg)/DEBIAN $(doc) $(pkg)/usr/share/man/man1
+	install -D -m 0755 debian/launcher $(pkg)/usr/bin/timerlab
+	install -m 0644 timerlab.py $(data)/
+	cp -R lab trace scripts guest results $(data)/
+	find $(data) -type d -exec chmod 0755 {} +
+	find $(data) -type f -exec chmod 0644 {} +
+	chmod 0755 $(data)/guest/init
+	install -m 0644 debian/copyright *.md $(doc)/
+	gzip -n -9 -c debian/changelog > $(doc)/changelog.Debian.gz
+	gzip -n -9 -c debian/timerlab.1 > $(pkg)/usr/share/man/man1/timerlab.1.gz
+	cd $(pkg) && find usr -type f -print0 | LC_ALL=C sort -z | xargs -0 md5sum > DEBIAN/md5sums
+	dpkg-gencontrol -ptimerlab -P$(pkg)
+	find $(pkg) -exec touch --date="@$(SOURCE_DATE_EPOCH)" {} +
+	dpkg-deb --root-owner-group -Zxz -z4 --build $(pkg) ..

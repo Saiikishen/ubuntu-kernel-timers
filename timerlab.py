@@ -2,6 +2,7 @@
 """Reproduce the timer experiments or record an instrumented QEMU boot."""
 import argparse
 from datetime import datetime, timezone
+import os
 from pathlib import Path
 import secrets
 import subprocess
@@ -9,6 +10,19 @@ import sys
 
 from lab import ROOT, VERSION
 from lab import analysis, linux_host, linux_report, live, oneshot, regression, stress
+
+
+INSTALLED = ROOT == Path("/usr/share/timerlab")
+
+
+def runs_directory():
+    """Keep packaged inputs read-only and new measurements in per-user state."""
+    if not INSTALLED:
+        return ROOT / "runs"
+    state = Path(os.environ.get("XDG_STATE_HOME", ""))
+    if not state.is_absolute():
+        state = Path.home() / ".local/state"
+    return state / "timerlab/runs"
 
 
 def parser():
@@ -58,7 +72,8 @@ def parser():
         command.add_argument("--lab-dir", help="absolute Linux path to prepared images")
         command.add_argument("--qemu-bin", help="absolute Linux path to QEMU")
     for command in (replay, run, analyze, shots, regress, load):
-        command.add_argument("--output", type=Path, help="new directory (default: runs/<unique ID>)")
+        location = "per-user TimerLab state" if INSTALLED else "runs/<unique ID>"
+        command.add_argument("--output", type=Path, help=f"new directory (default: {location})")
         gate = command.add_mutually_exclusive_group()
         if command is not regress:
             gate.add_argument("--fail-on-test", action="store_true",
@@ -119,10 +134,12 @@ def main():
             live.preflight(args)
         return 0
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
-    out = (args.output or ROOT / "runs" / f"{args.action}-{stamp}-{secrets.token_hex(3)}").resolve()
+    out = (args.output or runs_directory() / f"{args.action}-{stamp}-{secrets.token_hex(3)}").resolve()
+    if INSTALLED and out.is_relative_to(ROOT):
+        cli.error("choose an output directory outside the installed package")
     if out.is_relative_to(ROOT / "results"):
         cli.error("the published results are read-only inputs")
-    if args.action in ("run", "stress") and not out.is_relative_to(ROOT):
+    if args.action in ("run", "stress") and not INSTALLED and not out.is_relative_to(ROOT):
         cli.error("live output must be inside this checkout")
     if args.action == "stress":
         if sys.platform == "win32":

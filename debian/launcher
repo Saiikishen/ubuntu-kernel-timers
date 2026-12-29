@@ -1,0 +1,3 @@
+#!/bin/sh
+# Do not change the caller's working directory or write bytecode into /usr.
+exec /usr/bin/python3 -BEs /usr/share/timerlab/timerlab.py "$@"

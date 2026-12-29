@@ -1,4 +1,8 @@
 /runs/
+/dist/
+/debian/timerlab/
+/debian/files
+/debian/*.substvars
 results/**/pidfile-location.txt
 __pycache__/
 *.py[cod]

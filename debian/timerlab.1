@@ -1,0 +1,50 @@
+.TH TIMERLAB 1 "December 2026" "TimerLab" "User Commands"
+.SH NAME
+timerlab \- analyze Linux kernel timer latency
+.SH SYNOPSIS
+.B timerlab
+.RI [ command ]
+.RI [ options ]
+.SH DESCRIPTION
+Without arguments, replay the bundled measurements offline and generate
+Markdown and JSON reports. Run as an ordinary user.
+.SH COMMANDS
+.TP
+.B doctor \-\-offline
+Check bundled inputs without starting any virtual machines.
+.TP
+.B replay \-\-full
+Reconstruct all archived clock and timer studies in the full replay.
+.TP
+.B regress \-\-fail\-on\-regression
+Compare the bundled nine-program kernel test results and set the exit status.
+.TP
+.B oneshot
+Rebuild the one-shot timer analysis and interactive report.
+.TP
+.BI analyze " directory"
+Reanalyze an existing capture, including a stress study.
+.TP
+.BI report " directory"
+Print a saved report. Add \fB\-\-json\fR for machine-readable output.
+.TP
+.BR doctor ", " run ", " stress
+Check or exercise the optional QEMU/KVM backend on x86-64 Linux.
+Use \fB\-\-allow\-wsl\fR for a labeled control under WSL.
+.SH OPTIONS
+Use \fBtimerlab \fIcommand\fR \fB\-\-help\fR for command-specific options.
+Use \fB\-\-output \fIdirectory\fR to choose a new report directory.
+.SH FILES
+.TP
+.I /usr/share/timerlab/results
+Bundled, read-only inputs.
+.TP
+.I $XDG_STATE_HOME/timerlab/runs
+Default output location. If XDG_STATE_HOME is absent or relative,
+use \fI~/.local/state/timerlab/runs\fR.
+.TP
+.I /usr/share/doc/timerlab
+Usage, installation and live capture instructions.
+.SH EXIT STATUS
+0 for normal completion, 1 for a failed enabled test or regression gate,
+2 for a command or input error, and 3 for an inconclusive regression gate.

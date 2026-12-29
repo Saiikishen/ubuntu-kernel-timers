@@ -1,0 +1,6 @@
+timerlab (1.1.0~dev0-1) unstable; urgency=medium
+
+  * Package the TimerLab development CLI, trace readers and offline data.
+  * Store generated reports in per-user state and support live Linux capture.
+
+ -- Saikishen P V <128302556+Saiikishen@users.noreply.github.com>  Tue, 29 Dec 2026 06:00:00 +0000

@@ -70,6 +70,11 @@ Open the HTML files locally from a checkout to use the interactive views. The co
 
 ## Try TimerLab
 
+On Ubuntu you can [build and install the Debian package](PACKAGING.md) to use
+`timerlab` from any directory. Run `timerlab doctor --offline` and then
+`timerlab replay`. The package includes the recorded data. Reports go into
+your user state directory. Live capture uses separate QEMU/KVM prerequisites.
+
 From the checkout, with Python 3.10 or newer, run
 
 ```sh

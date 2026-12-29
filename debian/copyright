@@ -1,0 +1,8 @@
+TimerLab
+Source: https://github.com/Saiikishen/ubuntu-kernel-timers
+Project author: Saikishen P V
+
+This package is for local installation. The upstream checkout does not
+specify a redistribution license. Packaging does not grant additional
+rights. Third-party material in the recorded results retains its original
+notices and terms.

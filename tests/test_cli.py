@@ -1,17 +1,29 @@
 """Exercise the public interface with the published, real timer events."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
+import timerlab
 from lab import VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class TimerLab(unittest.TestCase):
+    def test_installed_and_checkout_run_locations(self):
+        self.assertEqual(timerlab.runs_directory(), ROOT / "runs")
+        with patch.object(timerlab, "INSTALLED", True):
+            with patch.dict(os.environ, XDG_STATE_HOME=str(self.work)):
+                self.assertEqual(timerlab.runs_directory(), self.work / "timerlab/runs")
+            for state in ("", "relative"):
+                with patch.dict(os.environ, XDG_STATE_HOME=state):
+                    self.assertEqual(timerlab.runs_directory(), Path.home() / ".local/state/timerlab/runs")
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

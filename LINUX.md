@@ -4,6 +4,11 @@ The Linux backend runs two instrumented Ubuntu timer selftests. It checks each g
 
 ## Prepare a host
 
+If you installed [the Debian package](PACKAGING.md), substitute `timerlab` for
+`python3 timerlab.py` and use `bash /usr/share/timerlab/scripts/prepare-linux.sh`
+when preparation is needed. Installed commands support output directories
+outside the checkout. The relative output paths below resolve from your current directory.
+
 Use an x86-64 Linux host with hardware virtualization, an accessible `/dev/kvm`, Python 3.10 or newer, Bash, GNU coreutils, and a dynamically linked QEMU system emulator with KVM, i440fx and the Nehalem-v1 CPU model. Run as an ordinary user with KVM access. There is no software emulation fallback. The VM uses two vCPUs and 1 GiB of memory per kernel, no network and no persistent guest disk.
 
 The capture code uses prepared files. The included build script targets amd64 Ubuntu with the [build prerequisites](README.md#reproduce-the-experiment) plus curl, gzip, tar and a working compiler. It downloads the pinned packages and Ubuntu Base archive when missing. Older packages must still be available from the configured repositories or in the lab cache. In the checkout on Linux, run
