@@ -1,5 +1,5 @@
 #!/usr/bin/make -f
-# No compiled extensions or installation hooks. dpkg-dev is sufficient.
+# No compiled extensions or installation hooks. Use the standard Debian build tools.
 pkg := debian/timerlab
 data := $(pkg)/usr/share/timerlab
 doc := $(pkg)/usr/share/doc/timerlab

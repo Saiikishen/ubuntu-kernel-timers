@@ -4,11 +4,14 @@ The [preview installer](https://github.com/Saiikishen/ubuntu-kernel-timers/relea
 
 | Item | Recorded value |
 | --- | --- |
-| Package | `timerlab_1.1.0~dev0-1_all.deb`, 36,437,904 bytes |
+| Local build | `timerlab_1.1.0~dev0-1_all.deb`, 36,437,904 bytes |
+| GitHub download | [`timerlab_1.1.0.dev0-1_all.deb`](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/download/v1.1.0-dev.0/timerlab_1.1.0.dev0-1_all.deb) and [checksum](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/download/v1.1.0-dev.0/timerlab_1.1.0.dev0-1_all.deb.sha256) |
 | SHA-256 | `8974fe3cd062ca73cdbc0cd1306f34437fcc51a82bbb90273a88bbfc744e6170` |
 | Application | TimerLab 1.1.0.dev0, Python 3.12.3 |
-| Build | [93 passing tests](build.log) and a [checksum file](timerlab_1.1.0~dev0-1_all.deb.sha256) |
+| Build | [93 passing tests](build.log) and the [local build checksum](timerlab_1.1.0~dev0-1_all.deb.sha256) |
 | Install and reinstall | [Installed CLI test log](installation-test.txt) and [test script](../../debian/test-installed.py) |
+
+GitHub changed the `~` in the upload filename to a period. The two installers have identical bytes. Use the checksum file that matches the name on disk.
 
 ## What the installation checks cover
 

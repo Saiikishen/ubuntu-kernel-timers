@@ -8,10 +8,10 @@ TimerLab works with the packaged Ubuntu kernel alone. For comparisons it accepts
 
 The [TimerLab Debian prerelease](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/tag/v1.1.0-dev.0) installs `/usr/bin/timerlab` and the recorded traces. You can replay the experiments from any directory with Python 3.10 or newer. APT checks the Python dependency. QEMU and KVM are optional for replay and required for live capture.
 
-Download the [36.4 MB package](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/download/v1.1.0-dev.0/timerlab_1.1.0~dev0-1_all.deb) and its [SHA-256 checksum](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/download/v1.1.0-dev.0/timerlab_1.1.0~dev0-1_all.deb.sha256) into the same folder. Run these commands there on Ubuntu.
+Download the [36.4 MB package](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/download/v1.1.0-dev.0/timerlab_1.1.0.dev0-1_all.deb) and its [SHA-256 checksum](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/download/v1.1.0-dev.0/timerlab_1.1.0.dev0-1_all.deb.sha256) into the same folder. Run these commands there on Ubuntu.
 
 ```bash
-deb=./timerlab_1.1.0~dev0-1_all.deb
+deb=./timerlab_1.1.0.dev0-1_all.deb
 sha256sum -c "$deb.sha256" &&
     sudo apt-get install --no-install-recommends "$deb"
 timerlab --version

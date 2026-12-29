@@ -2,14 +2,15 @@
 
 The [Debian prerelease](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/tag/v1.1.0-dev.0) installs `/usr/bin/timerlab`. The code and bundled recordings live in `/usr/share/timerlab`. You can replay them without a VM, network connection or root privileges. The CLI version `1.1.0.dev0` maps to Debian version `1.1.0~dev0-1` so that a final 1.1.0 sorts after this preview.
 
-For the prebuilt package, [download the installer](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/download/v1.1.0-dev.0/timerlab_1.1.0~dev0-1_all.deb) and [its checksum](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/download/v1.1.0-dev.0/timerlab_1.1.0~dev0-1_all.deb.sha256) and go to [Inspect and install](#inspect-and-install). The [installation study](results/packaging/README.md) records the test environment, exact digest and hardware prerequisites.
+For the prebuilt package, [download the installer](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/download/v1.1.0-dev.0/timerlab_1.1.0.dev0-1_all.deb) and [its checksum](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/download/v1.1.0-dev.0/timerlab_1.1.0.dev0-1_all.deb.sha256) and go to [Inspect and install](#inspect-and-install). The [installation study](results/packaging/README.md) records the test environment, exact digest and hardware prerequisites.
 
 ## Build as an ordinary user
 
-To reproduce the published installer, use the tagged Git checkout on Ubuntu. The build reads the Git history for the trace archive, so use `git clone` instead of the GitHub source ZIP. A build from a newer `main` includes newer documentation and results and can have a different checksum.
+To reproduce the published installer, use the tagged Git checkout on Ubuntu. The build reads the Git history for the trace archive, so use `git clone` instead of the GitHub source ZIP. A build from a newer `main` includes newer documentation and results and can have a different checksum. Debian's build checks require `build-essential` even for this Python package. Installing the prebuilt package for replay only requires Python.
 
 ```bash
-sudo apt-get install --no-install-recommends git make dpkg-dev python3
+sudo apt-get update
+sudo apt-get install --no-install-recommends git build-essential dpkg-dev python3
 git clone --depth 1 --branch v1.1.0-dev.0 https://github.com/Saiikishen/ubuntu-kernel-timers.git timerlab-preview
 cd timerlab-preview
 bash scripts/build-deb.sh
@@ -19,10 +20,11 @@ The helper stages the recordings from Git HEAD and the working copies of the tra
 
 ## Inspect and install
 
-From the source checkout, change into `dist/`. For the prebuilt package, start in the download folder. Compare the checksum with the [published test record](results/packaging/README.md). Stop if verification fails.
+For a GitHub download, start in the download folder. For a local build, change into `dist/`. GitHub replaced the `~` in the filename with a period. Both files have the same Debian version, and each checksum file names its corresponding installer. Compare the package digest with the [published test record](results/packaging/README.md). Stop if verification fails.
 
 ```bash
-deb=./timerlab_1.1.0~dev0-1_all.deb
+deb=./timerlab_1.1.0.dev0-1_all.deb
+if [ ! -f "$deb" ]; then deb=./timerlab_1.1.0~dev0-1_all.deb; fi
 sha256sum -c "$deb.sha256"
 dpkg-deb --info "$deb"
 apt-get -s install "$deb"
@@ -67,6 +69,6 @@ Under WSL2, append `--allow-wsl` to live commands to label the run as a WSL cont
 
 ## Update or remove
 
-Install a newer local package with APT. To replace the same build version after local edits, use `sudo apt-get install --reinstall ./timerlab_1.1.0~dev0-1_all.deb` in the package directory. Remove it with `sudo apt-get remove timerlab`. APT leaves user reports, source checkouts and prepared guest files in place.
+Install a newer local package with APT. To replace the same build version, use `sudo apt-get install --reinstall "$deb"` with the filename selected above. Remove it with `sudo apt-get remove timerlab`. APT leaves user reports, source checkouts and prepared guest files in place.
 
 This GitHub download installs a local package. It does not add an APT source or receive automatic updates from an Ubuntu archive.
