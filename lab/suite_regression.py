@@ -98,7 +98,13 @@ def evaluate(source: Path):
             raise
         custom_shots = None
     shots = _one_shot(stock_shots, custom_shots)
-    return dict(kind="suite", status=status, kernels=kernels, clocksource=clock,
+    program_status = status
+    # A shared program failure can hide a new deadline miss. One paired boot
+    # cannot establish repeatability, even when the net miss count increases.
+    # Never cancel a new miss against recovery on a different clock or mode.
+    if shots and shots["newly_late"] and status == "NO_REGRESSION":
+        status = "INCONCLUSIVE"
+    return dict(kind="suite", status=status, program_status=program_status, kernels=kernels, clocksource=clock,
                 counts=counts, cases=cases, one_shot=shots)
 
 
@@ -107,7 +113,7 @@ def markdown(report):
     lines = [f"Across {len(report['cases'])} timer programs, {counts['regression']} regressed, "
              f"{counts['improvement']} improved, {counts['unchanged']} stayed the same, "
              f"{counts['coverage_loss']} lost coverage and {counts['changed']} changed in other ways.",
-             "", "| Program | Stock | Custom | Finding |", "| --- | --- | --- | --- |"]
+             "", "| Program | Baseline | Candidate | Finding |", "| --- | --- | --- | --- |"]
     for row in report["cases"]:
         lines.append(f"| `{row['name']}` | {row['baseline']} | {row['custom']} | "
                      f"{row['classification'].replace('_', ' ')} |")
@@ -118,9 +124,13 @@ def markdown(report):
     shots = report["one_shot"]
     if shots:
         lines.extend(["", "### One-shot detail within `set-timer-lat`", "",
-                      f"Stock missed {shots['baseline_failed']}/{shots['count']} and custom missed "
-                      f"{shots['custom_failed']}/{shots['count']} at the 40 ms threshold. "
-                      "These individual waits have no effect on the program comparison."])
+                      f"The baseline missed {shots['baseline_failed']}/{shots['count']} and the candidate missed "
+                      f"{shots['custom_failed']}/{shots['count']} at the 40 ms threshold."])
+        if shots["newly_late"]:
+            lines.extend(["", "New misses prevent a clean result even when both programs failed. "
+                          "A single paired boot cannot establish a repeatable latency regression. "
+                          "Repeat the paired one-shot capture with inner and outer markers. "
+                          "A program regression still takes precedence."])
         for key, label in (("newly_late", "Newly late"), ("recovered", "Recovered")):
             names = ", ".join(f"`{s['clock']} {s['mode']}`" for s in shots[key])
             lines.extend(["", f"{label} ({len(shots[key])})" + (f" — {names}" if names else "")])

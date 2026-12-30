@@ -23,9 +23,15 @@ def write(out, result):
     kernels = result["kernels"]
     scope = "One-shot latency" if kind == "latency" else "Selftest program outcomes"
     report = dict(version=VERSION, mode="regression", **result)
-    lines = [f"# TimerLab {VERSION} | {scope}", "", f"**{result['status']}**", "",
-             f"Stock `{kernels['baseline']['release']}` compared with custom `{kernels['custom']['release']}`.",
-             "", backend.markdown(report).rstrip(), "", "[Kernel hashes and case evidence](report.json)", ""]
+    lines = [f"# TimerLab {VERSION} | {scope}", "", f"**{result['status']}**", ""]
+    same_release = kernels["baseline"]["release"] == kernels["custom"]["release"]
+    for key, label in (("baseline", "Baseline"), ("custom", "Candidate")):
+        kernel = kernels[key]
+        identity = f"- {label} `{kernel['release']}`"
+        if same_release and kernel.get("sha256"):
+            identity += f" (image SHA-256 `{kernel['sha256']}`)"
+        lines.append(identity)
+    lines.extend(["", backend.markdown(report).rstrip(), "", "[Kernel hashes and case evidence](report.json)", ""])
     (out / "report.md").write_text("\n".join(lines), encoding="utf-8")
     (out / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
@@ -33,7 +39,7 @@ def write(out, result):
 def attach(out, capture):
     """Add a separate regression report while preserving the original test verdict."""
     if capture is not None:
-        if "custom" not in capture["plan"]["variants"]:
+        if "custom" not in capture["plan"]["variants"] or "oneshot" not in capture["plan"]["workloads"]:
             return None
         result = latency_regression.evaluate(capture)
     elif (out / "comparison.md").exists():

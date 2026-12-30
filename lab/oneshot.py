@@ -5,9 +5,9 @@ import shutil
 from statistics import median
 
 from . import BOUND_NS, ROOT, VERSION, execute, rows, oneshot_html
+from .linux_trace import load
 
 ARCHIVE = ROOT / "results/oneshot"
-SECOND = 1_000_000_000
 IGNORE = shutil.ignore_patterns(
     "cases.tsv", "boots.tsv", "matched.tsv", "tick-writes.tsv", "oneshot-*.tsv",
     "native-cases.tsv", "native-boots.tsv", "report.*", "*.png", "pidfile-location.txt", "stop",
@@ -56,16 +56,12 @@ def _diagnose(case, lower, upper):
     """The one-shot test fails at equality. Require the entire RAW bracket to agree."""
     delay = int(case["late_ns"])
     failed = delay >= BOUND_NS
-    if lower < BOUND_NS <= upper:
-        external = "uncertain"
-    elif (lower >= BOUND_NS) == failed:
-        external = "corroborated"
-    else:
-        external = "conflict"
+    external = load("analyze-oneshot.py")["oneshot_markers"].agreement(failed, lower, upper)
     match = case.get("lapic") or "untraced"
-    stretch = model = None
+    stretch = model = guest_residual = model_residual = None
     if match == "candidate":
         stretch, model = int(case["stretch_est_ns"]), int(case["deadline_late_est_ns"])
+        guest_residual, model_residual = delay - stretch, model - stretch
     if not failed:
         reason = "within_limit"
     elif external != "corroborated":
@@ -74,29 +70,32 @@ def _diagnose(case, lower, upper):
         reason = "untraced"
     elif match != "candidate":
         reason = "no_unique_candidate"
-    elif model < BOUND_NS or max(delay, model) - stretch >= BOUND_NS:
+    elif min(guest_residual, model_residual) < 0:
+        reason = "negative_residual"
+    elif model < BOUND_NS or max(guest_residual, model_residual) >= BOUND_NS:
         reason = "stretch_insufficient"
     else:
         reason = "host_clock_stretch"
     return dict(pair=case["pair"], guest=case["guest"], clock=case["clock"], mode=case["flags"],
                 observed_ns=delay, raw_lower_ns=lower, raw_upper_ns=upper, external=external,
                 match=match, reconstructed_ns=model, estimated_stretch_ns=stretch, reason=reason,
+                guest_residual_ns=guest_residual, model_residual_ns=model_residual,
                 diagnosis=reason if reason in ("within_limit", "host_clock_stretch") else "inconclusive")
 
 
 def _evidence(root, cases):
-    # Each source marker has a before/after bracket. The analyzer already checked
-    # ordering, bytes and counts. Use the actual bracket, not a point estimate.
+    # Reread the actual brackets, never infer a lower bound from an outer pair.
+    protocol = load("analyze-oneshot.py")["oneshot_markers"]
     markers = {}
     evidence = []
     for case in cases:
         key = case["pair"], case["guest"]
         if key not in markers:
-            data = rows(root / key[0] / key[1] / "qemu-raw.tsv")
-            markers[key] = {r["before_ns"]: int(r["after_ns"]) for r in data}
+            groups = protocol.read_markers(root / key[0] / key[1], 12)
+            markers[key] = {(g[0]["before_ns"], g[-1]["before_ns"]): protocol.bounds(g)
+                            for g in groups}
         start, end = case["start_raw_ns"], case["end_raw_ns"]
-        lower = int(end) - markers[key][start] - SECOND
-        upper = markers[key][end] - int(start) - SECOND
+        lower, upper = markers[key][start, end]
         evidence.append(_diagnose(case, lower, upper))
     return evidence
 
@@ -118,11 +117,16 @@ def _paired(root, cases, evidence):
             settings[treatment] = {g: _summary([c for c in group if c["guest"] == g])
                                    for g in ("baseline", "custom")}
     failed = [e for e in evidence if e["observed_ns"] >= BOUND_NS]
+    candidates = [e for e in failed if e["match"] == "candidate"]
     supported = sum(e["diagnosis"] == "host_clock_stretch" for e in failed)
     matched = rows(root / "matched.tsv")
     return dict(pairs=len({c["pair"] for c in cases}), settings=settings, cases=len(cases),
                 failed=len(failed), marker_agreement=sum(e["external"] == "corroborated" for e in evidence),
                 externally_corroborated=sum(e["external"] == "corroborated" for e in failed),
+                outer_only=sum(e["raw_lower_ns"] is None for e in evidence),
+                failed_candidates=len(candidates),
+                negative_residuals=sum(min(e["guest_residual_ns"], e["model_residual_ns"]) < 0
+                                       for e in candidates),
                 candidates=sum(e["match"] == "candidate" for e in evidence),
                 traced=sum(e["match"] != "untraced" for e in evidence),
                 matched=len(matched), overlapping=sum(int(m["overlap_ns"]) > 0 for m in matched),
@@ -166,9 +170,13 @@ def markdown(report):
             lines.append(f"| {tick} | {kernel} | {row['failed']}/{row['cases']} | "
                          f"{row['median_ns']/1e6:.3f} ms | {row['maximum_ns']/1e6:.3f} ms | {countdown} |")
     lines.extend(["", "## What the host measurements support", "",
-                  f"Host RAW marker brackets agreed with {p['marker_agreement']}/{p['cases']} guest verdicts. "
-                  f"{p['overlapping']}/{p['matched']} paired clock and mode intervals overlapped in time. "
+                  f"Host RAW bounds corroborated {p['marker_agreement']}/{p['cases']} guest verdicts. "
+                  f"{p['overlapping']}/{p['matched']} outer marker intervals overlapped in time. "
                   "A matching clock and mode alone do not guarantee simultaneous measurements.", ""])
+    if p["outer_only"]:
+        lines.extend([f"{p['outer_only']} legacy measurements have only outer markers. "
+                      "An upper bound below 40 ms can support a pass. A long outer interval can include "
+                      "vCPU preemption outside the guest clock reads and cannot establish a miss.", ""])
     if p["traced"]:
         lines.append(f"The host trace identified a unique timer candidate for {p['candidates']}/{p['traced']} "
                      "traced cases. The countdown column includes only those candidates.")
@@ -178,11 +186,13 @@ def markdown(report):
         lines.extend(["", f"Of {p['failed']} failures, {p['externally_corroborated']} also crossed the limit "
                       f"on the RAW lower bound. The evidence supports host clock stretch in "
                       f"{p['clock_stretch_supported']}. Attribution remains inconclusive for {p['inconclusive']}."])
-        if p["reasons"].get("untraced"):
-            lines.append(f"{p['reasons']['untraced']} late cases had no KVM trace.")
+        if p["failed_candidates"]:
+            lines.extend(["", f"In {p['negative_residuals']}/{p['failed_candidates']} late cases with a "
+                          "candidate timer, subtracting estimated stretch produced a negative residual "
+                          "in the measured or modeled delay. Such estimates cannot support attribution."])
         if p["clock_stretch_supported"]:
             lines.extend(["", "For a supported case, the measured and reconstructed delays both reach 40 ms. "
-                          "Subtracting the estimated time added by the adjusted clock puts both below the limit. "
+                          "Subtracting the estimated time added by the adjusted clock puts both in [0, 40) ms. "
                           "This retrospective calculation holds other delays fixed. It cannot isolate a kernel option."])
     else:
         lines.extend(["", "No marked one-shot delay reached 40 ms."])

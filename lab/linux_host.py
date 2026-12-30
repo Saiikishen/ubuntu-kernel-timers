@@ -48,6 +48,31 @@ def _file(path):
         raise ValueError(f"Missing or unreadable {path}. See LINUX.md for guest preparation.")
 
 
+def validate_cpu_sets(masks, count, allowed=None):
+    """Replay checks the original mask shape, independent of the reader's CPUs."""
+    if not isinstance(masks, list) or len(masks) != count:
+        raise ValueError("--pin-cpus needs one colon-separated CPU set per guest")
+    used = set()
+    for ids in masks:
+        if (not isinstance(ids, list) or len(ids) < 2 or any(type(n) is not int or n < 0 for n in ids)
+                or len(set(ids)) != len(ids) or used.intersection(ids)
+                or (allowed is not None and not set(ids) <= allowed)):
+            raise ValueError("--pin-cpus needs at least two distinct available CPUs per VM without overlap")
+        used.update(ids)
+
+
+def cpu_sets(text, count, allowed):
+    """Two vCPUs in each VM, with disjoint CPU sets when explicitly pinned."""
+    masks = []
+    for group in text.split(":"):
+        ids = group.split(",")
+        if not all(n.isascii() and n.isdecimal() for n in ids):
+            raise ValueError("--pin-cpus needs comma-separated decimal CPU numbers")
+        masks.append(list(map(int, ids)))
+    validate_cpu_sets(masks, count, allowed)
+    return masks
+
+
 def preflight(args, *, stress=False):
     if sys.platform != "linux" or platform.machine() != "x86_64":
         raise ValueError("Run the Linux backend from x86-64 Linux with /dev/kvm. See LINUX.md.")
@@ -106,6 +131,20 @@ def preflight(args, *, stress=False):
     plan = dict(version=VERSION, host=host, machine=machine, workloads=workloads,
                 variants=["baseline", "custom"] if args.compare else ["baseline"],
                 setting="periodic" if args.periodic else "default", repeats=args.repeat)
+    if getattr(args, "pair_nsleep", False):
+        if not args.compare or "nsleep" not in workloads:
+            raise ValueError("--pair-nsleep requires a comparison including nsleep")
+        plan["pair_nsleep"] = True
+        print("Paired nsleep requires CONFIG_X86_IOPL_IOPERM=y on both guest kernels.", flush=True)
+    env["TIMERLAB_SHOTS_ONLY"] = "1" if getattr(args, "shots_only", False) else "0"
+    if env["TIMERLAB_SHOTS_ONLY"] == "1":
+        if stress or workloads != ["oneshot"]:
+            raise ValueError("--shots-only requires --workload oneshot")
+        plan["shots_only"] = True
+    if getattr(args, "pin_cpus", None) is not None:
+        if not shutil.which("taskset"):
+            raise ValueError("Missing taskset for --pin-cpus")
+        plan["cpu_sets"] = cpu_sets(args.pin_cpus, len(plan["variants"]), os.sched_getaffinity(0))
     tests = ", ".join(f"{w} ({' + '.join(variants_for(plan, w))})" for w in workloads)
     print(f"KVM ready. {machine}. {tests}", flush=True)
     if stress:
@@ -114,9 +153,20 @@ def preflight(args, *, stress=False):
 
 
 def variants_for(plan, workload):
-    # Port E9 needs ioperm, disabled on the project's custom image. Keep
-    # nsleep identical to the single stock VM in the historical controls.
-    return plan["variants"] if workload == "oneshot" else ["baseline"]
+    # The historical custom image lacks ioperm. Pair only when a user
+    # explicitly supplies a compatible build for this port-E9 probe.
+    if workload == "nsleep" and not plan.get("pair_nsleep"):
+        return ["baseline"]
+    return plan["variants"]
+
+
+def launch_order(plan, workload, repeat):
+    variants = variants_for(plan, workload)
+    return variants if repeat % 2 else variants[::-1]
+
+
+def cpu_list(ids):
+    return ",".join(map(str, ids))
 
 
 def _stop(process):
@@ -144,12 +194,12 @@ def _batch(out, plan, env, workload, repeat, *, profile=None):
         jobs.append((p, folder, name))
         return p
 
-    variants = variants_for(plan, workload)
+    variants = launch_order(plan, workload, repeat)
     setting = plan["setting"]
     print(f"Round {repeat}, {profile or workload}, {setting}. Starting {len(variants)} guest(s).", flush=True)
     # Start the pair together, reversing launch order between repetitions.
     try:
-        for variant in (variants if repeat % 2 else reversed(variants)):
+        for index, variant in enumerate(variants):
             folder = out / f"{repeat:02}-{workload}-{variant}"
             folder.mkdir()
             (folder / "host-boot-id.txt").write_text(BOOT.read_text())
@@ -159,7 +209,11 @@ def _batch(out, plan, env, workload, repeat, *, profile=None):
                 cmd = ["bash", "trace/oneshot-vm.sh", variant, str(folder),
                        "periodic" if setting == "periodic" else "plain"]
             else:
-                cmd = ["bash", "trace/boot.sh", "kvm-clock", str(folder), "local", "nsleep-lite", setting]
+                cmd = ["bash", "trace/boot.sh", "kvm-clock", str(folder), "local", "nsleep-lite", setting, variant]
+            if plan.get("cpu_sets"):
+                mask = cpu_list(plan["cpu_sets"][index])
+                cmd = ["taskset", "--cpu-list", mask, *cmd]
+                (folder / "cpu-set.txt").write_text(mask + "\n")
             guest = start(cmd, folder, "boot")
             start([sys.executable, "-B", "trace/host-clock-pairs.py", str(guest.pid),
                    str(folder / "host-clock-pairs.tsv"), "--interval", "0.01"], folder, "sampler")

@@ -1,0 +1,872 @@
+{
+  "version": "1.1.0.dev0",
+  "mode": "regression",
+  "kind": "latency",
+  "status": "REGRESSION",
+  "kernels": {
+    "baseline": {
+      "release": "6.8.12-timerlab",
+      "sha256": "6f7ea3034b6d4bcab0addd1076944fdd56cfb83ffe6e5c3d1fda54043e33980b"
+    },
+    "custom": {
+      "release": "6.8.12-timerlab",
+      "sha256": "a1c68cb0ef1cdb5c5e215a624daa45330d247b5608647f63b61dca7a5fff01e7"
+    }
+  },
+  "counts": {
+    "regression": 7,
+    "improvement": 0,
+    "unchanged": 0,
+    "inconclusive": 5
+  },
+  "cases": [
+    {
+      "name": "CLOCK_REALTIME ABSTIME",
+      "clock": "CLOCK_REALTIME",
+      "mode": "ABSTIME",
+      "classification": "inconclusive",
+      "median_delta_ns": 60003822,
+      "baseline_median_ns": 400243,
+      "custom_median_ns": 60426408,
+      "votes": {
+        "regression": 1
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 1030983,
+          "custom_ns": 60603785,
+          "delta_ns": 59572802,
+          "raw_lower_delta_ns": 59164343,
+          "raw_upper_delta_ns": 60831573,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 669281115,
+          "baseline_rate": 954.0327,
+          "custom_rate": 954.0326,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 360733,
+          "custom_ns": 60364555,
+          "delta_ns": 60003822,
+          "raw_lower_delta_ns": 59760689,
+          "raw_upper_delta_ns": 60269377,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 1000200954,
+          "baseline_rate": 1001.6812,
+          "custom_rate": 1001.6781,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 3,
+          "baseline_ns": 400243,
+          "custom_ns": 60426408,
+          "delta_ns": 60026165,
+          "raw_lower_delta_ns": 59760488,
+          "raw_upper_delta_ns": 60268243,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 964902320,
+          "baseline_rate": 999.3698,
+          "custom_rate": 999.322,
+          "observed": "regression",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_REALTIME RELTIME",
+      "clock": "CLOCK_REALTIME",
+      "mode": "RELTIME",
+      "classification": "inconclusive",
+      "median_delta_ns": 59964302,
+      "baseline_median_ns": 443210,
+      "custom_median_ns": 60413152,
+      "votes": {
+        "regression": 1
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 635877,
+          "custom_ns": 60557558,
+          "delta_ns": 59921681,
+          "raw_lower_delta_ns": 59549561,
+          "raw_upper_delta_ns": 60214455,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 665845501,
+          "baseline_rate": 1074.4548,
+          "custom_rate": 1026.8676,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock",
+            "rate_mismatch"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 443210,
+          "custom_ns": 60407512,
+          "delta_ns": 59964302,
+          "raw_lower_delta_ns": 59652196,
+          "raw_upper_delta_ns": 60277976,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 1000279716,
+          "baseline_rate": 990.8464,
+          "custom_rate": 990.8454,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 3,
+          "baseline_ns": 392599,
+          "custom_ns": 60413152,
+          "delta_ns": 60020553,
+          "raw_lower_delta_ns": 59736762,
+          "raw_upper_delta_ns": 60258895,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 966802614,
+          "baseline_rate": 1000.1564,
+          "custom_rate": 1000.1561,
+          "observed": "regression",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_MONOTONIC ABSTIME",
+      "clock": "CLOCK_MONOTONIC",
+      "mode": "ABSTIME",
+      "classification": "inconclusive",
+      "median_delta_ns": 59990552,
+      "baseline_median_ns": 545390,
+      "custom_median_ns": 60402483,
+      "votes": {},
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 545390,
+          "custom_ns": 60662071,
+          "delta_ns": 60116681,
+          "raw_lower_delta_ns": 59421728,
+          "raw_upper_delta_ns": 60676114,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 665148079,
+          "baseline_rate": 1083.3328,
+          "custom_rate": 1083.3357,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 637591,
+          "custom_ns": 60294142,
+          "delta_ns": 59656551,
+          "raw_lower_delta_ns": 59269714,
+          "raw_upper_delta_ns": 60029759,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 1000435212,
+          "baseline_rate": 998.4369,
+          "custom_rate": 998.4111,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 3,
+          "baseline_ns": 411931,
+          "custom_ns": 60402483,
+          "delta_ns": 59990552,
+          "raw_lower_delta_ns": 59705918,
+          "raw_upper_delta_ns": 60285260,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 966911366,
+          "baseline_rate": 998.6817,
+          "custom_rate": 998.7177,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_MONOTONIC RELTIME",
+      "clock": "CLOCK_MONOTONIC",
+      "mode": "RELTIME",
+      "classification": "inconclusive",
+      "median_delta_ns": 60026828,
+      "baseline_median_ns": 494248,
+      "custom_median_ns": 60529314,
+      "votes": {
+        "regression": 1
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 494248,
+          "custom_ns": 60547988,
+          "delta_ns": 60053740,
+          "raw_lower_delta_ns": 59738460,
+          "raw_upper_delta_ns": 60338582,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 665964547,
+          "baseline_rate": 1083.3331,
+          "custom_rate": 1083.3331,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 502486,
+          "custom_ns": 60529314,
+          "delta_ns": 60026828,
+          "raw_lower_delta_ns": 59619183,
+          "raw_upper_delta_ns": 60381752,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 1000316798,
+          "baseline_rate": 996.5692,
+          "custom_rate": 996.5698,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 3,
+          "baseline_ns": 493332,
+          "custom_ns": 60435480,
+          "delta_ns": 59942148,
+          "raw_lower_delta_ns": 59662004,
+          "raw_upper_delta_ns": 60239061,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 966612328,
+          "baseline_rate": 999.3863,
+          "custom_rate": 999.3876,
+          "observed": "regression",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_BOOTTIME ABSTIME",
+      "clock": "CLOCK_BOOTTIME",
+      "mode": "ABSTIME",
+      "classification": "regression",
+      "median_delta_ns": 60035933,
+      "baseline_median_ns": 493802,
+      "custom_median_ns": 60426227,
+      "votes": {
+        "regression": 2
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 390294,
+          "custom_ns": 60426227,
+          "delta_ns": 60035933,
+          "raw_lower_delta_ns": 59684374,
+          "raw_upper_delta_ns": 60336354,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 665830618,
+          "baseline_rate": 949.9478,
+          "custom_rate": 972.027,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock",
+            "rate_mismatch"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 493802,
+          "custom_ns": 60374774,
+          "delta_ns": 59880972,
+          "raw_lower_delta_ns": 59590027,
+          "raw_upper_delta_ns": 60162806,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 1000343633,
+          "baseline_rate": 999.3786,
+          "custom_rate": 999.3797,
+          "observed": "regression",
+          "exclusions": []
+        },
+        {
+          "round": 3,
+          "baseline_ns": 686664,
+          "custom_ns": 61285411,
+          "delta_ns": 60598747,
+          "raw_lower_delta_ns": 59999827,
+          "raw_upper_delta_ns": 61417442,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 966824702,
+          "baseline_rate": 999.6187,
+          "custom_rate": 999.6052,
+          "observed": "regression",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_BOOTTIME RELTIME",
+      "clock": "CLOCK_BOOTTIME",
+      "mode": "RELTIME",
+      "classification": "regression",
+      "median_delta_ns": 60112708,
+      "baseline_median_ns": 572351,
+      "custom_median_ns": 60568553,
+      "votes": {
+        "regression": 2
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 581159,
+          "custom_ns": 60472621,
+          "delta_ns": 59891462,
+          "raw_lower_delta_ns": 59557596,
+          "raw_upper_delta_ns": 60183736,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 665783478,
+          "baseline_rate": 972.9285,
+          "custom_rate": 951.7476,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock",
+            "rate_mismatch"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 572351,
+          "custom_ns": 60718930,
+          "delta_ns": 60146579,
+          "raw_lower_delta_ns": 59743459,
+          "raw_upper_delta_ns": 60523814,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 1000381694,
+          "baseline_rate": 999.5506,
+          "custom_rate": 999.5501,
+          "observed": "regression",
+          "exclusions": []
+        },
+        {
+          "round": 3,
+          "baseline_ns": 455845,
+          "custom_ns": 60568553,
+          "delta_ns": 60112708,
+          "raw_lower_delta_ns": 59733145,
+          "raw_upper_delta_ns": 60463453,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 966138336,
+          "baseline_rate": 1000.6013,
+          "custom_rate": 1000.6024,
+          "observed": "regression",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_REALTIME_ALARM ABSTIME",
+      "clock": "CLOCK_REALTIME_ALARM",
+      "mode": "ABSTIME",
+      "classification": "inconclusive",
+      "median_delta_ns": 60198847,
+      "baseline_median_ns": 420998,
+      "custom_median_ns": 60560713,
+      "votes": {
+        "regression": 1
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 361866,
+          "custom_ns": 60560713,
+          "delta_ns": 60198847,
+          "raw_lower_delta_ns": 59809585,
+          "raw_upper_delta_ns": 60513835,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 665914502,
+          "baseline_rate": 927.4497,
+          "custom_rate": 927.4495,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 437290,
+          "custom_ns": 60674328,
+          "delta_ns": 60237038,
+          "raw_lower_delta_ns": 59146603,
+          "raw_upper_delta_ns": 61134734,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 1000183002,
+          "baseline_rate": 1001.8653,
+          "custom_rate": 1001.8665,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 3,
+          "baseline_ns": 420998,
+          "custom_ns": 60368803,
+          "delta_ns": 59947805,
+          "raw_lower_delta_ns": 59615181,
+          "raw_upper_delta_ns": 60226433,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 966819025,
+          "baseline_rate": 999.7103,
+          "custom_rate": 999.7106,
+          "observed": "regression",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_REALTIME_ALARM RELTIME",
+      "clock": "CLOCK_REALTIME_ALARM",
+      "mode": "RELTIME",
+      "classification": "regression",
+      "median_delta_ns": 59976520,
+      "baseline_median_ns": 529675,
+      "custom_median_ns": 60513733,
+      "votes": {
+        "regression": 2
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 504417,
+          "custom_ns": 60539153,
+          "delta_ns": 60034736,
+          "raw_lower_delta_ns": 59677764,
+          "raw_upper_delta_ns": 60411581,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 666024821,
+          "baseline_rate": 999.9999,
+          "custom_rate": 1000.0001,
+          "observed": "regression",
+          "exclusions": []
+        },
+        {
+          "round": 2,
+          "baseline_ns": 554893,
+          "custom_ns": 60513733,
+          "delta_ns": 59958840,
+          "raw_lower_delta_ns": 59621228,
+          "raw_upper_delta_ns": 60310638,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 1000371961,
+          "baseline_rate": 1006.4284,
+          "custom_rate": 1006.429,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 3,
+          "baseline_ns": 529675,
+          "custom_ns": 60506195,
+          "delta_ns": 59976520,
+          "raw_lower_delta_ns": 59606089,
+          "raw_upper_delta_ns": 60282952,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 966778002,
+          "baseline_rate": 1000.6356,
+          "custom_rate": 1000.6356,
+          "observed": "regression",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_BOOTTIME_ALARM ABSTIME",
+      "clock": "CLOCK_BOOTTIME_ALARM",
+      "mode": "ABSTIME",
+      "classification": "regression",
+      "median_delta_ns": 60000571,
+      "baseline_median_ns": 373147,
+      "custom_median_ns": 60376313,
+      "votes": {
+        "regression": 2
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 373147,
+          "custom_ns": 60364941,
+          "delta_ns": 59991794,
+          "raw_lower_delta_ns": 59733831,
+          "raw_upper_delta_ns": 60304167,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 665848256,
+          "baseline_rate": 977.3853,
+          "custom_rate": 977.3861,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 375742,
+          "custom_ns": 60376313,
+          "delta_ns": 60000571,
+          "raw_lower_delta_ns": 59660523,
+          "raw_upper_delta_ns": 60321689,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 1000207078,
+          "baseline_rate": 999.829,
+          "custom_rate": 999.8289,
+          "observed": "regression",
+          "exclusions": []
+        },
+        {
+          "round": 3,
+          "baseline_ns": 351958,
+          "custom_ns": 60438480,
+          "delta_ns": 60086522,
+          "raw_lower_delta_ns": 59766994,
+          "raw_upper_delta_ns": 60380050,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 966759317,
+          "baseline_rate": 1000.8671,
+          "custom_rate": 1000.9254,
+          "observed": "regression",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_BOOTTIME_ALARM RELTIME",
+      "clock": "CLOCK_BOOTTIME_ALARM",
+      "mode": "RELTIME",
+      "classification": "regression",
+      "median_delta_ns": 60003830,
+      "baseline_median_ns": 600811,
+      "custom_median_ns": 60604641,
+      "votes": {
+        "regression": 2
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 1685633,
+          "custom_ns": 60593996,
+          "delta_ns": 58908363,
+          "raw_lower_delta_ns": 58549169,
+          "raw_upper_delta_ns": 60025376,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 666024421,
+          "baseline_rate": 1023.084,
+          "custom_rate": 1004.2422,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock",
+            "rate_mismatch"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 600811,
+          "custom_ns": 60604641,
+          "delta_ns": 60003830,
+          "raw_lower_delta_ns": 59600962,
+          "raw_upper_delta_ns": 60379583,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 1000358116,
+          "baseline_rate": 1000.2255,
+          "custom_rate": 1000.2253,
+          "observed": "regression",
+          "exclusions": []
+        },
+        {
+          "round": 3,
+          "baseline_ns": 478387,
+          "custom_ns": 60616539,
+          "delta_ns": 60138152,
+          "raw_lower_delta_ns": 59821277,
+          "raw_upper_delta_ns": 60436648,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 966724981,
+          "baseline_rate": 1000.1633,
+          "custom_rate": 1000.1635,
+          "observed": "regression",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_TAI ABSTIME",
+      "clock": "CLOCK_TAI",
+      "mode": "ABSTIME",
+      "classification": "regression",
+      "median_delta_ns": 60033093,
+      "baseline_median_ns": 427540,
+      "custom_median_ns": 60402523,
+      "votes": {
+        "regression": 2
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 328027,
+          "custom_ns": 60380771,
+          "delta_ns": 60052744,
+          "raw_lower_delta_ns": 59692929,
+          "raw_upper_delta_ns": 60399422,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 665628929,
+          "baseline_rate": 1014.5415,
+          "custom_rate": 1015.3657,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 463309,
+          "custom_ns": 60402523,
+          "delta_ns": 59939214,
+          "raw_lower_delta_ns": 59628120,
+          "raw_upper_delta_ns": 60323092,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 1000321495,
+          "baseline_rate": 1000.155,
+          "custom_rate": 1000.1534,
+          "observed": "regression",
+          "exclusions": []
+        },
+        {
+          "round": 3,
+          "baseline_ns": 427540,
+          "custom_ns": 60460633,
+          "delta_ns": 60033093,
+          "raw_lower_delta_ns": 59636315,
+          "raw_upper_delta_ns": 60419575,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 966799493,
+          "baseline_rate": 1000.2447,
+          "custom_rate": 1000.2437,
+          "observed": "regression",
+          "exclusions": []
+        }
+      ]
+    },
+    {
+      "name": "CLOCK_TAI RELTIME",
+      "clock": "CLOCK_TAI",
+      "mode": "RELTIME",
+      "classification": "regression",
+      "median_delta_ns": 59378688,
+      "baseline_median_ns": 1219958,
+      "custom_median_ns": 60539839,
+      "votes": {
+        "regression": 2
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "baseline_ns": 1219958,
+          "custom_ns": 60464100,
+          "delta_ns": 59244142,
+          "raw_lower_delta_ns": 58778193,
+          "raw_upper_delta_ns": 60996312,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 667043104,
+          "baseline_rate": 1010.3837,
+          "custom_rate": 1010.81,
+          "observed": "regression",
+          "exclusions": [
+            "host_clock"
+          ]
+        },
+        {
+          "round": 2,
+          "baseline_ns": 569982,
+          "custom_ns": 60539839,
+          "delta_ns": 59969857,
+          "raw_lower_delta_ns": 59655578,
+          "raw_upper_delta_ns": 60316135,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 1000360269,
+          "baseline_rate": 1000.1505,
+          "custom_rate": 1000.1498,
+          "observed": "regression",
+          "exclusions": []
+        },
+        {
+          "round": 3,
+          "baseline_ns": 1717303,
+          "custom_ns": 61095991,
+          "delta_ns": 59378688,
+          "raw_lower_delta_ns": 58244068,
+          "raw_upper_delta_ns": 60275101,
+          "baseline_failed": false,
+          "custom_failed": true,
+          "newly_late": true,
+          "recovered": false,
+          "overlap_ns": 967854700,
+          "baseline_rate": 1000.2791,
+          "custom_rate": 1000.2787,
+          "observed": "regression",
+          "exclusions": []
+        }
+      ]
+    }
+  ],
+  "host": {
+    "kind": "wsl",
+    "release": "6.6.87.2-microsoft-standard-WSL2",
+    "hypervisor": true,
+    "detector": "wsl",
+    "boot_id": "f8d260d3-093f-4f4a-94fa-83b1c22fb89a",
+    "clocksource": "tsc",
+    "cpu": "AMD Ryzen 9 6900HS with Radeon Graphics"
+  },
+  "setting": "periodic",
+  "rounds": 3,
+  "policy": {
+    "delta_ms": 2,
+    "threshold_ns": 40000000,
+    "min_rounds": 3,
+    "votes_required": 2,
+    "max_rate_error_ms_per_raw_s": 1.0
+  },
+  "measurements": {
+    "total": 36,
+    "eligible": 18,
+    "excluded_by_reason": {
+      "host_clock": 18,
+      "rate_mismatch": 4
+    },
+    "baseline_failed": 0,
+    "custom_failed": 36,
+    "newly_late": 36,
+    "recovered": 0
+  }
+}

@@ -110,6 +110,70 @@ class LinuxHost(unittest.TestCase):
         (source / linux_report.PLAN).write_text(json.dumps(plan))
         self.assertIn("Guest folders", self.cli("analyze", source, "--output", self.work / "lost", expected=2))
 
+    def test_pinned_masks_follow_launch_order_on_replay(self):
+        src = self.archive()
+        planfile = src / linux_report.PLAN
+        plan = json.loads(planfile.read_text())
+        for bad in (None, "0,1:2,3", [[0, 1]], [[0, 1], [2]], [[0, 1], [2, 2]],
+                    [[0, 1], [1, 2]], [[False, 1], [2, 3]], [[-1, 1], [2, 3]]):
+            planfile.write_text(json.dumps(dict(plan, cpu_sets=bad)))
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "pin-cpus"):
+                linux_report.read_capture(src)
+        masks = linux_host.cpu_sets("0,1:2,3", 2, {0, 1, 2, 3})
+        for bad in ("0,1:2,4", "0,1:2,3,", "0,1:1,2"):
+            with self.assertRaisesRegex(ValueError, "pin-cpus"):
+                linux_host.cpu_sets(bad, 2, {0, 1, 2, 3})
+        planfile.write_text(json.dumps(dict(plan, cpu_sets=masks)))
+        with self.assertRaisesRegex(ValueError, "CPU set"):
+            linux_report.read_capture(src)
+        planfile.write_text(json.dumps(dict(plan, repeats=2, cpu_sets=masks)))
+        for variant, odd, even in [("baseline", "0,1", "2,3"), ("custom", "2,3", "0,1")]:
+            first = src / ("01-oneshot-" + variant)
+            second = src / ("02-oneshot-" + variant)
+            shutil.copytree(first, second)
+            (second / "boot-id.txt").write_text("fixture-" + variant)
+            (first / "cpu-set.txt").write_text(odd)
+            (second / "cpu-set.txt").write_text(even)
+        md = linux_report.markdown(linux_report.read_capture(src))
+        self.assertIn("--pin-cpus 0,1:2,3", md)
+        self.assertIn("swap masks on even rounds", md)
+        (src / "02-oneshot-custom/cpu-set.txt").write_text("2,3")
+        with self.assertRaisesRegex(ValueError, "mismatched CPU set"):
+            linux_report.read_capture(src)
+        planfile.write_text(json.dumps(dict(plan, repeats=2)))
+        with self.assertRaisesRegex(ValueError, "Unexpected CPU set"):
+            linux_report.read_capture(src)
+
+    def test_shots_only_binds_plan_host_guest_and_tap(self):
+        src = self.archive()
+        planfile = src / linux_report.PLAN
+        plan = json.loads(planfile.read_text())
+        for bad in (1, "yes", None):
+            planfile.write_text(json.dumps(dict(plan, shots_only=bad)))
+            with self.assertRaisesRegex(ValueError, "Invalid Linux capture plan"):
+                linux_report.read_capture(src)
+        planfile.write_text(json.dumps(dict(plan, shots_only=True, workloads=["oneshot", "nsleep"])))
+        with self.assertRaisesRegex(ValueError, "Invalid Linux capture plan"):
+            linux_report.read_capture(src)
+        planfile.write_text(json.dumps(dict(plan, shots_only=True)))
+        with self.assertRaisesRegex(ValueError, "One-shot workload"):
+            linux_report.read_capture(src)
+        for trial in src.glob("01-oneshot-*"):
+            cmd = trial / "kernel-cmdline.txt"
+            cmd.write_text(cmd.read_text().strip() + " lab.shots=only\n")
+        with self.assertRaisesRegex(ValueError, "host manifest"):
+            linux_report.read_capture(src)
+        for manifest in src.glob("01-oneshot-*/host-manifest.txt"):
+            manifest.write_text(manifest.read_text().rstrip() + "\\ lab.shots=only\n")
+        with self.assertRaisesRegex(ValueError, "periodic workload"):
+            linux_report.read_capture(src)
+        for tap in src.glob("01-oneshot-*/timers.tap"):
+            tap.write_text("".join(s for s in tap.read_text().splitlines(True) if "PERIODIC" not in s))
+        self.assertIn("One-shot only", linux_report.markdown(linux_report.read_capture(src)))
+        planfile.write_text(json.dumps(plan))
+        with self.assertRaisesRegex(ValueError, "One-shot workload"):
+            linux_report.read_capture(src)
+
     def test_stock_sleep_and_nested_host_notice(self):
         source = self.work / "nested"
         d = source / "01-nsleep-baseline"
@@ -129,6 +193,52 @@ class LinuxHost(unittest.TestCase):
         self.assertIn("Serial export warning", self.cli("report", dest))
         trial, = json.loads((dest / "report.json").read_text())["trials"]
         self.assertEqual(trial["summary"]["failed"], 6)
-        self.assertEqual(trial["summary"]["confirmed"], 6)
+        self.assertEqual(trial["summary"]["confirmed"], 5)
         self.assertEqual(trial["reference"]["differences"], [])
         self.assertEqual(linux_host.variants_for({"variants": ["baseline", "custom"]}, "nsleep"), ["baseline"])
+
+    def test_nsleep_pair_requires_explicit_plan_and_distinct_kernels(self):
+        # Exercise plan, folder and manifest checks with temporary fixture
+        # copies only. No measured result is inferred from the duplicate data.
+        src = self.work / "sleep-pair"
+        src.mkdir()
+        linux_report.import_capture(ROOT / "results/linux-kvm/ubuntu-sleep", src)
+        planfile = src / linux_report.PLAN
+        plan = json.loads(planfile.read_text())
+        plan["variants"] = ["baseline", "custom"]
+        for bad in (False, "yes", 1):
+            planfile.write_text(json.dumps(dict(plan, pair_nsleep=bad)))
+            with self.assertRaisesRegex(ValueError, "Invalid Linux capture plan"):
+                linux_report.read_capture(src)
+        planfile.write_text(json.dumps(dict(plan, pair_nsleep=True)))
+        with self.assertRaisesRegex(ValueError, "folders"):
+            linux_report.read_capture(src)
+        custom = src / "01-nsleep-custom"
+        shutil.copytree(src / "01-nsleep-baseline", custom)
+        (custom / "boot-id.txt").write_text("fixture-custom")
+        manifest = custom / "host-manifest.txt"
+        with self.assertRaisesRegex(ValueError, "sleep VM settings"):
+            linux_report.read_capture(src)
+        manifest.write_text(manifest.read_text().replace("variant=baseline", "variant=custom"))
+        with self.assertRaisesRegex(ValueError, "different kernel images"):
+            linux_report.read_capture(src)
+        original = next(x for x in manifest.read_text().splitlines() if x.startswith("kernel_sha256="))
+        manifest.write_text(manifest.read_text().replace(original, "kernel_sha256=" + "a" * 64))
+        result = linux_report.read_capture(src)
+        self.assertEqual([t["variant"] for t in result["trials"]], ["baseline", "custom"])
+        self.assertIsNone(result["trials"][1]["reference"])
+        self.assertFalse(result["one_shot_pairs"])
+
+    def test_nsleep_pair_launches_requested_variants(self):
+        host = dict(boot_id="test", clocksource="test")
+        plan = dict(host=host, variants=["baseline", "custom"], pair_nsleep=True, setting="periodic")
+        with patch.object(linux_host, "CLOCK") as clock, patch.object(linux_host, "BOOT") as boot, \
+                patch("subprocess.Popen") as launch:
+            clock.read_text.return_value = boot.read_text.return_value = "test"
+            launch.return_value.poll.return_value = launch.return_value.returncode = 0
+            linux_host._batch(self.work, plan, {}, "nsleep", 2)
+        commands = [call.args[0] for call in launch.call_args_list if call.args[0][0] == "bash"]
+        self.assertEqual([cmd[-2:] for cmd in commands], [["periodic", "custom"], ["periodic", "baseline"]])
+        for cmd in commands:
+            self.assertEqual(cmd[1:3], ["trace/boot.sh", "kvm-clock"])
+            self.assertEqual(cmd[4:6], ["local", "nsleep-lite"])

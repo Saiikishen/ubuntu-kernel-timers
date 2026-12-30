@@ -30,10 +30,10 @@ class LinuxStudy(unittest.TestCase):
             result = json.loads((out / "report.json").read_text(encoding="utf-8"))
         saved = json.loads((source / "report.json").read_text(encoding="utf-8"))
         self.assertEqual(result, {**saved, "version": VERSION})
-        self.assertEqual(result["status"], "FAIL")
+        self.assertEqual(result["status"], "INCONCLUSIVE" if name == "ubuntu-sleep" else "FAIL")
         for t in result["trials"]:
             self.assertEqual(t["reference"]["differences"], [])
-            self.assertEqual(t["summary"]["failed"], t["summary"]["confirmed"])
+            self.assertEqual(t["summary"]["confirmed"], 0)
         return result
 
     def test_one_shot_host_comparison(self):
@@ -44,11 +44,12 @@ class LinuxStudy(unittest.TestCase):
         self.assertEqual(wsl["kind"], "wsl")
         self.assertEqual(ubuntu["kind"], "virtualized-linux")
         self.assertEqual(ubuntu["wsl_parent"], wsl["release"])
-        for report, failed, agreement, overlap in ((direct, [0, 9], 12, 5), (nested, [3, 0], 11, 0)):
+        for report, failed, agreement, overlap in ((direct, [0, 9], [12, 3], 5), (nested, [3, 0], [8, 11], 0)):
             trials = report["trials"]
             self.assertEqual([t["variant"] for t in trials], ["baseline", "custom"])
             self.assertEqual([t["summary"]["failed"] for t in trials], failed)
-            self.assertEqual([t["summary"]["agreement"] for t in trials], [agreement, agreement])
+            self.assertEqual([t["summary"]["agreement"] for t in trials], agreement)
+            self.assertTrue(all(r["raw_lower_ns"] is None for t in trials for r in t["measurement"]["rows"]))
             self.assertEqual([t["reference"]["failed"] for t in trials], [1, 12])
             self.assertEqual(report["one_shot_pairs"], [dict(round="01", overlapping=overlap, total=12)])
         custom = direct["trials"][1]["measurement"]["rows"]
@@ -64,12 +65,20 @@ class LinuxStudy(unittest.TestCase):
         self.assertEqual(trial["variant"], "baseline")
         self.assertIn("archive_recovery", trial)
         measured = trial["measurement"]
-        self.assertEqual((measured["groups"], measured["marker_agreement"]), (59, 58))
+        self.assertEqual((measured["groups"], measured["marker_agreement"]), (59, 28))
+        self.assertEqual(measured["probe_status"], "FAIL")
+        self.assertEqual(measured["status"], "INCONCLUSIVE")
+        self.assertEqual(measured["inconclusive_groups"], 1)
         self.assertEqual((measured["one_second_failed"], measured["one_second_groups"]), (1, 11))
         failure, = [g for g in measured["details"] if g["verdict"] == "FAIL"]
         self.assertEqual((failure["clock"], failure["mode"]), ("CLOCK_BOOTTIME_ALARM", "relative"))
         self.assertEqual(failure["above_limit"], 2)
         self.assertTrue(failure["marker_sensitive"])
+        self.assertEqual(failure["assessment"], "INCONCLUSIVE")
+        self.assertEqual(failure["external"], "uncertain")
+        self.assertEqual(failure["qemu_writes_mean_ns"], 132_498)
+        self.assertEqual(failure["loop_minus_markers_ns"], 34_127_938)
+        self.assertIn("34.128 ms", linux_report.markdown(report))
         self.assertGreater(failure["raw_lower_ns"], BOUND_NS)
         self.assertLess(failure["inner_mean_ns"], BOUND_NS)
         self.assertLess(failure["observed_ns"] - failure["marker_mean_ns"], BOUND_NS)

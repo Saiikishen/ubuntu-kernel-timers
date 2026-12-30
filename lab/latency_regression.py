@@ -5,7 +5,7 @@ from statistics import median
 from . import BOUND_NS
 
 MIN_ROUNDS = 3
-DEFAULT_DELTA_MS = 10
+DEFAULT_DELTA_MS = 2
 MAX_RATE_ERROR = 5  # adjusted ms per RAW second, compared to 1000 and between guests
 
 
@@ -24,17 +24,23 @@ def _pair(number, stock, custom, limit, tolerance):
     new = custom_late and not baseline_late
     recovered = baseline_late and not custom_late
     delta = custom["observed_ns"] - stock["observed_ns"]
-    lower = custom["raw_lower_ns"] - stock["raw_upper_ns"]
-    upper = custom["raw_upper_ns"] - stock["raw_lower_ns"]
     observed = _effect(new, recovered, delta, limit)
-    # Require overlap even at each marker's latest possible start. The
-    # lower excess bound is earliest end minus latest start minus one second.
-    start = max(s["end_raw_ns"] - 1_000_000_000 - s["raw_lower_ns"] for s in (stock, custom))
-    end = min(stock["end_raw_ns"], custom["end_raw_ns"])
     rates = [s["host_mono_ms_per_raw_s"] for s in (stock, custom)]
     reasons = []
-    if end <= start:
-        reasons.append("no_overlap")
+    # A pair of outer markers can corroborate a pass. It cannot bound
+    # the difference between two waits or prove that they overlapped.
+    lower = upper = overlap = None
+    if any(s.get(k) is None for s in (stock, custom)
+           for k in ("raw_lower_ns", "start_raw_latest_ns", "end_raw_earliest_ns")):
+        reasons.append("missing_inner_markers")
+    else:
+        lower = custom["raw_lower_ns"] - stock["raw_upper_ns"]
+        upper = custom["raw_upper_ns"] - stock["raw_lower_ns"]
+        start = max(s["start_raw_latest_ns"] for s in (stock, custom))
+        end = min(s["end_raw_earliest_ns"] for s in (stock, custom))
+        overlap = max(0, end - start)
+        if not overlap:
+            reasons.append("no_overlap")
     if max(abs(r - 1000) for r in rates) > tolerance:
         reasons.append("host_clock")
     if abs(rates[1] - rates[0]) > tolerance:
@@ -43,12 +49,12 @@ def _pair(number, stock, custom, limit, tolerance):
         reasons.append("raw_verdict")
     # For a threshold crossing, both RAW verdicts already establish the change.
     # Otherwise the full RAW delta interval must support the guest classification.
-    elif any(_effect(new, recovered, d, limit) != observed for d in (lower, upper)):
+    elif lower is not None and any(_effect(new, recovered, d, limit) != observed for d in (lower, upper)):
         reasons.append("raw_delta")
     return dict(round=number, baseline_ns=stock["observed_ns"], custom_ns=custom["observed_ns"],
                 delta_ns=delta, raw_lower_delta_ns=lower, raw_upper_delta_ns=upper,
                 baseline_failed=baseline_late, custom_failed=custom_late, newly_late=new,
-                recovered=recovered, overlap_ns=max(0, end - start), baseline_rate=rates[0],
+                recovered=recovered, overlap_ns=overlap, baseline_rate=rates[0],
                 custom_rate=rates[1], observed=observed, exclusions=reasons)
 
 
@@ -62,6 +68,11 @@ def _case(clock, mode, pairs):
         for effect, count in votes.items():
             if 3 * count >= 2 * n:
                 result = effect
+    # A minority slowdown cannot prove a regression, but it can contradict a
+    # clean result. Keep even excluded new misses visible for remeasurement.
+    if result in ("unchanged", "improvement") and (
+            votes["regression"] or any(p["newly_late"] for p in pairs)):
+        result = "inconclusive"
     return dict(name=f"{clock} {mode}", clock=clock, mode=mode, classification=result,
                 median_delta_ns=median(p["delta_ns"] for p in pairs),
                 baseline_median_ns=median(p["baseline_ns"] for p in pairs),
@@ -127,8 +138,8 @@ def markdown(report):
     m, policy, counts = report["measurements"], report["policy"], report["counts"]
     rounds, host = report["rounds"], report["host"]
     lines = [
-        f"Across {rounds} paired rounds, stock missed **{m['baseline_failed']}/{m['total']}** deadlines "
-        f"and custom missed **{m['custom_failed']}/{m['total']}**. "
+        f"Across {rounds} paired rounds, the baseline guest reported **{m['baseline_failed']}/{m['total']}** "
+        f"missed deadlines and the candidate guest reported **{m['custom_failed']}/{m['total']}**. "
         f"{m['newly_late']} newly late, {m['recovered']} recovered.", "",
         f"Of {len(report['cases'])} clock and mode combinations, {counts['regression']} regressed, "
         f"{counts['improvement']} improved, {counts['unchanged']} stayed the same and "
@@ -136,22 +147,25 @@ def markdown(report):
         f"Host {host['kind']} ({host['release']}), {report['setting']} guest ticks. "
         f"{m['eligible']}/{m['total']} paired waits met the evidence requirements.", "",
         "## Per-clock results", "",
-        "Medians include every round. The delta is the median of paired custom minus stock times. "
-        "Positive values mean the custom kernel woke later.", "",
-        "| Clock and mode | Stock ms | Custom ms | Delta ms | Eligible rounds | Finding |",
-        "| --- | ---: | ---: | ---: | ---: | --- |",
+        "Medians include every round. The delta is the median of the differences within each pair "
+        "(candidate minus baseline). Positive values mean the candidate guest reported more delay.", "",
+        "| Clock and mode | Baseline ms | Candidate ms | Delta ms | Eligible rounds | Slowdown votes | Finding |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
     for case in report["cases"]:
         lines.append(f"| {case['name']} | {case['baseline_median_ns']/1e6:.3f} | "
                      f"{case['custom_median_ns']/1e6:.3f} | {case['median_delta_ns']/1e6:+.3f} | "
-                     f"{sum(case['votes'].values())}/{rounds} | {case['classification']} |")
+                     f"{sum(case['votes'].values())}/{rounds} | {case['votes'].get('regression', 0)} | "
+                     f"{case['classification']} |")
     lines.extend(["", "## How to interpret the result", "",
                   f"A newly missed 40 ms limit or at least {policy['delta_ms']} ms extra delay counts as a "
                   "slowdown. The reverse counts as an improvement. Only overlapping waits with supporting "
-                  "host RAW measurements count toward the decision. The adjusted clock rates must be within "
+                  "host RAW bounds from both inner and outer markers can vote. The adjusted clock rates must be within "
                   f"{policy['max_rate_error_ms_per_raw_s']:g} ms per RAW second of 1,000 and each other.", "",
                   f"At least {MIN_ROUNDS} rounds are required. At least two thirds of all rounds must agree "
-                  "for each clock and mode. This screen identifies repeatable changes under these conditions. "
+                  "for each clock and mode. An isolated eligible slowdown or any newly missed deadline, even "
+                  "in an excluded pair, prevents a clean result for that case. "
+                  "This screen identifies repeatable changes under these conditions. "
                   "It cannot establish which kernel change caused them."])
     if host.get("wsl_parent"):
         lines.extend(["", "The Linux host ran inside WSL. The outer host can affect these measurements."])
@@ -163,7 +177,7 @@ def markdown(report):
             f"{key.replace('_', ' ')} ({value})" for key, value in sorted(reasons.items())) + "."])
     if m["newly_late"] or m["recovered"]:
         lines.extend(["", "## Changes at the 40 ms limit", "",
-                      "| Round | Clock and mode | Stock ms | Custom ms | Host rate, stock / custom | Exclusions |",
+                      "| Round | Clock and mode | Baseline ms | Candidate ms | Host rate, baseline / candidate | Exclusions |",
                       "| ---: | --- | ---: | ---: | ---: | --- |"])
         for case in report["cases"]:
             for p in case["pairs"]:

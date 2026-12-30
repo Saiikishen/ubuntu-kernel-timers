@@ -24,7 +24,8 @@ class SuiteRegression(unittest.TestCase):
 
     def test_shared_failures_and_newly_late_cases(self):
         report = suite_regression.evaluate(PAIR)
-        self.assertEqual(report["status"], "NO_REGRESSION")
+        self.assertEqual(report["status"], "INCONCLUSIVE")
+        self.assertEqual(report["program_status"], "NO_REGRESSION")
         self.assertEqual(report["counts"]["unchanged"], 9)
         self.assertEqual([r["name"] for r in report["cases"] if r["custom"] == "FAIL"],
                          ["nsleep-lat", "set-timer-lat"])
@@ -38,6 +39,19 @@ class SuiteRegression(unittest.TestCase):
         self.assertIn("CLOCK_REALTIME ABSTIME", suite_regression.markdown(report))
         self.assertEqual(compare(PAIR / "baseline", PAIR / "custom"),
                          (PAIR / "comparison.md").read_text(encoding="utf-8").strip())
+
+    def test_recovered_case_does_not_cancel_a_miss_on_another_clock(self):
+        root = self.copy_pair()
+        tap = (root / "baseline/timers.tap").read_text()
+        # Preserve a single miss per kernel but move it to another case.
+        other = tap.replace("16850002 ns : [OK]", "40000000 ns : [FAILED]")
+        (root / "custom/timers.tap").write_text(other.replace("40471372 ns : [FAILED]", "39999999 ns : [OK]"))
+        report = suite_regression.evaluate(root)
+        self.assertEqual(report["status"], "INCONCLUSIVE")
+        self.assertEqual(len(report["one_shot"]["newly_late"]), 1)
+        self.assertEqual(len(report["one_shot"]["recovered"]), 1)
+        (root / "custom/timers.tap").write_text(tap)
+        self.assertEqual(suite_regression.evaluate(root)["status"], "NO_REGRESSION")
 
     def test_new_failures_and_timeouts_take_precedence_over_lost_coverage(self):
         root = self.copy_pair()

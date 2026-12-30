@@ -42,7 +42,7 @@ def table():
     output.append(line("Failed at ≥40 ms", [f'<strong>{m["failed"]} / 12</strong>' for m in columns]))
     output.append(line("Median delay (ms)", [f'{m["median_ns"]/1e6:.3f}' for m in columns]))
     output.append(line("Worst delay (ms)", [f'{m["maximum_ns"]/1e6:.3f}' for m in columns]))
-    output.append(line("RAW agrees", [f'{m["marker_agreement"]} / 12' for m in columns]))
+    output.append(line("RAW confirms pass", [f'{m["marker_agreement"]} / 12' for m in columns]))
     output.append(line("Host ms / RAW s", [f'{m["median_host_rate"]:.3f}' for m in columns]))
     return ''.join(output)+"</tbody></table></div>"
 
@@ -58,11 +58,11 @@ def timeline():
         mode = "abs" if row["mode"]=="ABSTIME" else "rel"
         result.append(f'<tr><th scope=row>{escape(label)} · {mode}</th>')
         for case in readings:
-            bounds = [case[key]/1e6 for key in ("observed_ns","raw_lower_ns","raw_upper_ns")]
-            title = ("Guest %.6f ms. Host RAW %.6f to %.6f ms. " % tuple(bounds)
+            bounds = [case[key]/1e6 for key in ("observed_ns","raw_upper_ns")]
+            title = ("Guest %.6f ms. Host RAW at most %.6f ms. " % tuple(bounds)
                      + f'Rate {case["host_mono_ms_per_raw_s"]:.3f} host ms per RAW second. ' + case["external"])
             result.append(f'<td class="bar" title="{escape(title)}">')
-            for kind,val in zip(("measured","lower","upper"),bounds):
+            for kind,val in zip(("measured","upper"),bounds):
                 tone = "miss" if val>=40 else "ok"
                 result.append(f'<span class="{kind} {tone}" style="--width:{100*val/scale:.3f}%">{val:.3f}</span>')
             result.append("</td>")
@@ -102,7 +102,7 @@ input {accent-color:#066557}
 .ok {--shade:#c6eee7}
 .miss {--shade:#ffd5bc;font-weight:700;color:#812704}
 tr:hover td {background-color:#f2f9fa}
-body[data-view=measured] span:not(.measured),body[data-view=lower] span:not(.lower),body[data-view=upper] span:not(.upper) {display:none}
+body[data-view=measured] span:not(.measured),body[data-view=upper] span:not(.upper) {display:none}
 .links {display:flex;flex-wrap:wrap;gap:1.6rem}
 @media print {main {padding:0} table {min-width:0;font-size:9pt} .bar {white-space:nowrap} label {display:none}}
 """
@@ -129,10 +129,10 @@ The three passes occurred at rates of about 1,000 or higher. That association is
 The three stock misses occurred with rates between 999.765 and 1,000.008 ms per RAW second.
 The earlier slowdown to roughly 917 ms per second did not recur on that host.</p>
 <h2>Inspect each wait</h2>
-<p>Orange cells reach the 40 ms failure threshold. The dashed line marks that limit.
-Switch between guest delays and the lower or upper bound from host-side markers. Hover for precise values.</p>
+<p>Orange cells reach the 40 ms threshold. The dashed line marks that limit.
+These archived markers enclose the guest clock reads. Their RAW upper bound can confirm a pass.
+It cannot confirm a failure because a vCPU may pause between a marker and the clock read. Hover for precise values.</p>
 <label><input type=radio name=metric value=measured checked> Guest delay</label>
-<label><input type=radio name=metric value=lower> RAW lower bound</label>
 <label><input type=radio name=metric value=upper> RAW upper bound</label>
 {timeline()}
 <p>Abs means an absolute deadline. Rel means a relative wait. The guest selftest determines pass or fail.
@@ -144,9 +144,11 @@ clock and mode windows overlapped in time, compared with five in the current WSL
 The custom configuration disables the I/O permission needed by this probe.</p>
 <div class=scroll tabindex=0><table><thead><tr><th>Host</th><th>Failed at 1 s</th><th>All failures</th><th>Worst mean</th><th>Host ms / RAW s</th></tr></thead>
 <tbody>{sleep_row("Archived WSL",old)}{sleep_row("Nested Ubuntu",sleep)}</tbody></table></div>
-<p><b>The nested sleep failure was sensitive to instrumentation.</b> The relative CLOCK_BOOTTIME_ALARM loop
+<p><b>The nested sleep assessment is INCONCLUSIVE.</b> The relative CLOCK_BOOTTIME_ALARM loop
 averaged 40.197 ms late. The ten individual calls averaged 34.084 ms late, and two exceeded 40 ms.
-The code bracketing marker writes measured 6.069 ms per call, including any scheduling delays during those writes.
+The guest brackets averaged 6.069 ms per call. Subtracting these intervals leaves 34.128 ms of excess.
+QEMU's two port logfile writes together averaged just 0.132 ms per call. VM exits, emulation and
+scheduling can also contribute to the guest brackets.
 An uninstrumented test would be needed to establish how much delay would remain.</p>
 <p>One additional sleep group passed in the guest and exceeded the limit on the RAW marker path.
 The <a href="ubuntu-sleep/01-nsleep-baseline/archive-recovery.txt">guest watchdog warning</a> arrived

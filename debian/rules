@@ -25,7 +25,7 @@ binary-indep: build-indep
 	install -d $(data) $(pkg)/DEBIAN $(doc) $(pkg)/usr/share/man/man1
 	install -D -m 0755 debian/launcher $(pkg)/usr/bin/timerlab
 	install -m 0644 timerlab.py $(data)/
-	cp -R lab trace scripts guest results $(data)/
+	cp -R lab trace scripts guest results experiments $(data)/
 	find $(data) -type d -exec chmod 0755 {} +
 	find $(data) -type f -exec chmod 0644 {} +
 	chmod 0755 $(data)/guest/init

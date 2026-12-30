@@ -19,7 +19,7 @@ echo "Copying tracked inputs into an isolated build tree..."
 # Data is always the published Git snapshot. Read the working copies of
 # tracked code and documentation so changes can be tested before committing.
 git archive --format=tar HEAD -- results | tar -xf - -C "$src"
-git ls-files -z -- timerlab.py lab scripts trace guest tests '*.md' ':!results/**' ':!debian/**' ':!PACKAGING.md' ':!scripts/build-deb.sh' |
+git ls-files -z -- timerlab.py lab scripts trace guest tests experiments/clock-review '*.md' ':!results/**' ':!debian/**' ':!PACKAGING.md' ':!scripts/build-deb.sh' |
     tar -cf - --no-recursion --null -T - | tar -xf - -C "$src"
 install -m 0644 PACKAGING.md "$src/"
 mkdir -p "$src/debian/source"

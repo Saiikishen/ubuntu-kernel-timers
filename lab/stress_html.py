@@ -37,11 +37,17 @@ def _detail(comparison):
             reasons.append("Clock rate")
         if not p["raw_ok"]:
             reasons.append("RAW verdict")
+        lo, hi = p["raw_delta_low_ns"], p["raw_delta_high_ns"]
+        if lo is None or hi is None:
+            reasons.append("No inner bounds")
+            bounds = "Unavailable"
+        else:
+            bounds = f"{lo/MS:+.3f} to {hi/MS:+.3f}"
         reason = ", ".join(reasons) or "Eligible"
         rows.append(f'<tr><td>{p["round"]}</td><td>{escape(p["clock"])}</td>'
                     f'<td>{escape(p["mode"])}</td><td>{p["idle_ns"]/MS:.3f}</td>'
                     f'<td>{p["loaded_ns"]/MS:.3f}</td><td>{p["delta_ns"]/MS:+.3f}</td>'
-                    f'<td>{p["raw_delta_low_ns"]/MS:+.3f} to {p["raw_delta_high_ns"]/MS:+.3f}</td>'
+                    f'<td>{bounds}</td>'
                     f'<td>{reason}</td></tr>')
     return (f'<details><summary>{label} <span>{len(rows)} pairs</span></summary>'
             '<div class="scroll"><table><thead><tr><th>Round</th><th>Clock</th><th>Mode</th>'
@@ -84,17 +90,19 @@ def render(report):
 <p>Time in milliseconds. The scale adjusts to each statistic. P95 uses nearest rank.
 File I/O uses RAM-backed guest files.</p></section>
 <h2>Changes from idle</h2>
-<p>Each change is the median of loaded minus idle delays, matched by kernel, round, clock and mode.
-A positive value means a later wakeup.</p>
+<p>Each change is the median of loaded minus idle guest delays, matched by kernel, round, clock and mode.
+A positive value means the guest measured a longer wait.</p>
 <div class="scroll"><table><thead><tr><th>Kernel</th><th>Load</th><th>Misses</th><th>Change, ms</th>
 <th>Eligible</th><th>Eligible change, ms</th><th>Local IRQs</th><th>CPU s/s</th></tr></thead>
 <tbody>{''.join(table)}</tbody></table></div>
-<p>Eligible pairs agree with the host on both deadline verdicts. Host clock rates must be within 5 ms
+<p>Eligible pairs need two-sided RAW bounds and agreement with the host on both deadline verdicts.
+Host clock rates must be within 5 ms
 per raw second of 1,000 and each other. The last columns show median local timer interrupts per boot
 and worker CPU seconds per elapsed second. A value near 2 means both vCPUs stayed busy.</p>
 <h2>Inspect the paired waits</h2>
-<p>All times are in ms. Host RAW bounds include marker overhead. It can exceed the measured change
-even when the 40 ms verdict agrees. These comparisons describe separate guest boots.</p>
+<p>All times are in ms. Legacy outer markers can support passes but leave the host change unavailable.
+Even with inner markers, RAW bounds spanning zero cannot resolve the direction of change.
+These comparisons describe separate guest boots.</p>
 {details}</main></html>"""
 
 

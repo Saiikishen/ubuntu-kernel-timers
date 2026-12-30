@@ -45,7 +45,12 @@ jobs:
       - name: Run regression tests
         run: python -B -m unittest discover -s tests -v
       - name: Replay archived traces and check paired program outcomes
-        run: python -B timerlab.py replay --full --fail-on-regression
+        shell: bash
+        run: |
+          rc=0
+          python -B timerlab.py replay --full --fail-on-regression --output runs/ci-replay || rc=$?
+          test "$rc" = 3
+          python -B -c "import json; assert json.load(open('runs/ci-replay/report.json'))['regression']['status'] == 'INCONCLUSIVE'"
       - name: Check for changes to the checkout
         shell: bash
         run: |

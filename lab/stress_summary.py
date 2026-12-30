@@ -38,12 +38,15 @@ def _match(idle, loaded):
         rates = (1000, reference["host_mono_ms_per_raw_s"], row["host_mono_ms_per_raw_s"])
         rate_ok = max(rates) - min(rates) <= RATE_TOLERANCE
         raw_ok = reference["external"] == row["external"] == "corroborated"
+        # Two upper bounds may confirm two passes, but subtracting them
+        # establishes neither the sign nor the size of the change.
+        bounded = row["raw_lower_ns"] is not None and reference["raw_lower_ns"] is not None
         pairs.append(dict(round=number, clock=clock, mode=mode, delta_ns=after - before,
                           idle_ns=before, loaded_ns=after,
-                          raw_delta_low_ns=row["raw_lower_ns"] - reference["raw_upper_ns"],
-                          raw_delta_high_ns=row["raw_upper_ns"] - reference["raw_lower_ns"],
+                          raw_delta_low_ns=row["raw_lower_ns"] - reference["raw_upper_ns"] if bounded else None,
+                          raw_delta_high_ns=row["raw_upper_ns"] - reference["raw_lower_ns"] if bounded else None,
                           newly_late=before < BOUND_NS <= after, recovered=after < BOUND_NS <= before,
-                          rate_ok=rate_ok, raw_ok=raw_ok, eligible=rate_ok and raw_ok))
+                          rate_ok=rate_ok, raw_ok=raw_ok, eligible=bounded and rate_ok and raw_ok))
     return pairs
 
 
@@ -66,11 +69,12 @@ def summarize(plan, trials):
                 comparisons.append(dict(profile=profile, variant=variant, pairs=pairs))
             eligible = [p["delta_ns"] for p in pairs if p["eligible"]]
             rows = waits.values()
+            lower = [r["raw_lower_ns"] for r in rows]
             summary.append(dict(
                 variant=variant, profile=profile, kernel=boots[0]["measurement"]["kernel"],
                 **_delays(rows),
                 median_local_interrupts=median(t["local_interrupts"] for t in boots),
-                median_raw_lower_ns=median(r["raw_lower_ns"] for r in rows),
+                median_raw_lower_ns=median(lower) if None not in lower else None,
                 median_raw_upper_ns=median(r["raw_upper_ns"] for r in rows),
                 marker_agreement=sum(r["external"] == "corroborated" for r in rows),
                 median_host_rate=median(r["host_mono_ms_per_raw_s"] for r in rows),
@@ -112,16 +116,20 @@ def markdown(report):
                   "| Kernel | Load | Misses | Median ms | P95 ms | Worst ms | RAW median bounds ms | RAW agrees | Host rate |",
                   "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"])
     for s in summary:
+        lower, upper = s["median_raw_lower_ns"], s["median_raw_upper_ns"]
+        bounds = (f"Upper only {upper/MS:.3f}" if lower is None else
+                  f"{lower/MS:.3f} to {upper/MS:.3f}")
         lines.append(f"| {LABEL[s['variant']]} | {LABEL[s['profile']]} | {s['failed']}/{s['count']} | "
                      f"{s['median_ns']/MS:.3f} | {s['p95_ns']/MS:.3f} | {s['maximum_ns']/MS:.3f} | "
-                     f"{s['median_raw_lower_ns']/MS:.3f} to {s['median_raw_upper_ns']/MS:.3f} | "
+                     f"{bounds} | "
                      f"{s['marker_agreement']}/{s['count']} | {s['median_host_rate']:.3f} |")
-    lines.extend(["", "The table pools all rounds. P95 uses nearest rank. RAW median bounds measure the longer "
-                  "interval between markers, including their overhead. RAW agreement counts guest verdicts "
-                  "confirmed by the host marker bounds. Host rate is median MONOTONIC milliseconds per RAW second.",
+    lines.extend(["", "The table pools all rounds. P95 uses nearest rank. Host RAW bounds use outer markers "
+                  "for the upper bound and inner markers for the lower bound. Legacy recordings have only "
+                  "an upper bound, which can support a pass but cannot establish a miss. RAW agreement counts "
+                  "corroborated deadlines. Host rate is median MONOTONIC milliseconds per RAW second.",
                   "", "## Matched change from idle", "",
-                  "Each difference is the loaded delay minus the idle delay for the same kernel, round, clock "
-                  "and mode. Positive values mean a later wakeup. The table takes the median of those differences.",
+                  "Each difference is the loaded guest delay minus the idle guest delay for the same kernel, "
+                  "round, clock and mode. The table takes the median of those guest differences.",
                   "", "| Kernel | Load | Median change ms | New misses | Recovered | Eligible pairs | Eligible median change ms |",
                   "| --- | --- | ---: | ---: | ---: | ---: | ---: |"])
     for s in summary:
@@ -130,11 +138,12 @@ def markdown(report):
             filtered = "—" if delta is None else f"{delta/MS:+.3f}"
             lines.append(f"| {LABEL[s['variant']]} | {LABEL[s['profile']]} | {s['median_delta_ns']/MS:+.3f} | "
                          f"{s['newly_late']} | {s['recovered']} | {s['eligible']}/{s['count']} | {filtered} |")
-    lines.extend(["", f"Eligible pairs have RAW agreement on both deadline verdicts and host rates within {RATE_TOLERANCE} ms "
+    lines.extend(["", "Eligible pairs require two-sided RAW bounds for both waits, agreement on both deadline "
+                  f"verdicts and host rates within {RATE_TOLERANCE} ms "
                   "per RAW second of 1,000 and each other. Idle and loaded waits ran in different boots. "
                   "Clock adjustments, scheduling and changes in guest idle time can affect the differences. "
-                  "The JSON includes host marker bounds on each change. Marker overhead can exceed small "
-                  "differences in guest delay, even when both intervals pass the 40 ms check.",
+                  "A dash means no eligible pairs. Host change bounds in JSON are null without inner markers. "
+                  "Even with both bounds, a range spanning zero cannot establish the direction of change.",
                   "", "## Individual boots", "",
                   "| Round | Kernel | Load | Misses | Median ms | Worst ms | Local interrupts | Load duration | CPU s/s | Work by both workers |",
                   "| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"])

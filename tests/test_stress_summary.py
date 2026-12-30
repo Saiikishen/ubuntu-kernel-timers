@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from lab import stress_summary as stress
+from lab import stress_html, stress_summary as stress
 
 
 MS = 1_000_000
@@ -27,6 +27,26 @@ def trial(profile, delays, variant="baseline", number=1):
 
 
 class StressSummary(unittest.TestCase):
+    def test_missing_inner_markers_preserve_guest_changes_only(self):
+        for old in ("idle", "cpu", "both"):
+            with self.subTest(legacy=old):
+                idle, cpu = trial("idle", [1, 2]), trial("cpu", [3, 4])
+                for boot in (idle, cpu):
+                    if old in ("both", boot["profile"]):
+                        boot["measurement"]["rows"][0]["raw_lower_ns"] = None
+                report = stress.summarize(plan(), [idle, cpu])
+                first, second = report["comparisons"][0]["pairs"]
+                self.assertTrue(first["rate_ok"] and first["raw_ok"])
+                self.assertFalse(first["eligible"])
+                self.assertIsNone(first["raw_delta_low_ns"])
+                self.assertIsNone(first["raw_delta_high_ns"])
+                self.assertEqual(first["delta_ns"], 2*MS)
+                self.assertTrue(second["eligible"])
+                self.assertEqual(second["raw_delta_low_ns"], 2*MS - 100)
+                self.assertEqual(report["summary"][1]["eligible"], 1)
+                self.assertIn("Upper only", stress.markdown(report))
+                self.assertEqual(stress_html.render(report).count("<td>Unavailable</td>"), 1)
+
     def test_signed_change_uses_matching_case_not_difference_of_medians(self):
         idle = trial("idle", [1, 20, 40, 100])
         cpu = trial("cpu", [12, 11, 39, 40])

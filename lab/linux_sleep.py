@@ -6,6 +6,7 @@ from statistics import median
 
 from . import BOUND_NS, ROOT, rows
 from .linux_trace import check_clocks, load
+from .sleep_diagnosis import marker_bounds
 
 SECOND = 1_000_000_000
 
@@ -24,15 +25,14 @@ def _check_tap(trial, verdicts):
 
 def _detail(group):
     # Unlike set-timer-lat, nsleep-lat accepts a mean of exactly 40 ms.
-    low = group["raw_marker_mean_excess_low_ns"]
-    high = group["raw_marker_mean_excess_high_ns"]
+    low, high = marker_bounds(group)
     failed = group["verdict"] == "FAIL"
-    if low <= BOUND_NS < high:
-        external = "uncertain"
-    elif (low > BOUND_NS) == failed:
-        external = "corroborated"
+    if low is not None and low > BOUND_NS:
+        external = "corroborated" if failed else "conflict"
+    elif high is not None and high <= BOUND_NS:
+        external = "conflict" if failed else "corroborated"
     else:
-        external = "conflict"
+        external = "uncertain"
     length = group["length_ns"]
     raw = length + group["raw_marker_mean_excess_ns"]
     mono = length + group["mono_marker_mean_excess_est_ns"]
@@ -40,6 +40,7 @@ def _detail(group):
         raise ValueError("nonpositive host marker interval")
     return dict(clock=group["clock"], mode=group["mode"], length_ns=length,
                 observed_ns=group["upstream_mean_late_ns"], verdict=group["verdict"],
+                assessment=group["verdict"],
                 raw_lower_ns=low, raw_upper_ns=high, raw_est_ns=raw - length, external=external,
                 host_mono_ms_per_raw_s=round(1000 * mono / raw, 6))
 
@@ -98,10 +99,19 @@ def analyze(trial: Path, *, table_dir: Path | None = None) -> dict:
             if g["mode"] == "relative":
                 # Both marker brackets are inside the relative loop's timed
                 # region. Absolute groups time the inner intervals instead.
-                cost = sum(s["guest_s_marker_cost_ns"] + s["guest_e_marker_cost_ns"] for s in window) // len(window)
+                # The guest brackets also contain VM exits and possible
+                # descheduling. QEMU timestamps only its port logfile write.
+                cost = sum(s["guest_s_marker_cost_ns"] + s["guest_e_marker_cost_ns"]
+                           for s in window) // len(window)
+                writes = sum(s[f"host_{m}_after_ns"] - s[f"host_{m}_before_ns"]
+                             for s in window for m in ("s", "e")) // len(window)
                 detail.update(marker_mean_ns=cost, loop_minus_inner_ns=g["original_minus_inner_mean_ns"],
-                              marker_sensitive=(detail["inner_mean_ns"] <= BOUND_NS and
+                              qemu_writes_mean_ns=writes,
+                              loop_minus_markers_ns=detail["observed_ns"] - cost,
+                              marker_sensitive=(detail["inner_mean_ns"] <= BOUND_NS or
                                                 detail["observed_ns"] - cost <= BOUND_NS))
+                if detail["marker_sensitive"]:
+                    detail.update(assessment="INCONCLUSIVE", external="uncertain")
         details.append(detail)
     failed = [g for g in details if g["verdict"] == "FAIL"]
     if table_dir is not None:
@@ -109,7 +119,10 @@ def analyze(trial: Path, *, table_dir: Path | None = None) -> dict:
             raise ValueError("the published results are read-only inputs")
         reader["write_tsv"](table_dir / "nsleep-clock-samples.tsv", samples)
         reader["write_tsv"](table_dir / "nsleep-clock-groups.tsv", groups)
-    return dict(status="FAIL" if failed else "PASS", kernel=kernel, boot_id=boot_id,
+    uncertain = sum(g["assessment"] == "INCONCLUSIVE" for g in failed)
+    status = "FAIL" if len(failed) > uncertain else "INCONCLUSIVE" if uncertain else "PASS"
+    return dict(status=status, probe_status="FAIL" if failed else "PASS",
+                inconclusive_groups=uncertain, kernel=kernel, boot_id=boot_id,
                 probe=probe[0], setting="periodic" if tick else "default",
                 clocksource=clocksource, clock_verdicts=verdicts, groups=len(groups),
                 failed_groups=len(failed), externally_corroborated=sum(

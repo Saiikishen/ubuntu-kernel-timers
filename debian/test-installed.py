@@ -39,21 +39,27 @@ def main():
         require(report["status"] == "FAIL" and report["failed_clocks"] == 7 and
                 sum(t["timers"] for t in report["trials"]) == 190, "Unexpected archived verdicts")
         print("PASS default replay, 190 timers and 7 expected archived clock failures", flush=True)
-        run("replay", "--full", "--fail-on-regression", "--output", "full replay")
+        run("replay", "--full", "--fail-on-regression", "--output", "full replay", code=3)
         full = json.loads(run("report", "full replay", "--json"))
-        require(full["regression"]["status"] == "NO_REGRESSION", "Unexpected full replay")
+        require(full["regression"]["status"] == "INCONCLUSIVE", "Unexpected full replay")
         shots = json.loads(run("report", "full replay/oneshot", "--json"))
         require(shots["paired"]["cases"] == 168 and (work / "full replay/oneshot/report.html").is_file(),
                 "Incomplete one-shot replay")
         print("PASS full replay and 168 one-shot cases", flush=True)
-        run("regress", "--fail-on-regression", "--output", "comparison")
+        run("regress", "--fail-on-regression", "--output", "comparison", code=3)
         result = json.loads(run("report", "comparison", "--json"))
-        require(result["status"] == "NO_REGRESSION" and result["counts"]["unchanged"] == 9,
+        require(result["status"] == "INCONCLUSIVE" and result["counts"]["unchanged"] == 9,
                 "Unexpected suite comparison")
         run("regress", "--output", "comparison", code=2)
         run("regress", "--output", ASSETS / "results/forbidden", code=2)
         run("regress", "--output", ASSETS / "forbidden", code=2)
         print("PASS 9 unchanged selftests, existing and packaged outputs rejected", flush=True)
+        run("regress", ASSETS / "results/clock-review/delay", "--fail-on-regression",
+            "--output", "delay", code=1)
+        injected = json.loads(run("report", "delay", "--json"))
+        require(injected["status"] == "REGRESSION" and injected["counts"]["regression"] == 7
+                and injected["measurements"]["custom_failed"] == 36, "Expected injected 60 ms regression")
+        print("PASS recorded kernel delay regression", flush=True)
         run("analyze", ASSETS / "results/stress", "--output", "stress")
         report = json.loads(run("report", "stress", "--json"))
         require(len(report["trials"]) == 32 and sum(s["count"] for s in report["summary"]) == 384,

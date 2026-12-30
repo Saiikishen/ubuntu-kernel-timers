@@ -6,7 +6,7 @@ This is a WSL control. It cannot establish behaviour outside WSL.
 
 ## Observed delays
 
-| Run | Failed | Failures also late on RAW | RAW agrees | Max excess | MONO ms per RAW s | Tick (us) |
+| Run | Probe failures | RAW corroborates failure | RAW agrees | Max excess | MONO ms per RAW s | Tick (us) |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [01-oneshot-baseline](01-oneshot-baseline/timers.tap) | 0/12 | 0 | 12/12 | 0.253 ms | 990.495 | 9167, 9277, 9743, 9770, 9781, 9820, 9900, 9992, 10000 |
 | [01-oneshot-custom](01-oneshot-custom/timers.tap) | 0/12 | 0 | 12/12 | 0.421 ms | 986.494 | 9277, 9417, 9743, 9770, 9781, 9820, 9900, 9992, 10000 |
@@ -15,13 +15,13 @@ This is a WSL control. It cannot establish behaviour outside WSL.
 | [03-oneshot-baseline](03-oneshot-baseline/timers.tap) | 0/12 | 0 | 12/12 | 0.387 ms | 977.040 | 9422, 9428, 9481, 9512, 9581, 9763, 9768, 9786, 9801, 10000 |
 | [03-oneshot-custom](03-oneshot-custom/timers.tap) | 0/12 | 0 | 12/12 | 0.321 ms | 977.374 | 9422, 9428, 9481, 9512, 9581, 9763, 9768, 9786, 9801, 10000 |
 
-In round 01, 12/12 matched one-shot clock and mode intervals overlapped in host RAW time. Concurrent starts do not guarantee simultaneous measurements.
+In round 01, 12/12 matched one-shot outer marker windows overlapped in host RAW time. Overlap of these windows does not establish simultaneous guest waits.
 
-In round 02, 12/12 matched one-shot clock and mode intervals overlapped in host RAW time. Concurrent starts do not guarantee simultaneous measurements.
+In round 02, 12/12 matched one-shot outer marker windows overlapped in host RAW time. Overlap of these windows does not establish simultaneous guest waits.
 
-In round 03, 12/12 matched one-shot clock and mode intervals overlapped in host RAW time. Concurrent starts do not guarantee simultaneous measurements.
+In round 03, 12/12 matched one-shot outer marker windows overlapped in host RAW time. Overlap of these windows does not establish simultaneous guest waits.
 
-Each one-shot case fails at 40 ms or more. Each nsleep group averages ten sleeps and fails above 40 ms. RAW confirmation counts failures whose entire host marker interval meets the corresponding failure criterion. The rate is the median for one-second measurements.
+Each one-shot case fails at 40 ms or more. Each nsleep group averages ten sleeps and fails above 40 ms. Probe counts preserve the guest verdicts. Outer markers can establish a pass and inner markers can establish a failure. For nsleep, the relative loop has inner markers and absolute calls have outer markers. The rate is the median for one-second measurements.
 
 ## Comparison with recorded WSL runs
 

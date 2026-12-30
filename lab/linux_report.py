@@ -1,10 +1,11 @@
 """Verify Linux boot provenance and compare like workloads against recorded WSL controls."""
 import json
 import re
+import shlex
 import shutil
 
 from . import BOUND_NS, ROOT, VERSION, linux_shot, linux_sleep
-from .linux_host import variants_for
+from .linux_host import cpu_list, launch_order, validate_cpu_sets, variants_for
 
 PLAN = "linux-host.json"
 DONE = "capture-complete.txt"
@@ -22,10 +23,16 @@ def read_plan(source, filename):
             or p.get("variants") not in (["baseline"], ["baseline", "custom"])
             or p.get("setting") not in ("default", "periodic")
             or type(p.get("repeats")) is not int or not 1 <= p["repeats"] <= 99
-            or (p["workloads"] == ["nsleep"] and p["variants"] != ["baseline"])
+            or type(p.get("shots_only", False)) is not bool
+            or (p.get("shots_only") and (filename != PLAN or p["workloads"] != ["oneshot"]))
+            or type(p.get("pair_nsleep", False)) is not bool
+            or (p.get("pair_nsleep") and ("nsleep" not in p["workloads"] or p["variants"] != ["baseline", "custom"]))
+            or (p["workloads"] == ["nsleep"] and p["variants"] != ["baseline"] and not p.get("pair_nsleep"))
             or not isinstance(p.get("host"), dict) or p["host"].get("kind") not in KINDS
             or not isinstance(p.get("machine"), str)):
         raise ValueError("Invalid Linux capture plan")
+    if "cpu_sets" in p:
+        validate_cpu_sets(p["cpu_sets"], len(p["variants"]))
     host = p["host"]
     if (not all(isinstance(host.get(k), str) and host[k].strip() for k in ("boot_id", "release", "clocksource"))
             or not (source / DONE).is_file() or _text(source, DONE) != host["boot_id"]):
@@ -43,6 +50,15 @@ def check_folders(source, plan):
              and re.fullmatch(r"\d+-(oneshot|nsleep)-(baseline|custom)", d.name)}
     if found != {folder for folder, _, _ in _trials(plan)}:
         raise ValueError("Guest folders do not match the Linux capture plan")
+    for folder, name, variant in _trials(plan):
+        mask = source / folder / "cpu-set.txt"
+        if "cpu_sets" in plan:
+            order = launch_order(plan, name, int(folder[:2]))
+            expected = cpu_list(plan["cpu_sets"][order.index(variant)])
+            if not mask.is_file() or _text(mask.parent, mask.name) != expected:
+                raise ValueError(f"Missing or mismatched CPU set in {folder}")
+        elif mask.exists():
+            raise ValueError(f"Unexpected CPU set in {folder}")
 
 
 def _plan(source):
@@ -129,7 +145,7 @@ def _comparison(reference, name, inputs, result):
 
 
 def _overlap(trials):
-    """A paired launch does not imply simultaneous one-second waits."""
+    """Count overlap of outer marker windows, not guaranteed simultaneous waits."""
     pairs = {}
     for t in trials:
         if t["workload"] == "oneshot":
@@ -163,13 +179,21 @@ def read_capture(out, *, write_tables=False):
             raise ValueError(f"Missing, duplicate or mismatched boot in {folder}")
         seen.add(boot)
         inputs = _inputs(trial, name)
+        cmdline = _text(trial, "kernel-cmdline.txt")
+        flags = [arg for arg in cmdline.split() if arg.startswith("lab.shots=")]
+        if flags != (["lab.shots=only"] if plan.get("shots_only") else []):
+            raise ValueError(f"One-shot workload does not match the Linux capture plan in {folder}")
         if name == "oneshot":
             if inputs["variant"] != variant or not inputs["settings"].startswith(f" -machine {machine} -accel kvm "):
                 raise ValueError(f"Unexpected one-shot VM settings in {folder}")
+            # oneshot-vm.sh records the complete -append argument via Bash printf %q.
+            settings = shlex.split(inputs["settings"])
+            if settings.count("-append") != 1 or settings[-2:] != ["-append", cmdline]:
+                raise ValueError(f"One-shot command line does not match the host manifest in {folder}")
             result = linux_shot.analyze(trial)
         else:
             if (inputs["workload"] != "nsleep-lite" or inputs["variant"] != variant
-                    or inputs["cmdline"] != _text(trial, "kernel-cmdline.txt")
+                    or inputs["cmdline"] != cmdline
                     or not inputs["settings"].startswith(f"{machine},kvm,")):
                 raise ValueError(f"Unexpected sleep VM settings in {folder}")
             result = linux_sleep.analyze(trial, table_dir=trial if write_tables else None)
@@ -178,7 +202,7 @@ def read_capture(out, *, write_tables=False):
         for key, value in (("qemu", inputs["qemu_sha256"]), ("shim", inputs["shim_sha256"]),
                            ("kernel-" + variant, inputs["kernel_sha256"]),
                            ("image-" + name, inputs["image_sha256"]), ("probe-" + name, result["probe"]),
-                           ("settings-" + name, inputs["settings"]), ("cmdline-" + name, _text(trial, "kernel-cmdline.txt"))):
+                           ("settings-" + name, inputs["settings"]), ("cmdline-" + name, cmdline)):
             if common.setdefault(key, value) != value:
                 raise ValueError(f"Inconsistent {key} across Linux captures")
         key = name, variant
@@ -191,7 +215,9 @@ def read_capture(out, *, write_tables=False):
             trials[-1]["archive_recovery"] = f"{folder}/archive-recovery.txt"
     if common["kernel-baseline"] == common.get("kernel-custom"):
         raise ValueError("The comparison must use different kernel images")
-    status = "FAIL" if any(t["summary"]["failed"] for t in trials) else "PASS"
+    states = {t["measurement"]["status"] if t["workload"] == "nsleep" else
+              "FAIL" if t["summary"]["failed"] else "PASS" for t in trials}
+    status = "FAIL" if "FAIL" in states else "INCONCLUSIVE" if "INCONCLUSIVE" in states else "PASS"
     return dict(version=VERSION, mode="linux", status=status, threshold_ns=BOUND_NS, plan=plan, trials=trials,
                 one_shot_pairs=_overlap(trials))
 
@@ -205,6 +231,15 @@ def analyze(out):
 
 def _rate(summary):
     return f"{summary['rate']:.3f}" if summary["rate"] is not None else "Unavailable"
+
+
+def _bounds(case):
+    low, high = case["raw_lower_ns"], case["raw_upper_ns"]
+    if low is None:
+        return f"≤ {high/1e6:.6f}"
+    if high is None:
+        return f"≥ {low/1e6:.6f}"
+    return f"{low/1e6:.6f} to {high/1e6:.6f}"
 
 
 def markdown(report):
@@ -224,8 +259,18 @@ def markdown(report):
         lines.append("The Linux host is virtualized. Outer scheduling can affect the measured intervals.")
     else:
         lines.append("No virtualization was detected on the Linux host. This check cannot verify physical hardware.")
+    if plan.get("shots_only"):
+        lines.extend(["", "**One-shot only.** The guest skipped periodic set-timer-lat cases. "
+                      "The idle tick setting is independent of this selection."])
+    if "cpu_sets" in plan:
+        masks = ":".join(cpu_list(ids) for ids in plan["cpu_sets"])
+        lines.extend(["", f"**CPU pinning.** The QEMU launchers requested `--pin-cpus {masks}` in launch order. "
+                      "Each mask covers the entire VM and leaves the host free to schedule other tasks there."])
+        if len(plan["cpu_sets"]) == 2:
+            lines.append("Paired guests use the first mask for baseline and the second for custom on odd rounds, "
+                         "then swap masks on even rounds. A solo guest always uses the first mask.")
     lines.extend(["", "## Observed delays", "",
-                  "| Run | Failed | Failures also late on RAW | RAW agrees | Max excess | MONO ms per RAW s | Tick (us) |",
+                  "| Run | Probe failures | RAW corroborates failure | RAW agrees | Max excess | MONO ms per RAW s | Tick (us) |",
                   "| --- | ---: | ---: | ---: | ---: | ---: | --- |"])
     for t in report["trials"]:
         s, folder = t["summary"], t["directory"]
@@ -241,23 +286,24 @@ def markdown(report):
         if t["workload"] == "nsleep":
             m = t["measurement"]
             lines.extend(["", f"{t['directory']} had {m['one_second_failed']}/{m['one_second_groups']} "
-                          "failed groups at one second. The table includes every measured duration."])
+                          "failed probe groups at one second. The table includes every measured duration. "
+                          f"Instrumentation could explain {m['inconclusive_groups']} of those threshold crossings."])
     for pair in report["one_shot_pairs"]:
         lines.extend(["", f"In round {pair['round']}, {pair['overlapping']}/{pair['total']} matched one-shot "
-                      "clock and mode intervals overlapped in host RAW time. Concurrent starts do not guarantee "
-                      "simultaneous measurements."])
+                      "outer marker windows overlapped in host RAW time. Overlap of these windows does not "
+                      "establish simultaneous guest waits."])
     lines.extend(["", "Each one-shot case fails at 40 ms or more. Each nsleep group averages ten sleeps "
-                  "and fails above 40 ms. RAW confirmation counts failures whose entire host marker interval "
-                  "meets the corresponding failure criterion. The rate is the median for one-second measurements."])
+                  "and fails above 40 ms. Probe counts preserve the guest verdicts. Outer markers can establish "
+                  "a pass and inner markers can establish a failure. For nsleep, the relative loop has inner "
+                  "markers and absolute calls have outer markers. The rate is the median for one-second measurements."])
     uncertain = sum(t["summary"]["count"] - t["summary"]["agreement"] for t in report["trials"])
     if uncertain:
         lines.extend(["", f"**Check marker overhead.** The host interval disagreed with or could not resolve "
                       f"{uncertain} guest {'verdict' if uncertain == 1 else 'verdicts'}. "
-                      "The markers cover more than the guest's timed region. "
-                      "The guest selftest determines the verdict."])
+                      "A single bound can leave the guest verdict unresolved."])
     if report["status"] == "FAIL" or uncertain:
         lines.extend(["", "## Failures and marker discrepancies", "",
-                      "| Run | Clock | Mode | Request (ns) | Guest (ms) | Verdict | RAW bounds (ms) | Host check | MONO ms per RAW s |",
+                      "| Run | Clock | Mode | Request (ns) | Guest (ms) | Probe | RAW bounds (ms) | Host check | MONO ms per RAW s |",
                       "| --- | --- | --- | ---: | ---: | --- | ---: | --- | ---: |"])
         for t in report["trials"]:
             key = "rows" if t["workload"] == "oneshot" else "details"
@@ -265,7 +311,7 @@ def markdown(report):
                 if case["verdict"] in ("FAIL", "FAILED") or case["external"] != "corroborated":
                     lines.append(f"| {t['directory']} | {case['clock']} | {case['mode']} | "
                                  f"{case.get('length_ns', 1_000_000_000)} | {case['observed_ns']/1e6:.6f} | "
-                                 f"{case['verdict']} | {case['raw_lower_ns']/1e6:.6f} to {case['raw_upper_ns']/1e6:.6f} | "
+                                 f"{case['verdict']} | {_bounds(case)} | "
                                  f"{case['external']} | {case['host_mono_ms_per_raw_s']:.3f} |")
     for t in report["trials"]:
         if t["workload"] == "nsleep" and t["summary"]["failed"]:
@@ -281,12 +327,14 @@ def markdown(report):
                                  f"{max(g['call_excess_ns'])/1e6:.3f} ms |")
             for g in t["measurement"]["details"]:
                 if g.get("marker_sensitive"):
-                    lines.extend(["", f"**Sensitive to marker overhead.** For {g['clock']} relative "
+                    lines.extend(["", f"**INCONCLUSIVE due to marker overhead.** For {g['clock']} relative "
                                   f"({g['length_ns']} ns), the loop exceeded the inner mean by "
                                   f"{g['loop_minus_inner_ns']/1e6:.3f} ms per call. The two marker brackets "
-                                  f"accounted for {g['marker_mean_ns']/1e6:.3f} ms per call, enough to cross "
-                                  "the limit. Those brackets include scheduling delays. An uninstrumented "
-                                  "run is needed to check the effect of removing them."])
+                                  f"averaged {g['marker_mean_ns']/1e6:.3f} ms per call. Subtracting them gives "
+                                  f"{g['loop_minus_markers_ns']/1e6:.3f} ms of excess. QEMU's two port logfile "
+                                  f"writes averaged {g['qemu_writes_mean_ns']/1e6:.3f} ms combined. Guest brackets "
+                                  "also span VM exits, emulation and scheduling. The capture cannot apportion "
+                                  "those costs or predict a run without markers."])
             lines.extend(["", f"[Individual sleeps]({t['directory']}/nsleep-clock-samples.tsv)"])
     lines.extend(["", "## Comparison with recorded WSL runs", "",
                   "| Run | WSL failures | WSL rate | Same failed cases | Different inputs |",

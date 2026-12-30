@@ -42,6 +42,9 @@ case $mode in
         ;;
     *) exit 2 ;;
 esac
+if [[ ${TIMERLAB_LINUX_CAPTURE:-0} == 1 && ${TIMERLAB_SHOTS_ONLY:-0} == 1 && $mode != stress ]]; then
+    cmdline+=" lab.shots=only"
+fi
 scratch=$(mktemp -d /tmp/timerlab-shot.XXXXXXXX)
 cleanup() {
     rm -f -- "$scratch"/{stamp.so,port.bin,raw.tsv,qemu.pid}
@@ -77,4 +80,4 @@ cp "$scratch/raw.tsv" "$out/qemu-raw.tsv"
 cp "$scratch/port.bin" "$out/port.bin"
 python3 -B scripts/read-serial.py "$out/serial.log" "$out"
 [[ $(<"$out/runner-exit.txt") == 0 && $(<"$out/clocksource.txt") == kvm-clock &&
-   $(<"$out/clocksource-after.txt") == kvm-clock && $(<"$out/port.bin") =~ ^P(SE){12}D$ ]]
+   $(<"$out/clocksource-after.txt") == kvm-clock && $(<"$out/port.bin") =~ ^P(SseE){12}D$ ]]

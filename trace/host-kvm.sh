@@ -113,6 +113,7 @@ echo 1 > "$tr/tracing_on"
 echo HOST_CAPTURE_BEGIN > "$tr/trace_marker"
 expected=PPPPPPPPPPPPPPPPABWWWWWPPPPPPPPPPPPPPPPD
 if [[ $kind == nsleep ]]; then expected='P(SE)+D'; fi
+if [[ $kind == nsleep && ${4:-} == ttyS1 ]]; then expected='P(SseE){12}D'; fi
 while [[ ! $(<"$port_file") =~ ^${expected}$ ]]; do
     [[ -e /proc/$vm/task/${local_tids[0]}/comm ]] || { echo 'Guest exited before complete port stream' >&2; exit 1; }
     sleep 0.025

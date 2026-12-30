@@ -1,0 +1,7 @@
+variant=custom
+qemu_version=QEMU emulator version 11.1.50
+kernel_sha256=86cd66e511dbcc53dbe8d3c067610b9d0f42f81982d61af44aeb118bf6d33da7
+image_sha256=83dae509af662e1cef14f660db08c09e78771b9d2882ff10e40ac40095f3386f
+qemu_sha256=d053dde4a904e1a5ecc003a62af637e7b95f8e416bc86095da7123e38b2f0e13
+shim_sha256=43e53ee58c3615f54edebef3cc0942e04ca5b613b86f7d9b0a5b92715f546a3e
+settings= -machine pc-i440fx-10.0 -accel kvm -cpu host -smp 2 -m 1024M -nic none -display none -monitor none -serial stdio -no-reboot -append console=ttyS0\,115200\ rdinit=/init\ panic=-1\ loglevel=4\ lab.shots=only

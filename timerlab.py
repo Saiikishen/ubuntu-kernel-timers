@@ -38,7 +38,7 @@ def parser():
     regress = commands.add_parser("regress", help="compare stock and custom kernel outcomes or repeated latency")
     regress.add_argument("directory", nargs="?", type=Path, default=ROOT / "results/v1-comparison",
                          help="paired raw capture directory (default: bundled nine-program comparison)")
-    regress.add_argument("--delta-ms", type=int, help="positive latency change threshold in ms (Linux pairs, default 10)")
+    regress.add_argument("--delta-ms", type=int, help="positive latency change threshold in ms (Linux pairs, default 2)")
     doctor = commands.add_parser("doctor", help="check prerequisites for a live run")
     doctor.add_argument("--offline", action="store_true", help="check the bundled inputs only")
     run = commands.add_parser("run", help="measure timers on Linux/KVM or Windows + WSL2")
@@ -62,8 +62,14 @@ def parser():
                                  help="Linux workload (default: both)")
             command.add_argument("--distro", help="WSL distribution (default: WSL default)")
             command.add_argument("--linux-user", help="non-root WSL user (default: distribution login)")
+            command.add_argument("--shots-only", action="store_true", help="skip the periodic cases in the Linux one-shot probe")
+            command.add_argument("--pair-nsleep", action="store_true",
+                                 help="also run nsleep on a custom guest built with CONFIG_X86_IOPL_IOPERM=y")
+            command.add_argument("--pin-cpus", metavar="A,B:C,D",
+                                 help="Linux QEMU CPU sets, one per VM, swapped on even rounds")
         command.add_argument("--compare", action="store_true", help="include a second guest kernel")
-        command.add_argument("--periodic", action="store_true", help="Linux guest idle tick control (nohz=off)")
+        command.add_argument("--nohz-off", "--periodic", dest="periodic", action="store_true",
+                             help="keep the guest idle tick running (nohz=off), independent of the workload")
         command.add_argument("--repeat", type=int, help="rounds per profile, 1 to 99 (default 4)" if command is load
                              else "Linux repetitions per workload, 1 to 99")
         command.add_argument("--machine", help="Linux QEMU machine (default: pc-i440fx-10.0 if present, else pc)")
@@ -106,7 +112,8 @@ def main():
             cli.error("--repeat requires an integer from 1 to 99")
     if args.action in ("run", "doctor"):
         linux = (args.host or ("linux" if sys.platform == "linux" else "wsl")) == "linux"
-        specific = args.workload or args.periodic or args.repeat is not None or args.machine or args.allow_wsl
+        specific = (args.workload or args.periodic or args.repeat is not None or args.machine
+                    or args.allow_wsl or args.shots_only or args.pin_cpus or args.pair_nsleep)
         if getattr(args, "offline", False) and (args.host or specific):
             cli.error("--offline does not check a live host")
         if linux and (args.distro or args.linux_user or args.minimal):
@@ -114,8 +121,14 @@ def main():
         if not linux and specific:
             cli.error("Linux measurement options require --host linux")
         args.workload = args.workload or "both"
-        if linux and args.workload == "nsleep" and args.compare:
-            cli.error("--compare pairs Linux one-shot tests. nsleep uses the stock kernel only.")
+        if args.shots_only and args.workload != "oneshot":
+            cli.error("--shots-only requires --workload oneshot")
+        if args.pair_nsleep and (not args.compare or args.workload == "oneshot"):
+            cli.error("--pair-nsleep requires --compare and a workload that includes nsleep")
+        if linux and args.workload == "nsleep" and args.compare and not args.pair_nsleep:
+            cli.error("use --pair-nsleep with a custom kernel that supports ioperm")
+        if linux and args.workload == "nsleep" and args.fail_on_regression:
+            cli.error("latency regression requires a one-shot comparison")
         if args.repeat is None:
             args.repeat = 3 if linux and args.fail_on_regression else 1
         if not 1 <= args.repeat <= 99:
@@ -210,6 +223,8 @@ def main():
         print(f"Explore {label}: {explorer}")
     if args.fail_on_regression:
         return {"NO_REGRESSION": 0, "REGRESSION": 1, "INCONCLUSIVE": 3}[verdict]
+    if args.fail_on_test and capture and capture["status"] == "INCONCLUSIVE":
+        return 3
     return int(args.fail_on_test and failed)
 
 

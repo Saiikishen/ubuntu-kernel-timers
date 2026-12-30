@@ -9,7 +9,8 @@ TICK = {"default": "Default", "plain": "Default", "periodic": "Periodic tick"}
 MODE = {"ABSTIME": "Absolute", "RELTIME": "Relative"}
 FINDING = {"host_clock_stretch": "Clock stretch", "inconclusive": "Inconclusive", "within_limit": "Within limit"}
 REASON = {"untraced": "No trace", "no_unique_candidate": "No unique match", "raw_uncertain": "RAW uncertain",
-          "raw_conflict": "RAW disagrees", "stretch_insufficient": "Model inconclusive"}
+          "raw_conflict": "RAW disagrees", "stretch_insufficient": "Model inconclusive",
+          "negative_residual": "Negative residual"}
 
 
 def _finding(case):
@@ -28,7 +29,9 @@ def _details(case, finding):
     label = REASON.get(case.get("reason"), finding)
     if "raw_lower_ns" not in case:
         return label
-    lines = [f'RAW range<br>{case["raw_lower_ns"] / 1e6:.6f} to {case["raw_upper_ns"] / 1e6:.6f} ms']
+    lower, upper = case["raw_lower_ns"], case["raw_upper_ns"]
+    lines = [f'RAW upper bound only<br>{upper / 1e6:.6f} ms' if lower is None else
+             f'RAW range<br>{lower / 1e6:.6f} to {upper / 1e6:.6f} ms']
     if case.get("lapic") == "candidate":
         stretch = int(case["stretch_est_ns"])
         model = int(case["deadline_late_est_ns"])
@@ -37,6 +40,8 @@ def _details(case, finding):
                       f'Estimated stretch<br>{stretch / 1e6:.6f} ms',
                       f'After subtracting stretch<br>Guest {(observed - stretch) / 1e6:.6f} ms'
                       f'<br>Model {(model - stretch) / 1e6:.6f} ms'])
+        if min(observed, model) < stretch:
+            lines.append("Negative residual. The estimate cannot establish a cause.")
     else:
         lines.append('No unique host timer estimate.')
     return f'<details><summary>{label}</summary>{"".join(f"<div>{line}</div>" for line in lines)}</details>'
@@ -111,7 +116,7 @@ def render(cases: list[dict[str, str]]) -> str:
 <button type="button">Reset filters</button></form>
 <div role="status" aria-live="polite" class="metrics">
 <span><b id="count">{len(cases)}</b>Selected timers</span>
-<span><b id="failed">{failed}</b>Late deliveries</span>
+<span><b id="failed">{failed}</b>Guest failures</span>
 <span><b id="supported">{supported}</b>Clock stretch supported</span>
 <span><b id="unresolved">{failed - supported}</b>Inconclusive failures</span></div>
 <p id="empty" hidden>No timers match these filters. Try another combination or reset the filters.</p>
@@ -125,15 +130,15 @@ def render(cases: list[dict[str, str]]) -> str:
 isolate one timer per kernel. The dashed line marks 40 ms. Default combines runs with and
 without KVM event tracing. Periodic tick uses <code>nohz=off</code>.</p></figure>
 <h2>Measurement details</h2>
-<p>Clock stretch requires a late RAW marker interval and a matched host timer.
-Removing the estimated stretch must put both measured and modeled delays below 40 ms.
-The chart covers paired marker runs only.</p>
+<p>Only inner markers can establish a late RAW interval. Legacy outer markers
+include time outside the guest clock reads and provide an upper bound only.
+Clock stretch also requires a matched host timer and both residuals in [0, 40) ms.</p>
 <p>Expand a finding to inspect the RAW time bounds and any estimate of the extra delay
 from the host clock. The subtraction holds all other delays fixed. Countdown is the
 final adjusted host interval for a candidate timer. A dash means no unique estimate was available.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Individual one-shot measurements">
 <table><thead><tr><th>Pair</th><th>Setting</th><th>Kernel</th><th>Clock</th><th>Mode</th>
-<th>Delay (ms)</th><th>RAW (ms)</th><th>Countdown (ms)</th><th>LAPIC match</th><th>Finding</th><th>Result</th>
+<th>Delay (ms)</th><th>Outer RAW (ms)</th><th>Countdown (ms)</th><th>LAPIC match</th><th>Finding</th><th>Result</th>
 </tr></thead><tbody>
 {''.join(_row(i, case) for i, case in enumerate(cases))}
 </tbody></table></div></main><script>{_SCRIPT}</script></body></html>"""

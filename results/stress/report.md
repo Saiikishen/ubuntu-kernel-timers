@@ -11,31 +11,31 @@ Host `6.6.87.2-microsoft-standard-WSL2` (wsl, `tsc`). Guest tick setting `defaul
 
 | Kernel | Load | Misses | Median ms | P95 ms | Worst ms | RAW median bounds ms | RAW agrees | Host rate |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Stock | Idle | 0/48 | 0.376 | 0.839 | 1.109 | 0.661 to 0.733 | 48/48 | 1000.004 |
-| Stock | CPU | 0/48 | 0.168 | 2.426 | 4.876 | 0.774 to 0.855 | 48/48 | 999.994 |
-| Stock | Memory | 0/48 | 0.284 | 2.273 | 3.223 | 1.872 to 2.068 | 48/48 | 999.996 |
-| Stock | File I/O | 0/48 | 0.172 | 2.046 | 2.316 | 0.836 to 0.920 | 48/48 | 999.988 |
-| Custom | Idle | 0/48 | 0.353 | 0.806 | 2.973 | 0.512 to 0.564 | 48/48 | 1000.009 |
-| Custom | CPU | 0/48 | 0.134 | 3.596 | 3.774 | 0.325 to 0.403 | 48/48 | 999.990 |
-| Custom | Memory | 0/48 | 0.190 | 5.321 | 5.454 | 0.799 to 1.013 | 48/48 | 1000.002 |
-| Custom | File I/O | 0/48 | 0.110 | 3.749 | 4.346 | 0.337 to 0.437 | 48/48 | 1000.005 |
+| Stock | Idle | 0/48 | 0.376 | 0.839 | 1.109 | Upper only 0.733 | 48/48 | 1000.004 |
+| Stock | CPU | 0/48 | 0.168 | 2.426 | 4.876 | Upper only 0.855 | 48/48 | 999.994 |
+| Stock | Memory | 0/48 | 0.284 | 2.273 | 3.223 | Upper only 2.068 | 48/48 | 999.996 |
+| Stock | File I/O | 0/48 | 0.172 | 2.046 | 2.316 | Upper only 0.920 | 48/48 | 999.988 |
+| Custom | Idle | 0/48 | 0.353 | 0.806 | 2.973 | Upper only 0.564 | 48/48 | 1000.009 |
+| Custom | CPU | 0/48 | 0.134 | 3.596 | 3.774 | Upper only 0.403 | 48/48 | 999.990 |
+| Custom | Memory | 0/48 | 0.190 | 5.321 | 5.454 | Upper only 1.013 | 48/48 | 1000.002 |
+| Custom | File I/O | 0/48 | 0.110 | 3.749 | 4.346 | Upper only 0.437 | 48/48 | 1000.005 |
 
-The table pools all rounds. P95 uses nearest rank. RAW median bounds measure the longer interval between markers, including their overhead. RAW agreement counts guest verdicts confirmed by the host marker bounds. Host rate is median MONOTONIC milliseconds per RAW second.
+The table pools all rounds. P95 uses nearest rank. Host RAW bounds use outer markers for the upper bound and inner markers for the lower bound. Legacy recordings have only an upper bound, which can support a pass but cannot establish a miss. RAW agreement counts corroborated deadlines. Host rate is median MONOTONIC milliseconds per RAW second.
 
 ## Matched change from idle
 
-Each difference is the loaded delay minus the idle delay for the same kernel, round, clock and mode. Positive values mean a later wakeup. The table takes the median of those differences.
+Each difference is the loaded guest delay minus the idle guest delay for the same kernel, round, clock and mode. The table takes the median of those guest differences.
 
 | Kernel | Load | Median change ms | New misses | Recovered | Eligible pairs | Eligible median change ms |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Stock | CPU | -0.133 | 0 | 0 | 48/48 | -0.133 |
-| Stock | Memory | -0.038 | 0 | 0 | 48/48 | -0.038 |
-| Stock | File I/O | -0.136 | 0 | 0 | 47/48 | -0.140 |
-| Custom | CPU | -0.151 | 0 | 0 | 48/48 | -0.151 |
-| Custom | Memory | -0.027 | 0 | 0 | 48/48 | -0.027 |
-| Custom | File I/O | -0.177 | 0 | 0 | 47/48 | -0.173 |
+| Stock | CPU | -0.133 | 0 | 0 | 0/48 | — |
+| Stock | Memory | -0.038 | 0 | 0 | 0/48 | — |
+| Stock | File I/O | -0.136 | 0 | 0 | 0/48 | — |
+| Custom | CPU | -0.151 | 0 | 0 | 0/48 | — |
+| Custom | Memory | -0.027 | 0 | 0 | 0/48 | — |
+| Custom | File I/O | -0.177 | 0 | 0 | 0/48 | — |
 
-Eligible pairs have RAW agreement on both deadline verdicts and host rates within 5 ms per RAW second of 1,000 and each other. Idle and loaded waits ran in different boots. Clock adjustments, scheduling and changes in guest idle time can affect the differences. The JSON includes host marker bounds on each change. Marker overhead can exceed small differences in guest delay, even when both intervals pass the 40 ms check.
+Eligible pairs require two-sided RAW bounds for both waits, agreement on both deadline verdicts and host rates within 5 ms per RAW second of 1,000 and each other. Idle and loaded waits ran in different boots. Clock adjustments, scheduling and changes in guest idle time can affect the differences. A dash means no eligible pairs. Host change bounds in JSON are null without inner markers. Even with both bounds, a range spanning zero cannot establish the direction of change.
 
 ## Individual boots
 

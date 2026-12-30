@@ -30,10 +30,11 @@ class OneShotCLI(unittest.TestCase):
         p = report["paired"]
         self.assertEqual(report["status"], "FAIL")
         self.assertEqual((p["pairs"], p["cases"], p["failed"]), (7, 168, 60))
-        self.assertEqual((p["marker_agreement"], p["externally_corroborated"]), (168, 60))
+        self.assertEqual((p["marker_agreement"], p["externally_corroborated"]), (108, 0))
         self.assertEqual((p["traced"], p["candidates"]), (96, 90))
-        self.assertEqual(p["reasons"], {"host_clock_stretch": 47, "untraced": 13})
-        self.assertEqual((p["clock_stretch_supported"], p["inconclusive"]), (47, 13))
+        self.assertEqual(p["reasons"], {"raw_uncertain": 60})
+        self.assertEqual((p["clock_stretch_supported"], p["inconclusive"]), (0, 60))
+        self.assertEqual((p["outer_only"], p["failed_candidates"], p["negative_residuals"]), (168, 47, 23))
         self.assertEqual((p["matched"], p["overlapping"]), (84, 50))
         self.assertEqual(len(report["evidence"]), 168)
         self.assertEqual([p["settings"]["default"][g]["failed"] for g in ("baseline", "custom")], [1, 59])
@@ -48,6 +49,7 @@ class OneShotCLI(unittest.TestCase):
         self.assertEqual(html.count('<tr id="case-'), 168)
         self.assertEqual(html.count("<details>"), 168)
         self.assertEqual(html.count("After subtracting stretch"), 90)
+        self.assertEqual(html.count("RAW upper bound only"), 168)
         for name in ("cases.tsv", "boots.tsv", "matched.tsv", "native/native-boots.tsv"):
             self.assertEqual((dest / name).read_bytes(), (ARCHIVE / name).read_bytes())
 
@@ -73,7 +75,7 @@ class OneShotCLI(unittest.TestCase):
         dest = self.work / "plain"
         self.cli("oneshot", ARCHIVE / "07", "--output", dest)
         report = json.loads((dest / "report.json").read_text())
-        self.assertEqual(report["paired"]["reasons"], {"untraced": 13})
+        self.assertEqual(report["paired"]["reasons"], {"raw_uncertain": 13})
         self.assertEqual(report["paired"]["candidates"], 0)
         self.assertEqual(report["paired"]["clock_stretch_supported"], 0)
 
@@ -115,6 +117,14 @@ class Evidence(unittest.TestCase):
         self.assertEqual(_diagnose(case, BOUND_NS, BOUND_NS)["diagnosis"], "host_clock_stretch")
         self.assertEqual(_diagnose(case, BOUND_NS-1, BOUND_NS)["reason"], "raw_uncertain")
         self.assertEqual(_diagnose(case, 0, BOUND_NS-1)["reason"], "raw_conflict")
+        self.assertEqual(_diagnose(case, None, BOUND_NS)["reason"], "raw_uncertain")
+        for observed, model in [(89_406_000, 89_600_000), (89_600_000, 89_406_000)]:
+            trial = dict(case, late_ns=str(observed), deadline_late_est_ns=str(model),
+                         stretch_est_ns="89502000")
+            diagnosis = _diagnose(trial, observed, observed)
+            self.assertEqual(diagnosis["reason"], "negative_residual")
+            self.assertEqual(diagnosis["diagnosis"], "inconclusive")
+            self.assertEqual(min(diagnosis["guest_residual_ns"], diagnosis["model_residual_ns"]), -96_000)
         for change in (dict(lapic="injections_2"), dict(stretch_est_ns="0"),
                        dict(deadline_late_est_ns=str(BOUND_NS-1)), dict(late_ns=str(BOUND_NS+1))):
             result = _diagnose({**case, **change}, BOUND_NS, BOUND_NS+1)

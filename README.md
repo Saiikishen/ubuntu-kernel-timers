@@ -2,7 +2,38 @@
 
 **TimerLab checks whether a timer that appears late inside a Linux VM also ran late on the host.** It boots Ubuntu under QEMU/KVM, runs Linux timer selftests and compares guest delays with host clock readings. When KVM traces are available, it reconstructs timer deadlines and checks how much a slowing host clock could explain.
 
-TimerLab works with the packaged Ubuntu kernel alone. For comparisons it accepts a second kernel image. The separate [ubuntu-kernel-build](https://github.com/Saiikishen/ubuntu-kernel-build) project produces the small QEMU kernel used in these experiments. Both kernels use the existing Linux timer implementation.
+TimerLab works with the packaged Ubuntu kernel alone. The separate [ubuntu-kernel-build](https://github.com/Saiikishen/ubuntu-kernel-build) project produces the small QEMU kernel used for comparisons.
+
+## What the new probes verified
+
+**Two experiments showed about 60 ms of extra delay. Only one established a regression.** In 26 QEMU/KVM boots on one WSL2 host, TimerLab checked 288 one-shot waits and 120 sleep groups. Four markers bracketed each one-shot measurement. Every guest delay fell inside the host's raw clock bounds.
+
+| Baseline → candidate | Misses per 36 waits | Median paired change | Pairs eligible to vote | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| [Stock Ubuntu → original minimal kernel](results/clock-review/original/regression/report.md) | 1 → 31 | +59.911 ms | 1/36 | Inconclusive |
+| [Control → 60 ms expiry patch](results/clock-review/delay/regression/report.md) | 0 → 36 | +60.002 ms | 18/36 | Regression |
+| [Control → full tickless support](results/clock-review/full/regression/report.md) | 0 → 0 | +0.079 ms | 33/36 | No regression detected |
+| [Control → power management](results/clock-review/pm/regression/report.md) | 0 → 0 | −0.229 ms | 32/36 | Inconclusive |
+
+**Why the original comparison remains open.** During the slow run, `adjtimex -p` showed a 9,167 µs tick in 122 of 177 samples. At the measured rate of 916.667 adjusted milliseconds per raw second, a full one-second countdown would take about 90.9 ms extra. The minimal kernel's median excess was 90.137 ms. Stock recorded a median of 644 local timer interrupts per boot versus 152 on minimal. More interrupts could shorten the final countdown, but totals cannot prove that a timer was rearmed. The configuration checks ran after the host rate settled. Neither isolated a cause.
+
+**How the detector was tested.** A [guest-only kernel patch](https://github.com/Saiikishen/ubuntu-kernel-build/blob/dbea6aaa3394ba24eb9d7804d199e42c6b51179c/experiments/oneshot-delay.patch) moved one-shot expiry by 60 ms for the probe process. The two images used identical kernel configurations. Seven of twelve clock and mode combinations showed a repeatable slowdown. Five lacked enough eligible pairs. A [separate sleep comparison](results/clock-review/sleep/report.md) with port access enabled passed all 60 groups on each kernel.
+
+**What Windows saw.** In an earlier periodic HPET test, the guest measured 0.557 ms of excess delay. The host observed the handler's memory write 454.766–455.451 ms late, and Windows received the marker 455.324 ms late. The new Windows observer started after the latest slow interval. Independent bare-metal Linux testing remains open.
+
+[Study, raw captures and Windows evidence](results/clock-review/README.md) · [Rebuild the four guest images](https://github.com/Saiikishen/ubuntu-kernel-build/blob/dbea6aaa3394ba24eb9d7804d199e42c6b51179c/experiments/README.md) · [Decision rules](USAGE.md#check-for-kernel-regressions)
+
+### Replay the new findings
+
+From this checkout, with Python 3.10 or newer, run the following without a VM. The first command rebuilds the [clock audit](results/clock-review/audit.json). The next two print the inconclusive and regression findings respectively.
+
+```sh
+python -B experiments/clock-review/audit.py
+python -B timerlab.py regress results/clock-review/original
+python -B timerlab.py regress results/clock-review/delay
+```
+
+The new evidence and decision rules are in the source checkout. The downloadable prerelease below predates them.
 
 ## Install on Ubuntu
 
@@ -19,7 +50,7 @@ timerlab doctor --offline
 timerlab replay --full --fail-on-regression
 ```
 
-Expect `TimerLab 1.1.0.dev0`. A successful replay can show historical test failures. Both archived kernels failed the same two of nine programs, so the regression gate reports `NO_REGRESSION`. New reports go to `~/.local/state/timerlab/runs/` by default, or under `$XDG_STATE_HOME/timerlab/runs/` when configured.
+Expect `TimerLab 1.1.0.dev0`. The published prerelease reports `NO_REGRESSION` because the same two programs failed on both kernels. The current source also checks individual one-shot misses and returns `INCONCLUSIVE` on this replay. New reports go to `~/.local/state/timerlab/runs/` by default, or under `$XDG_STATE_HOME/timerlab/runs/` when configured.
 
 [Build, verify or remove the package](PACKAGING.md) · [Run from a source checkout](#try-timerlab) · [Latest stable release](https://github.com/Saiikishen/ubuntu-kernel-timers/releases/latest)
 
@@ -61,7 +92,7 @@ We ran four rounds on one WSL2 host boot, rotating the workload order across 32 
 
 All three workloads kept both vCPUs busy. The memory workers swept 192 MiB in total per pass. File I/O used 4 KiB reads and writes on guest tmpfs. Physical disk latency remains untested.
 
-Host timestamps confirmed all 384 deadline verdicts. Of 288 comparisons with idle, 286 also passed the host clock checks. Recording the timestamps can take longer than the small differences in guest medians, so the data gives limited evidence for an improvement in typical wakeup time.
+The archived outer markers support all 384 passes. Of 288 comparisons with idle, 286 passed the host clock rate check. None had the inner timestamps needed to confirm a change in either direction. The percentiles describe the guests on this particular host boot.
 
 [Study design and limits](STRESS.md) · [Full results](results/stress/report.md) · [Offline chart](results/stress/report.html) · [Raw evidence](results/stress/) · [JSON data](results/stress/report.json)
 
@@ -73,12 +104,12 @@ We booted stock Ubuntu `6.8.0-155-generic` and the custom `6.8.12-timerlab` kern
 
 | Guest tick policy | Stock misses | Custom misses | Stock median delay | Custom median delay | Eligible pairs |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Default](results/regression/default/regression/report.md) | 0/36 | 5/36 | 0.799 ms | 11.957 ms | 14/36 |
-| [Periodic, `nohz=off`](results/regression/periodic/regression/report.md) | 0/36 | 0/36 | 0.223 ms | 0.155 ms | 9/36 |
+| [Default](results/regression/default/regression/report.md) | 0/36 | 5/36 | 0.799 ms | 11.957 ms | 0/36 |
+| [Periodic, `nohz=off`](results/regression/periodic/regression/report.md) | 0/36 | 0/36 | 0.223 ms | 0.155 ms | 0/36 |
 
-**Why both comparisons returned `INCONCLUSIVE`.** The host's raw timestamps agreed with all 144 guest verdicts. During the five misses, its adjusted clock advanced only 916–959 ms per raw second. TimerLab keeps those observations in the report and excludes them from the regression decision. Neither setting had enough comparable waits for every clock and mode. The two batches also ran on different WSL2 boots, so the experiment cannot isolate the effect of `nohz=off`.
+**Both archived comparisons are inconclusive.** Outer markers support 139 passes. The five misses coincided with host rates of 916–959 ms per raw second. These captures lack inner markers for confirming misses or computing bounded changes. The two batches also ran on different WSL2 boots.
 
-The [archived nine-program comparison](results/regression/suite/report.md) returned `NO_REGRESSION` for program outcomes. Both kernels passed seven tests and failed `nsleep-lat` and `set-timer-lat`. Inside `set-timer-lat`, **11 additional one-shot waits** crossed the limit on the custom kernel. The detector reports these individual changes even when the program verdict stays the same.
+Both kernels passed seven programs and failed `nsleep-lat` and `set-timer-lat`. Inside `set-timer-lat`, **11 additional one-shot waits** crossed the limit on the custom kernel. The [revised nine-program check](results/regression/suite/report.md) now returns `INCONCLUSIVE` even though the program-level verdicts were unchanged.
 
 [Study methods, raw measurements and offline replay](results/regression/README.md)
 
@@ -96,7 +127,7 @@ Each column compares the same guest kernel across hosts. The guest image, test b
 
 **WSL2 remained underneath both environments.** These were single pairs on one computer. None of the 12 matching waits overlapped in the nested run, and two guest passes crossed the limit on the wider host marker interval. Independent Linux hardware remains untested. These runs cannot establish a kernel performance ranking.
 
-**The probe can affect a borderline result.** In the [stock sleep control](results/linux-kvm/ubuntu-sleep/report.md), one of 59 groups failed. The full loop averaged 40.197 ms late against a 40 ms limit. The ten individual calls averaged 34.084 ms late. The marker writes and any scheduling delays around them occupied 6.069 ms per call, enough to explain the threshold crossing. An uninstrumented rerun would be needed to measure the effect of removing them.
+**A borderline sleep result is inconclusive.** In the [stock sleep control](results/linux-kvm/ubuntu-sleep/report.md), one of 59 groups averaged 40.197 ms late. The time around both marker operations averaged 6.069 ms per call, enough to bring the estimate down to 34.128 ms. The actual QEMU log writes account for only 0.132 ms. VM exits and scheduling may contribute to the rest. A run without instrumentation is needed to quantify the effect.
 
 [Study methods, raw captures and verification](results/linux-kvm/README.md) · [Interactive comparison](results/linux-kvm/index.html) · [All one-shot cases](results/oneshot/report.html)
 
@@ -164,7 +195,7 @@ python3 timerlab.py doctor --host linux
 python3 timerlab.py run --host linux
 ```
 
-Use `--compare` to boot both kernels together for one-shot timers and `--periodic` to test the idle tick control. Sleep measurements use the packaged kernel alone. Each report compares guest delays, host RAW intervals and adjusted clock rates with the recorded WSL controls. [Linux host guide and limits](LINUX.md)
+Use `--compare` to boot both kernels for one-shot timers. Add `--shots-only` to skip periodic test cases or `--nohz-off` to keep guest ticks running during idle. Use `--pair-nsleep` with port-capable kernels for a paired sleep test. [CPU affinity, preparation and limits](LINUX.md)
 
 ### Run on Windows with WSL2
 
@@ -187,11 +218,11 @@ Both kernels passed seven of nine programs in the [v1.0.0 comparison](results/v1
 | Default idle behaviour | 5 | 1/60 | 59/60 |
 | Periodic tick during idle (`nohz=off`) | 2 | 0/24 | 0/24 |
 
-**The delay was real.** The guest and the host's raw clock agreed on all 168 pass/fail decisions. With default settings the median delay was **29.08 ms on stock** and **89.89 ms on custom**.
+**These original one-shot captures used outer markers only.** They support 108 passes, leaving 60 misses unconfirmed externally. Median guest delays were **29.08 ms on stock** and **89.89 ms on custom** with default idle ticks. The [new four-marker study](results/clock-review/README.md) confirmed a similar gap on a later WSL boot.
 
 ![One-shot delays by kernel and idle setting, with the final KVM countdown plotted against observed delay](results/oneshot/oneshot.png)
 
-WSL's adjusted clock often advanced just 917 ms per second on the raw clock. In four traced pairs, the custom guest typically left KVM counting down almost a full second on that slow clock. Extra interrupts gave the stock guest more chances to reset the countdown closer to the deadline. The median final countdown was 986 ms on custom and 317 ms on stock.
+WSL's adjusted clock often advanced just 917 ms per second on the raw clock. In four traced pairs, the median final countdown was 986 ms on custom and 317 ms on stock. Extra interrupts could have given the stock guest more chances to reset its countdown closer to the deadline. The timestamps do not establish which setting caused that behaviour.
 
 Even printing test output mattered. [Controls with the original binary](ONE-SHOT.md#controls-using-the-original-binary) suggest that serial power management sometimes woke the stock guest early enough to shorten the countdown. Keeping periodic ticks on reduced the worst one-shot delay to 0.308 ms, at the cost of many more interrupts. These results show a host and guest interaction on one machine. They leave open which build settings contributed and what happened in the original boots without host traces.
 
@@ -205,7 +236,7 @@ The v1.1 development version can rebuild this study from the recorded captures. 
 python timerlab.py oneshot
 ```
 
-Open the printed `report.html` path. Choose **Inconclusive** to see all 13 late timers that lacked a KVM trace. Choose **Clock stretch** to see the other 47 late timers. For those cases, the recorded host clock slowdown was large enough to explain crossing the 40 ms limit, assuming other delays stayed fixed. No individual kernel setting has been isolated as the cause.
+Choose **Inconclusive** in the HTML report to inspect the 60 late cases. Thirteen lacked a unique KVM timer candidate. For the remaining 47, subtracting estimated clock stretch yielded a negative residual in 23 cases. A negative residual makes that model unreliable for attribution. The historical evidence cannot establish the cause of any individual miss.
 
 The command also writes Markdown, JSON and regenerated tables to a new directory. `python timerlab.py replay --full` includes the same study alongside the sleep diagnosis. [How to read the evidence and exit codes](USAGE.md#inspect-one-shot-timers)
 
@@ -217,11 +248,11 @@ The experiment asks whether the two configurations give the same functional resu
 
 A follow-up investigation reran the two failing programs across 12 controlled boots. Both failed in all six default KVM boots and passed in all six TCG boots on this WSL machine. Keeping KVM enabled and selecting the HPET guest clocksource then produced a pass on both programs in one additional boot of each kernel. The project pairs guest test output with per-vCPU scheduling measurements and checks which clocksource the guest actually selected. [Investigation and reproduction steps](REPEATS.md) · [Measured results](results/repeats/report.md)
 
-Tracing the stock kernel's one-second periodic timer showed where those deadlines were missed. With `kvm-clock`, 11 of 15 handlers missed the 40 ms limit on both guest and host clocks. Each was already late when Linux entered the timer callback. With HPET, all three guest selftest runs passed, while a host observer saw 12 of 15 handlers miss the same limit. In the most delayed run, the fifth signal reached the application about 455 ms behind its host schedule. [Timer traces, independent observations and reproduction steps](TRACING.md)
+With `kvm-clock`, 11 of 15 periodic handlers missed the 40 ms limit on guest and host clocks. Each was already late at callback entry. With HPET, the guest saw zero late handlers, while host shared-memory measurements and Windows receipt times each identified 12 late signals. The last signal of HPET boot 3 was 0.557 ms late in the selftest, 454.766–455.451 ms late at the host-observed store and 455.324 ms late at Windows receipt. [Windows cross-check](results/clock-review/README.md#windows-cross-check) · [Trace methods](TRACING.md)
 
 A host-side trace then followed the guest's timer count into WSL's KVM implementation. In one matched signal the guest requested 967.843 ms until its deadline. KVM's host timer fired after 1,055.852 ms of raw elapsed time, and the runnable vCPU waited 7 µs for a CPU. The WSL monotonic clock used by KVM was advancing at about 917 ms per external second during that measurement. [Virtual timer delivery and host scheduling](HOST-DELIVERY.md)
 
-The WSL kernel subsequently recorded `chronyd` changing the clock tick from 10,000 to 9,167 µs while synchronizing to the Hyper-V clock. Tracing the original nanosleep selftest found the same slow host countdown in its failing one-second sleep groups. In a paired guest control under the same slow host clock, the default configuration failed all six supported clock cases, while periodic guest ticks passed all six with about 117 times as many local timer interrupts. [Tick writer, nanosleep results and reproduction](TICK-NSLEEP.md)
+The WSL kernel recorded `chronyd` changing the clock tick from 10,000 to 9,167 µs while synchronizing to the Hyper-V clock. The revised nanosleep analysis supports clock stretch in four of seven failing groups. In a paired control under the same slow host clock, the default configuration failed all six supported clock cases, while periodic guest ticks passed all six with about 117 times as many local timer interrupts. [Tick writer, nanosleep results and reproduction](TICK-NSLEEP.md)
 
 A five-minute clock trace found why WSL kept slowing down. Ubuntu's network time service repeatedly stepped WSL wall time forward toward `ntp.ubuntu.com`. Each observed step left WSL 2.65–2.69 seconds ahead of Hyper-V, and WSL's chrony service slowed the clock toward Hyper-V between steps. Windows UTC and direct Hyper-V reads agreed within the Windows measurement brackets. [Clock steps, original-boot evidence and reproduction](CLOCK-OFFSET.md)
 

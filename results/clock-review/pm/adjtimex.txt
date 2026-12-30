@@ -1,0 +1,2400 @@
+uptime 614.67
+         mode: 0
+       offset: -2402
+    frequency: -401737
+     maxerror: 5861
+     esterror: 1339
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10002
+     raw time:  1798607697s 220134us = 1798607697.220134
+uptime 615.67
+         mode: 0
+       offset: -2327
+    frequency: -401737
+     maxerror: 6361
+     esterror: 1339
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10002
+     raw time:  1798607698s 225086us = 1798607698.225086
+uptime 616.68
+         mode: 0
+       offset: -2255
+    frequency: -401737
+     maxerror: 6861
+     esterror: 1339
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10002
+     raw time:  1798607699s 230507us = 1798607699.230507
+uptime 617.68
+         mode: 0
+       offset: -2184
+    frequency: -2896749
+     maxerror: 2626
+     esterror: 1091
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9997
+     raw time:  1798607700s 236304us = 1798607700.236304
+uptime 618.69
+         mode: 0
+       offset: -2116
+    frequency: -2896749
+     maxerror: 3126
+     esterror: 1091
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9997
+     raw time:  1798607701s 240930us = 1798607701.240930
+uptime 619.69
+         mode: 0
+       offset: -2050
+    frequency: -2896749
+     maxerror: 3626
+     esterror: 1091
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9997
+     raw time:  1798607702s 245611us = 1798607702.245611
+uptime 620.70
+         mode: 0
+       offset: -1986
+    frequency: 2826699
+     maxerror: 4126
+     esterror: 1091
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607703s 250181us = 1798607703.250181
+uptime 621.70
+         mode: 0
+       offset: -1924
+    frequency: 2826699
+     maxerror: 4626
+     esterror: 1091
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607704s 254836us = 1798607704.254836
+uptime 622.71
+         mode: 0
+       offset: -1863
+    frequency: 2826699
+     maxerror: 5126
+     esterror: 1091
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607705s 259586us = 1798607705.259586
+uptime 623.71
+         mode: 0
+       offset: -1805
+    frequency: 2826699
+     maxerror: 5626
+     esterror: 1091
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607706s 264646us = 1798607706.264646
+uptime 624.72
+         mode: 0
+       offset: -1749
+    frequency: 2826699
+     maxerror: 6126
+     esterror: 1091
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607707s 269470us = 1798607707.269470
+uptime 625.72
+         mode: 0
+       offset: -1694
+    frequency: 1143612
+     maxerror: 1984
+     esterror: 667
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607708s 274428us = 1798607708.274428
+uptime 626.73
+         mode: 0
+       offset: -1641
+    frequency: 1143612
+     maxerror: 2484
+     esterror: 667
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607709s 279550us = 1798607709.279550
+uptime 627.73
+         mode: 0
+       offset: -1590
+    frequency: 1143612
+     maxerror: 2984
+     esterror: 667
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607710s 284162us = 1798607710.284162
+uptime 628.73
+         mode: 0
+       offset: -1540
+    frequency: 1143612
+     maxerror: 3484
+     esterror: 667
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607711s 288752us = 1798607711.288752
+uptime 629.74
+         mode: 0
+       offset: -1492
+    frequency: 1188887
+     maxerror: 3984
+     esterror: 667
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607712s 293466us = 1798607712.293466
+uptime 630.74
+         mode: 0
+       offset: -1445
+    frequency: 1188887
+     maxerror: 4484
+     esterror: 667
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607713s 298248us = 1798607713.298248
+uptime 631.75
+         mode: 0
+       offset: -1400
+    frequency: 1188887
+     maxerror: 4984
+     esterror: 667
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607714s 303065us = 1798607714.303065
+uptime 632.75
+         mode: 0
+       offset: -1356
+    frequency: 1188887
+     maxerror: 5484
+     esterror: 667
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607715s 308453us = 1798607715.308453
+uptime 633.76
+         mode: 0
+       offset: -1314
+    frequency: -592800
+     maxerror: 1732
+     esterror: 616
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607716s 313703us = 1798607716.313703
+uptime 634.76
+         mode: 0
+       offset: -1273
+    frequency: -592800
+     maxerror: 2232
+     esterror: 616
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607717s 318960us = 1798607717.318960
+uptime 635.77
+         mode: 0
+       offset: -1233
+    frequency: -592800
+     maxerror: 2732
+     esterror: 616
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607718s 324056us = 1798607718.324056
+uptime 636.77
+         mode: 0
+       offset: -1195
+    frequency: -422001
+     maxerror: 3232
+     esterror: 616
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607719s 328966us = 1798607719.328966
+uptime 637.78
+         mode: 0
+       offset: -1157
+    frequency: -422001
+     maxerror: 3732
+     esterror: 616
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607720s 333976us = 1798607720.333976
+uptime 638.78
+         mode: 0
+       offset: -1121
+    frequency: -422001
+     maxerror: 4232
+     esterror: 616
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607721s 338910us = 1798607721.338910
+uptime 639.79
+         mode: 0
+       offset: -1086
+    frequency: -422001
+     maxerror: 4732
+     esterror: 616
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607722s 344363us = 1798607722.344363
+uptime 640.79
+         mode: 0
+       offset: -1052
+    frequency: -422001
+     maxerror: 5232
+     esterror: 616
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607723s 348989us = 1798607723.348989
+uptime 641.80
+         mode: 0
+       offset: -1019
+    frequency: -2507531
+     maxerror: 1461
+     esterror: 541
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607724s 353801us = 1798607724.353801
+uptime 642.80
+         mode: 0
+       offset: -987
+    frequency: -2507531
+     maxerror: 1961
+     esterror: 541
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607725s 358820us = 1798607725.358820
+uptime 643.81
+         mode: 0
+       offset: -956
+    frequency: -2507531
+     maxerror: 2461
+     esterror: 541
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607726s 364243us = 1798607726.364243
+uptime 644.82
+         mode: 0
+       offset: -927
+    frequency: -1877504
+     maxerror: 2961
+     esterror: 541
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607727s 370625us = 1798607727.370625
+uptime 645.82
+         mode: 0
+       offset: -898
+    frequency: -1877504
+     maxerror: 3461
+     esterror: 541
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607728s 375853us = 1798607728.375853
+uptime 646.83
+         mode: 0
+       offset: -869
+    frequency: -1877504
+     maxerror: 3961
+     esterror: 541
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607729s 380161us = 1798607729.380161
+uptime 647.83
+         mode: 0
+       offset: -842
+    frequency: -1877504
+     maxerror: 4461
+     esterror: 541
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607730s 384901us = 1798607730.384901
+uptime 648.84
+         mode: 0
+       offset: -816
+    frequency: -1877504
+     maxerror: 4961
+     esterror: 541
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607731s 389433us = 1798607731.389433
+uptime 649.84
+         mode: 0
+       offset: -790
+    frequency: -1116579
+     maxerror: 1130
+     esterror: 405
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607732s 394373us = 1798607732.394373
+uptime 650.84
+         mode: 0
+       offset: -766
+    frequency: -1116579
+     maxerror: 1630
+     esterror: 405
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607733s 398679us = 1798607733.398679
+uptime 651.85
+         mode: 0
+       offset: -742
+    frequency: -1116579
+     maxerror: 2130
+     esterror: 405
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607734s 403380us = 1798607734.403380
+uptime 652.85
+         mode: 0
+       offset: -719
+    frequency: -3044091
+     maxerror: 2630
+     esterror: 405
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607735s 408185us = 1798607735.408185
+uptime 653.86
+         mode: 0
+       offset: -696
+    frequency: -3044091
+     maxerror: 3130
+     esterror: 405
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607736s 413426us = 1798607736.413426
+uptime 654.86
+         mode: 0
+       offset: -674
+    frequency: -3044091
+     maxerror: 3630
+     esterror: 405
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607737s 418126us = 1798607737.418126
+uptime 655.87
+         mode: 0
+       offset: -653
+    frequency: -3044091
+     maxerror: 4130
+     esterror: 405
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607738s 422482us = 1798607738.422482
+uptime 656.87
+         mode: 0
+       offset: -633
+    frequency: -3044091
+     maxerror: 4630
+     esterror: 405
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607739s 427020us = 1798607739.427020
+uptime 657.88
+         mode: 0
+       offset: -613
+    frequency: -9732884
+     maxerror: 892
+     esterror: 276
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607740s 431402us = 1798607740.431402
+uptime 658.88
+         mode: 0
+       offset: -594
+    frequency: -9732884
+     maxerror: 1392
+     esterror: 276
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607741s 435866us = 1798607741.435866
+uptime 659.89
+         mode: 0
+       offset: -575
+    frequency: -9732884
+     maxerror: 1892
+     esterror: 276
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607742s 440620us = 1798607742.440620
+uptime 660.89
+         mode: 0
+       offset: -557
+    frequency: -3755235
+     maxerror: 2392
+     esterror: 276
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607743s 445520us = 1798607743.445520
+uptime 661.90
+         mode: 0
+       offset: -540
+    frequency: -3755235
+     maxerror: 2892
+     esterror: 276
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607744s 449943us = 1798607744.449943
+uptime 662.90
+         mode: 0
+       offset: -523
+    frequency: -3755235
+     maxerror: 3392
+     esterror: 276
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607745s 454433us = 1798607745.454433
+uptime 663.90
+         mode: 0
+       offset: -507
+    frequency: -3755235
+     maxerror: 3892
+     esterror: 276
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607746s 459021us = 1798607746.459021
+uptime 664.91
+         mode: 0
+       offset: -491
+    frequency: -3755235
+     maxerror: 4392
+     esterror: 276
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607747s 463142us = 1798607747.463142
+uptime 665.91
+         mode: 0
+       offset: -475
+    frequency: 3207466
+     maxerror: 742
+     esterror: 233
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607748s 467680us = 1798607748.467680
+uptime 666.92
+         mode: 0
+       offset: -51121710
+    frequency: 3207466
+     maxerror: 0
+     esterror: 0
+       status: 8193
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607749s 472234861ns = 1798607749.472234861
+uptime 667.92
+         mode: 0
+       offset: -49524157
+    frequency: 3207466
+     maxerror: 500
+     esterror: 0
+       status: 8193
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607750s 477008912ns = 1798607750.477008912
+uptime 668.93
+         mode: 0
+       offset: -47976527
+    frequency: 8725387
+     maxerror: 1000
+     esterror: 0
+       status: 8193
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607751s 481397440ns = 1798607751.481397440
+uptime 669.93
+         mode: 0
+       offset: -46477261
+    frequency: 8725387
+     maxerror: 1500
+     esterror: 0
+       status: 8193
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607752s 486097391ns = 1798607752.486097391
+uptime 670.94
+         mode: 0
+       offset: -45024846
+    frequency: 8725387
+     maxerror: 2000
+     esterror: 0
+       status: 8193
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607753s 490605821ns = 1798607753.490605821
+uptime 671.94
+         mode: 0
+       offset: -43617820
+    frequency: 8725387
+     maxerror: 2500
+     esterror: 0
+       status: 8193
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607754s 495145937ns = 1798607754.495145937
+uptime 672.95
+         mode: 0
+       offset: -42254763
+    frequency: 8725387
+     maxerror: 3000
+     esterror: 0
+       status: 8193
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607755s 499759823ns = 1798607755.499759823
+uptime 673.95
+         mode: 0
+       offset: -40934
+    frequency: 2684455
+     maxerror: 4229
+     esterror: 2599
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10007
+     raw time:  1798607756s 504078us = 1798607756.504078
+uptime 674.95
+         mode: 0
+       offset: -39655
+    frequency: 2684455
+     maxerror: 4729
+     esterror: 2599
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10007
+     raw time:  1798607757s 508495us = 1798607757.508495
+uptime 675.96
+         mode: 0
+       offset: -38415
+    frequency: 2684455
+     maxerror: 5229
+     esterror: 2599
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10007
+     raw time:  1798607758s 512989us = 1798607758.512989
+uptime 676.96
+         mode: 0
+       offset: -37215
+    frequency: 2684455
+     maxerror: 5729
+     esterror: 2599
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10007
+     raw time:  1798607759s 517475us = 1798607759.517475
+uptime 677.97
+         mode: 0
+       offset: -36052
+    frequency: 2283551
+     maxerror: 6229
+     esterror: 2599
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607760s 521974us = 1798607760.521974
+uptime 678.97
+         mode: 0
+       offset: -34925
+    frequency: 2283551
+     maxerror: 6729
+     esterror: 2599
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607761s 526340us = 1798607761.526340
+uptime 679.98
+         mode: 0
+       offset: -33834
+    frequency: 2283551
+     maxerror: 7229
+     esterror: 2599
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607762s 530823us = 1798607762.530823
+uptime 680.98
+         mode: 0
+       offset: -32777
+    frequency: 2283551
+     maxerror: 7729
+     esterror: 2599
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607763s 535061us = 1798607763.535061
+uptime 681.99
+         mode: 0
+       offset: -31752
+    frequency: -2563505
+     maxerror: 13911
+     esterror: 9400
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10030
+     raw time:  1798607764s 539569us = 1798607764.539569
+uptime 682.99
+         mode: 0
+       offset: -30760
+    frequency: -2563505
+     maxerror: 14411
+     esterror: 9400
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10030
+     raw time:  1798607765s 544709us = 1798607765.544709
+uptime 684.00
+         mode: 0
+       offset: -29799
+    frequency: -2563505
+     maxerror: 14911
+     esterror: 9400
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10030
+     raw time:  1798607766s 551073us = 1798607766.551073
+uptime 685.00
+         mode: 0
+       offset: -28867
+    frequency: 2283550
+     maxerror: 15411
+     esterror: 9400
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607767s 555127us = 1798607767.555127
+uptime 686.01
+         mode: 0
+       offset: -27965
+    frequency: 2283550
+     maxerror: 15911
+     esterror: 9400
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607768s 558966us = 1798607768.558966
+uptime 687.01
+         mode: 0
+       offset: -27091
+    frequency: 2283550
+     maxerror: 16411
+     esterror: 9400
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607769s 563293us = 1798607769.563293
+uptime 688.01
+         mode: 0
+       offset: -26245
+    frequency: 2283550
+     maxerror: 16911
+     esterror: 9400
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607770s 567565us = 1798607770.567565
+uptime 689.02
+         mode: 0
+       offset: -25425
+    frequency: 2283550
+     maxerror: 17411
+     esterror: 9400
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607771s 572123us = 1798607771.572123
+uptime 690.02
+         mode: 0
+       offset: -24630
+    frequency: 246784
+     maxerror: 14438
+     esterror: 9689
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10029
+     raw time:  1798607772s 576647us = 1798607772.576647
+uptime 691.03
+         mode: 0
+       offset: -23860
+    frequency: 246784
+     maxerror: 14938
+     esterror: 9689
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10029
+     raw time:  1798607773s 581793us = 1798607773.581793
+uptime 692.03
+         mode: 0
+       offset: -23115
+    frequency: 246784
+     maxerror: 15438
+     esterror: 9689
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10029
+     raw time:  1798607774s 585960us = 1798607774.585960
+uptime 693.04
+         mode: 0
+       offset: -22392
+    frequency: 246784
+     maxerror: 15938
+     esterror: 9689
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10029
+     raw time:  1798607775s 590459us = 1798607775.590459
+uptime 694.04
+         mode: 0
+       offset: -21693
+    frequency: 2283550
+     maxerror: 16438
+     esterror: 9689
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607776s 594842us = 1798607776.594842
+uptime 695.05
+         mode: 0
+       offset: -21015
+    frequency: 2283550
+     maxerror: 16938
+     esterror: 9689
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607777s 599399us = 1798607777.599399
+uptime 696.05
+         mode: 0
+       offset: -20358
+    frequency: 2283550
+     maxerror: 17438
+     esterror: 9689
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607778s 603856us = 1798607778.603856
+uptime 697.05
+         mode: 0
+       offset: -19722
+    frequency: 2283550
+     maxerror: 17938
+     esterror: 9689
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607779s 608362us = 1798607779.608362
+uptime 698.06
+         mode: 0
+       offset: -19105
+    frequency: 3099014
+     maxerror: 13026
+     esterror: 9088
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10049
+     raw time:  1798607780s 612960us = 1798607780.612960
+uptime 699.06
+         mode: 0
+       offset: -18508
+    frequency: 3099014
+     maxerror: 13526
+     esterror: 9088
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10049
+     raw time:  1798607781s 617518us = 1798607781.617518
+uptime 700.07
+         mode: 0
+       offset: -17930
+    frequency: 3252769
+     maxerror: 14026
+     esterror: 9088
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607782s 622193us = 1798607782.622193
+uptime 701.07
+         mode: 0
+       offset: -17370
+    frequency: 3252769
+     maxerror: 14526
+     esterror: 9088
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607783s 626091us = 1798607783.626091
+uptime 702.08
+         mode: 0
+       offset: -16827
+    frequency: 3252769
+     maxerror: 15026
+     esterror: 9088
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607784s 630580us = 1798607784.630580
+uptime 703.08
+         mode: 0
+       offset: -16301
+    frequency: 3252769
+     maxerror: 15526
+     esterror: 9088
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607785s 634887us = 1798607785.634887
+uptime 704.09
+         mode: 0
+       offset: -15792
+    frequency: 3252769
+     maxerror: 16026
+     esterror: 9088
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607786s 639965us = 1798607786.639965
+uptime 705.09
+         mode: 0
+       offset: -15298
+    frequency: 3252769
+     maxerror: 16526
+     esterror: 9088
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10000
+     raw time:  1798607787s 644593us = 1798607787.644593
+uptime 706.10
+         mode: 0
+       offset: -14820
+    frequency: 279534
+     maxerror: 10441
+     esterror: 5566
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10028
+     raw time:  1798607788s 649612us = 1798607788.649612
+uptime 707.10
+         mode: 0
+       offset: -14357
+    frequency: 279534
+     maxerror: 10941
+     esterror: 5566
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10028
+     raw time:  1798607789s 655434us = 1798607789.655434
+uptime 708.11
+         mode: 0
+       offset: -13908
+    frequency: 718468
+     maxerror: 11441
+     esterror: 5566
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10003
+     raw time:  1798607790s 659507us = 1798607790.659507
+uptime 709.11
+         mode: 0
+       offset: -13474
+    frequency: 718468
+     maxerror: 11941
+     esterror: 5566
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10003
+     raw time:  1798607791s 663289us = 1798607791.663289
+uptime 710.11
+         mode: 0
+       offset: -13052
+    frequency: 718468
+     maxerror: 12441
+     esterror: 5566
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10003
+     raw time:  1798607792s 667416us = 1798607792.667416
+uptime 711.12
+         mode: 0
+       offset: -12645
+    frequency: 718468
+     maxerror: 12941
+     esterror: 5566
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10003
+     raw time:  1798607793s 671384us = 1798607793.671384
+uptime 712.12
+         mode: 0
+       offset: -12249
+    frequency: 718468
+     maxerror: 13441
+     esterror: 5566
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10003
+     raw time:  1798607794s 675898us = 1798607794.675898
+uptime 713.13
+         mode: 0
+       offset: -11867
+    frequency: 718468
+     maxerror: 13941
+     esterror: 5566
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10003
+     raw time:  1798607795s 680451us = 1798607795.680451
+uptime 714.13
+         mode: 0
+       offset: -11496
+    frequency: 6599298
+     maxerror: 5517
+     esterror: 1535
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10007
+     raw time:  1798607796s 684921us = 1798607796.684921
+uptime 715.14
+         mode: 0
+       offset: -11136
+    frequency: 6599298
+     maxerror: 6017
+     esterror: 1535
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10007
+     raw time:  1798607797s 689178us = 1798607797.689178
+uptime 716.14
+         mode: 0
+       offset: -10788
+    frequency: 6599298
+     maxerror: 6517
+     esterror: 1535
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10007
+     raw time:  1798607798s 693754us = 1798607798.693754
+uptime 717.14
+         mode: 0
+       offset: -10451
+    frequency: 6599298
+     maxerror: 7017
+     esterror: 1535
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10007
+     raw time:  1798607799s 697955us = 1798607799.697955
+uptime 718.15
+         mode: 0
+       offset: -10125
+    frequency: 6599298
+     maxerror: 7517
+     esterror: 1535
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10007
+     raw time:  1798607800s 702755us = 1798607800.702755
+uptime 719.15
+         mode: 0
+       offset: -9808
+    frequency: 6599298
+     maxerror: 8017
+     esterror: 1535
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10007
+     raw time:  1798607801s 706955us = 1798607801.706955
+uptime 720.16
+         mode: 0
+       offset: -9502
+    frequency: 6599298
+     maxerror: 8517
+     esterror: 1535
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10007
+     raw time:  1798607802s 711405us = 1798607802.711405
+uptime 721.16
+         mode: 0
+       offset: -9205
+    frequency: 6599298
+     maxerror: 9017
+     esterror: 1535
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10007
+     raw time:  1798607803s 715593us = 1798607803.715593
+uptime 722.17
+         mode: 0
+       offset: -8917
+    frequency: 1694745
+     maxerror: 5933
+     esterror: 2543
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607804s 719752us = 1798607804.719752
+uptime 723.17
+         mode: 0
+       offset: -8638
+    frequency: 1694745
+     maxerror: 6433
+     esterror: 2543
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607805s 724589us = 1798607805.724589
+uptime 724.18
+         mode: 0
+       offset: -8368
+    frequency: 1694745
+     maxerror: 6933
+     esterror: 2543
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607806s 729162us = 1798607806.729162
+uptime 725.18
+         mode: 0
+       offset: -8107
+    frequency: 1694745
+     maxerror: 7433
+     esterror: 2543
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607807s 733313us = 1798607807.733313
+uptime 726.18
+         mode: 0
+       offset: -7854
+    frequency: 1694745
+     maxerror: 7933
+     esterror: 2543
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607808s 737532us = 1798607808.737532
+uptime 727.19
+         mode: 0
+       offset: -7608
+    frequency: 1733070
+     maxerror: 8433
+     esterror: 2543
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10006
+     raw time:  1798607809s 742003us = 1798607809.742003
+uptime 728.19
+         mode: 0
+       offset: -7370
+    frequency: 1733070
+     maxerror: 8933
+     esterror: 2543
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10006
+     raw time:  1798607810s 746498us = 1798607810.746498
+uptime 729.20
+         mode: 0
+       offset: -7140
+    frequency: 1733070
+     maxerror: 9433
+     esterror: 2543
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10006
+     raw time:  1798607811s 750891us = 1798607811.750891
+uptime 730.20
+         mode: 0
+       offset: -6917
+    frequency: -2769550
+     maxerror: 6367
+     esterror: 3753
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9988
+     raw time:  1798607812s 755430us = 1798607812.755430
+uptime 731.21
+         mode: 0
+       offset: -6701
+    frequency: -2769550
+     maxerror: 6867
+     esterror: 3753
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9988
+     raw time:  1798607813s 760129us = 1798607813.760129
+uptime 732.21
+         mode: 0
+       offset: -6491
+    frequency: -1900911
+     maxerror: 7367
+     esterror: 3753
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10005
+     raw time:  1798607814s 765120us = 1798607814.765120
+uptime 733.22
+         mode: 0
+       offset: -6288
+    frequency: -1900911
+     maxerror: 7867
+     esterror: 3753
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10005
+     raw time:  1798607815s 770397us = 1798607815.770397
+uptime 734.22
+         mode: 0
+       offset: -6092
+    frequency: -1900911
+     maxerror: 8367
+     esterror: 3753
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10005
+     raw time:  1798607816s 775118us = 1798607816.775118
+uptime 735.23
+         mode: 0
+       offset: -5902
+    frequency: -1900911
+     maxerror: 8867
+     esterror: 3753
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10005
+     raw time:  1798607817s 779570us = 1798607817.779570
+uptime 736.23
+         mode: 0
+       offset: -5717
+    frequency: -1900911
+     maxerror: 9367
+     esterror: 3753
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10005
+     raw time:  1798607818s 784190us = 1798607818.784190
+uptime 737.23
+         mode: 0
+       offset: -5538
+    frequency: -1900911
+     maxerror: 9867
+     esterror: 3753
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10005
+     raw time:  1798607819s 788626us = 1798607819.788626
+uptime 738.24
+         mode: 0
+       offset: -5365
+    frequency: -1927415
+     maxerror: 4378
+     esterror: 2611
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9994
+     raw time:  1798607820s 793401us = 1798607820.793401
+uptime 739.24
+         mode: 0
+       offset: -5198
+    frequency: -1927415
+     maxerror: 4878
+     esterror: 2611
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9994
+     raw time:  1798607821s 797969us = 1798607821.797969
+uptime 740.25
+         mode: 0
+       offset: -5035
+    frequency: -1927415
+     maxerror: 5378
+     esterror: 2611
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9994
+     raw time:  1798607822s 802592us = 1798607822.802592
+uptime 741.25
+         mode: 0
+       offset: -4878
+    frequency: -2861531
+     maxerror: 5878
+     esterror: 2611
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10004
+     raw time:  1798607823s 807090us = 1798607823.807090
+uptime 742.26
+         mode: 0
+       offset: -4725
+    frequency: -2861531
+     maxerror: 6378
+     esterror: 2611
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10004
+     raw time:  1798607824s 811703us = 1798607824.811703
+uptime 743.26
+         mode: 0
+       offset: -4578
+    frequency: -2861531
+     maxerror: 6878
+     esterror: 2611
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10004
+     raw time:  1798607825s 816418us = 1798607825.816418
+uptime 744.27
+         mode: 0
+       offset: -4435
+    frequency: -2861531
+     maxerror: 7378
+     esterror: 2611
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10004
+     raw time:  1798607826s 821060us = 1798607826.821060
+uptime 745.27
+         mode: 0
+       offset: -4296
+    frequency: -2861531
+     maxerror: 7878
+     esterror: 2611
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10004
+     raw time:  1798607827s 825352us = 1798607827.825352
+uptime 746.28
+         mode: 0
+       offset: -4162
+    frequency: -1348366
+     maxerror: 3308
+     esterror: 2055
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9994
+     raw time:  1798607828s 829963us = 1798607828.829963
+uptime 747.28
+         mode: 0
+       offset: -4032
+    frequency: -1348366
+     maxerror: 3808
+     esterror: 2055
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9994
+     raw time:  1798607829s 834436us = 1798607829.834436
+uptime 748.28
+         mode: 0
+       offset: -3906
+    frequency: -2556323
+     maxerror: 4308
+     esterror: 2055
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10003
+     raw time:  1798607830s 839007us = 1798607830.839007
+uptime 749.29
+         mode: 0
+       offset: -3784
+    frequency: -2556323
+     maxerror: 4808
+     esterror: 2055
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10003
+     raw time:  1798607831s 843656us = 1798607831.843656
+uptime 750.29
+         mode: 0
+       offset: -3665
+    frequency: -2556323
+     maxerror: 5308
+     esterror: 2055
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10003
+     raw time:  1798607832s 848197us = 1798607832.848197
+uptime 751.30
+         mode: 0
+       offset: -3551
+    frequency: -2556323
+     maxerror: 5808
+     esterror: 2055
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10003
+     raw time:  1798607833s 852972us = 1798607833.852972
+uptime 752.30
+         mode: 0
+       offset: -3440
+    frequency: -2556323
+     maxerror: 6308
+     esterror: 2055
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10003
+     raw time:  1798607834s 857805us = 1798607834.857805
+uptime 753.31
+         mode: 0
+       offset: -3332
+    frequency: -2556323
+     maxerror: 6808
+     esterror: 2055
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10003
+     raw time:  1798607835s 862130us = 1798607835.862130
+uptime 754.31
+         mode: 0
+       offset: -3228
+    frequency: 2945446
+     maxerror: 2295
+     esterror: 1173
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9998
+     raw time:  1798607836s 866758us = 1798607836.866758
+uptime 755.32
+         mode: 0
+       offset: -3127
+    frequency: 2945446
+     maxerror: 2795
+     esterror: 1173
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9998
+     raw time:  1798607837s 871499us = 1798607837.871499
+uptime 756.32
+         mode: 0
+       offset: -3030
+    frequency: 2945446
+     maxerror: 3295
+     esterror: 1173
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9998
+     raw time:  1798607838s 875973us = 1798607838.875973
+uptime 757.33
+         mode: 0
+       offset: -2935
+    frequency: 894032
+     maxerror: 3795
+     esterror: 1173
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10002
+     raw time:  1798607839s 880562us = 1798607839.880562
+uptime 758.33
+         mode: 0
+       offset: -2843
+    frequency: 894032
+     maxerror: 4295
+     esterror: 1173
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10002
+     raw time:  1798607840s 884791us = 1798607840.884791
+uptime 759.34
+         mode: 0
+       offset: -2754
+    frequency: 894032
+     maxerror: 4795
+     esterror: 1173
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10002
+     raw time:  1798607841s 889334us = 1798607841.889334
+uptime 760.34
+         mode: 0
+       offset: -2668
+    frequency: 894032
+     maxerror: 5295
+     esterror: 1173
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10002
+     raw time:  1798607842s 893501us = 1798607842.893501
+uptime 761.34
+         mode: 0
+       offset: -2585
+    frequency: 894032
+     maxerror: 5795
+     esterror: 1173
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10002
+     raw time:  1798607843s 898155us = 1798607843.898155
+uptime 762.35
+         mode: 0
+       offset: -2504
+    frequency: 910361
+     maxerror: 1951
+     esterror: 958
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607844s 902459us = 1798607844.902459
+uptime 763.35
+         mode: 0
+       offset: -2426
+    frequency: 910361
+     maxerror: 2451
+     esterror: 958
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607845s 906628us = 1798607845.906628
+uptime 764.36
+         mode: 0
+       offset: -2350
+    frequency: 910361
+     maxerror: 2951
+     esterror: 958
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607846s 911068us = 1798607846.911068
+uptime 765.36
+         mode: 0
+       offset: -2276
+    frequency: 910361
+     maxerror: 3451
+     esterror: 958
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607847s 915389us = 1798607847.915389
+uptime 766.37
+         mode: 0
+       offset: -2205
+    frequency: -1436627
+     maxerror: 3951
+     esterror: 958
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10002
+     raw time:  1798607848s 919968us = 1798607848.919968
+uptime 767.37
+         mode: 0
+       offset: -2136
+    frequency: -1436627
+     maxerror: 4451
+     esterror: 958
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10002
+     raw time:  1798607849s 924775us = 1798607849.924775
+uptime 768.37
+         mode: 0
+       offset: -2070
+    frequency: -1436627
+     maxerror: 4951
+     esterror: 958
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10002
+     raw time:  1798607850s 929051us = 1798607850.929051
+uptime 769.38
+         mode: 0
+       offset: -2005
+    frequency: -1436627
+     maxerror: 5451
+     esterror: 958
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10002
+     raw time:  1798607851s 933368us = 1798607851.933368
+uptime 770.38
+         mode: 0
+       offset: -1942
+    frequency: -724399
+     maxerror: 1833
+     esterror: 990
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9998
+     raw time:  1798607852s 938025us = 1798607852.938025
+uptime 771.39
+         mode: 0
+       offset: -1882
+    frequency: -724399
+     maxerror: 2333
+     esterror: 990
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9998
+     raw time:  1798607853s 942601us = 1798607853.942601
+uptime 772.39
+         mode: 0
+       offset: -1823
+    frequency: -724399
+     maxerror: 2833
+     esterror: 990
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9998
+     raw time:  1798607854s 946839us = 1798607854.946839
+uptime 773.40
+         mode: 0
+       offset: -1766
+    frequency: 2565621
+     maxerror: 3333
+     esterror: 990
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607855s 951536us = 1798607855.951536
+uptime 774.40
+         mode: 0
+       offset: -1711
+    frequency: 2565621
+     maxerror: 3833
+     esterror: 990
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607856s 956000us = 1798607856.956000
+uptime 775.41
+         mode: 0
+       offset: -1657
+    frequency: 2565621
+     maxerror: 4333
+     esterror: 990
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607857s 960048us = 1798607857.960048
+uptime 776.41
+         mode: 0
+       offset: -1605
+    frequency: 2565621
+     maxerror: 4833
+     esterror: 990
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607858s 964542us = 1798607858.964542
+uptime 777.42
+         mode: 0
+       offset: -1555
+    frequency: 2565621
+     maxerror: 5333
+     esterror: 990
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607859s 969872us = 1798607859.969872
+uptime 778.42
+         mode: 0
+       offset: -1506
+    frequency: 1083125
+     maxerror: 1461
+     esterror: 846
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9997
+     raw time:  1798607860s 974130us = 1798607860.974130
+uptime 779.42
+         mode: 0
+       offset: -1459
+    frequency: 1083125
+     maxerror: 1961
+     esterror: 846
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9997
+     raw time:  1798607861s 978779us = 1798607861.978779
+uptime 780.43
+         mode: 0
+       offset: -1414
+    frequency: 118980
+     maxerror: 2461
+     esterror: 846
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607862s 983014us = 1798607862.983014
+uptime 781.43
+         mode: 0
+       offset: -1370
+    frequency: 118980
+     maxerror: 2961
+     esterror: 846
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607863s 987191us = 1798607863.987191
+uptime 782.44
+         mode: 0
+       offset: -1327
+    frequency: 118980
+     maxerror: 3461
+     esterror: 846
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607864s 991382us = 1798607864.991382
+uptime 783.44
+         mode: 0
+       offset: -1285
+    frequency: 118980
+     maxerror: 3961
+     esterror: 846
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607865s 996245us = 1798607865.996245
+uptime 784.45
+         mode: 0
+       offset: -1245
+    frequency: 118980
+     maxerror: 4461
+     esterror: 846
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607867s 899us = 1798607867.000899
+uptime 785.45
+         mode: 0
+       offset: -1168
+    frequency: 118980
+     maxerror: 5461
+     esterror: 846
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607868s 5316us = 1798607868.005316
+uptime 786.46
+         mode: 0
+       offset: -1132
+    frequency: -2870293
+     maxerror: 1495
+     esterror: 549
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607869s 9965us = 1798607869.009965
+uptime 787.46
+         mode: 0
+       offset: -1097
+    frequency: -2870293
+     maxerror: 1995
+     esterror: 549
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607870s 14293us = 1798607870.014293
+uptime 788.47
+         mode: 0
+       offset: -1062
+    frequency: -1457627
+     maxerror: 2495
+     esterror: 549
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607871s 19364us = 1798607871.019364
+uptime 789.47
+         mode: 0
+       offset: -1029
+    frequency: -1457627
+     maxerror: 2995
+     esterror: 549
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607872s 23369us = 1798607872.023369
+uptime 790.47
+         mode: 0
+       offset: -997
+    frequency: -1457627
+     maxerror: 3495
+     esterror: 549
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607873s 27915us = 1798607873.027915
+uptime 791.48
+         mode: 0
+       offset: -966
+    frequency: -1457627
+     maxerror: 3995
+     esterror: 549
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607874s 32701us = 1798607874.032701
+uptime 792.48
+         mode: 0
+       offset: -936
+    frequency: -1457627
+     maxerror: 4495
+     esterror: 549
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607875s 37116us = 1798607875.037116
+uptime 793.49
+         mode: 0
+       offset: -906
+    frequency: -1457627
+     maxerror: 4995
+     esterror: 549
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607876s 41997us = 1798607876.041997
+uptime 794.49
+         mode: 0
+       offset: -878
+    frequency: 2647966
+     maxerror: 1274
+     esterror: 389
+       status: 0
+time_constant: 3
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607877s 46271us = 1798607877.046271
+uptime 795.50
+         mode: 0
+       offset: -15269614
+    frequency: 2647966
+     maxerror: 500
+     esterror: 0
+       status: 8193
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607878s 50408726ns = 1798607878.050408726
+uptime 796.50
+         mode: 0
+       offset: -15031026
+    frequency: 2647966
+     maxerror: 1000
+     esterror: 0
+       status: 8193
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 9999
+     raw time:  1798607879s 54920037ns = 1798607879.054920037
+uptime 797.51
+         mode: 0
+       offset: -14796166
+    frequency: -2435912
+     maxerror: 1500
+     esterror: 0
+       status: 8193
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607880s 59737933ns = 1798607880.059737933
+uptime 798.51
+         mode: 0
+       offset: -14564976
+    frequency: -2435912
+     maxerror: 2000
+     esterror: 0
+       status: 8193
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607881s 64593334ns = 1798607881.064593334
+uptime 799.52
+         mode: 0
+       offset: -14337398
+    frequency: -2435912
+     maxerror: 2500
+     esterror: 0
+       status: 8193
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607882s 69344649ns = 1798607882.069344649
+uptime 800.52
+         mode: 0
+       offset: -14113376
+    frequency: -2435912
+     maxerror: 3000
+     esterror: 0
+       status: 8193
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607883s 73744030ns = 1798607883.073744030
+uptime 801.52
+         mode: 0
+       offset: -13892855
+    frequency: -2435912
+     maxerror: 3500
+     esterror: 0
+       status: 8193
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607884s 77969639ns = 1798607884.077969639
+uptime 802.53
+         mode: 0
+       offset: -13675
+    frequency: -2247926
+     maxerror: 852
+     esterror: 98
+       status: 0
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607885s 82243us = 1798607885.082243
+uptime 803.53
+         mode: 0
+       offset: -13462
+    frequency: -2247926
+     maxerror: 1352
+     esterror: 98
+       status: 0
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607886s 86607us = 1798607886.086607
+uptime 804.54
+         mode: 0
+       offset: -13251
+    frequency: -2247926
+     maxerror: 1852
+     esterror: 98
+       status: 0
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607887s 90576us = 1798607887.090576
+uptime 805.54
+         mode: 0
+       offset: -13044
+    frequency: -2247926
+     maxerror: 2352
+     esterror: 98
+       status: 0
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607888s 95025us = 1798607888.095025
+uptime 806.55
+         mode: 0
+       offset: -12840
+    frequency: -2247926
+     maxerror: 2852
+     esterror: 98
+       status: 0
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607889s 99729us = 1798607889.099729
+uptime 807.55
+         mode: 0
+       offset: -12640
+    frequency: -2247926
+     maxerror: 3352
+     esterror: 98
+       status: 0
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607890s 104477us = 1798607890.104477
+uptime 808.55
+         mode: 0
+       offset: -12442
+    frequency: -2247926
+     maxerror: 3852
+     esterror: 98
+       status: 0
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607891s 108375us = 1798607891.108375
+uptime 809.56
+         mode: 0
+       offset: -12248
+    frequency: -2247926
+     maxerror: 4352
+     esterror: 98
+       status: 0
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607892s 113361us = 1798607892.113361
+uptime 810.56
+         mode: 0
+       offset: -12056
+    frequency: -1621354
+     maxerror: 2381
+     esterror: 1100
+       status: 0
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10004
+     raw time:  1798607893s 118157us = 1798607893.118157
+uptime 811.57
+         mode: 0
+       offset: -11868
+    frequency: -1621354
+     maxerror: 2881
+     esterror: 1100
+       status: 0
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10004
+     raw time:  1798607894s 122356us = 1798607894.122356
+uptime 812.57
+         mode: 0
+       offset: -11683
+    frequency: -1621354
+     maxerror: 3381
+     esterror: 1100
+       status: 0
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10004
+     raw time:  1798607895s 126995us = 1798607895.126995
+uptime 813.58
+         mode: 0
+       offset: -11500
+    frequency: -2109204
+     maxerror: 3881
+     esterror: 1100
+       status: 0
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607896s 131420us = 1798607896.131420
+uptime 814.58
+         mode: 0
+       offset: -11320
+    frequency: -2109204
+     maxerror: 4381
+     esterror: 1100
+       status: 0
+time_constant: 4
+    precision: 1
+    tolerance: 32768000
+         tick: 10001
+     raw time:  1798607897s 136144us = 1798607897.136144

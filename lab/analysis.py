@@ -92,17 +92,18 @@ def trial_summary(path):
     agree = sum((int(r["reconstructed_original_ns"]) > BOUND_NS) == (r["verdict"] == "FAIL")
                 for r in complete)
     ticks = {int(r["tick_us"]) for r in rows(path / "host-clock-pairs.tsv")}
-    failures = [r for r in markers if r["verdict"] == "FAIL"]
-    external = sum(int(r["raw_marker_mean_excess_low_ns"]) > BOUND_NS
-                   and int(r["windows_receipt_mean_excess_ns"]) > BOUND_NS for r in failures)
+    # Reuse the one-sided marker checks. In particular, two late outer
+    # marker paths cannot establish a late absolute sleep.
+    diagnosis = sleep_diagnosis.diagnose(path)
     return dict(directory=path.name, kernel=(path / "kernel-release.txt").read_text().strip(),
                 clocksource=(path / "clocksource.txt").read_text().strip(), clock_verdicts=clocks,
                 groups=len(groups), failed_groups=sum(r["verdict"] == "FAIL" for r in groups),
                 timers=matched, total_timers=sum(int(r["total"]) for r in groups),
                 unique_injections=sum(int(r["unique_injections"]) for r in groups),
                 reconstructed=len(complete), agreement=agree, max_error_ns=max(errors, default=None),
-                sampled_tick_us=sorted(ticks), failed_all_lengths=len(failures),
-                failures_above_bound_both_receivers=external, diagnosis=sleep_diagnosis.diagnose(path))
+                sampled_tick_us=sorted(ticks), failed_all_lengths=diagnosis["failed_groups"],
+                failures_above_bound_both_receivers=diagnosis["externally_corroborated"],
+                diagnosis=diagnosis)
 
 
 def analyze(out, mode, oneshot=None):
@@ -182,8 +183,9 @@ def markdown(result, out):
         if t["failed_all_lengths"]:
             lines.append(f"Failing clocks were {fails}.")
     lines.extend(["", "Reconstruction uses the matched host timer deadlines and measured guest overhead. "
-                  "Only complete groups enter the agreement and error columns. Windows receipt times include "
-                  "transport delay. Agreement alone cannot identify the cause."])
+                  "Only complete groups enter the agreement and error columns. Reproducing a verdict "
+                  "does not establish that clock stretch caused it. The diagnosis below also checks "
+                  "marker placement and the signed residuals after removing estimated stretch."])
     for t in trials:
         lines.extend(["", f"## Sleep diagnosis for {t['directory']}", "",
                       *sleep_diagnosis.markdown(t["diagnosis"])])

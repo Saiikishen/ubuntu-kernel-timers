@@ -33,7 +33,10 @@ class LinuxSleep(unittest.TestCase):
         self.assertEqual(result["one_second_groups"], 7)
         self.assertEqual(result["one_second_failed"], 6)
         self.assertEqual(result["failed_groups"], 6)
-        self.assertEqual(result["externally_corroborated"], 6)
+        self.assertEqual(result["externally_corroborated"], 5)
+        absolute = next(g for g in result["details"] if g["mode"] == "absolute" and g["verdict"] == "FAIL")
+        self.assertEqual(absolute["external"], "uncertain")
+        self.assertIsNone(absolute["raw_lower_ns"])
         for group in result["details"]:
             if group["verdict"] == "FAIL":
                 self.assertEqual(len(group["call_excess_ns"]), 10)
@@ -84,6 +87,8 @@ class LinuxSleep(unittest.TestCase):
             cases = analyze(self.trial())["details"]
         relative = next(g for g in cases if g["clock"] == "CLOCK_MONOTONIC" and g["verdict"] == "FAIL")
         self.assertTrue(relative["marker_sensitive"])
+        self.assertEqual(relative["assessment"], "INCONCLUSIVE")
+        self.assertEqual(relative["external"], "uncertain")
         self.assertTrue(all("marker_sensitive" not in g for g in cases if g["mode"] == "absolute"))
 
     def test_guest_inputs_must_match_linux_protocol(self):
@@ -132,4 +137,12 @@ class LinuxSleep(unittest.TestCase):
         case.update(raw_marker_mean_excess_high_ns=BOUND_NS, raw_marker_mean_excess_ns=BOUND_NS)
         self.assertEqual(_detail(case)["external"], "conflict")
         case.update(upstream_mean_late_ns=BOUND_NS, verdict="PASS")
+        self.assertEqual(_detail(case)["external"], "corroborated")
+        case.update(mode="relative")
+        self.assertIsNone(_detail(case)["raw_upper_ns"])
+        self.assertEqual(_detail(case)["external"], "uncertain")
+        case.update(raw_marker_mean_excess_low_ns=BOUND_NS+1,
+                    raw_marker_mean_excess_high_ns=BOUND_NS+2)
+        self.assertEqual(_detail(case)["external"], "conflict")
+        case.update(upstream_mean_late_ns=BOUND_NS+1, verdict="FAIL")
         self.assertEqual(_detail(case)["external"], "corroborated")

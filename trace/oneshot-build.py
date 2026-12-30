@@ -1,4 +1,4 @@
-"""Add serial brackets outside set-timer-lat's one-shot measurement window."""
+"""Bracket each one-shot clock read with drained COM2 markers."""
 
 import argparse
 from pathlib import Path
@@ -10,6 +10,7 @@ def instrument(source):
     changes = [
         ('#include "../kselftest.h"', '''#include "../kselftest.h"
 #include <fcntl.h>
+#include <sys/ioctl.h>
 #include <termios.h>
 static volatile sig_atomic_t lab_oneshot;
 static int lab_port;
@@ -19,6 +20,18 @@ static void lab_marker(char value)
 	int saved_errno = errno;
 	if (write(lab_port, &value, 1) != 1)
 		_exit(2);
+	/* A successful tty write may still be buffered. Require both the
+	 * driver queue and emulated 16550 transmitter to be empty before
+	 * execution crosses a clock read. Avoid tcdrain's jiffy-sized sleep
+	 * in the signal handler. Fail closed if this UART cannot confirm. */
+	for (unsigned i = 0; ; ++i) {
+		int queued, lsr;
+		if (i >= 10000 || ioctl(lab_port, TIOCOUTQ, &queued) < 0 ||
+		    ioctl(lab_port, TIOCSERGETLSR, &lsr) < 0)
+			_exit(2);
+		if (!queued && (lsr & TIOCSER_TEMT))
+			break;
+	}
 	errno = saved_errno;
 }'''),
         ("int signum = SIGRTMAX;", """int signum = SIGRTMAX;
@@ -41,8 +54,12 @@ static void lab_marker(char value)
         ("clock_gettime(clock_id, &start_time);", """lab_oneshot = !interval;
 	if (lab_oneshot)
 		lab_marker('S');
-	clock_gettime(clock_id, &start_time);"""),
-        ("clock_gettime(clock_id, &ts);", """clock_gettime(clock_id, &ts);
+	clock_gettime(clock_id, &start_time);
+	if (lab_oneshot)
+		lab_marker('s');"""),
+        ("clock_gettime(clock_id, &ts);", """if (lab_oneshot)
+		lab_marker('e');
+	clock_gettime(clock_id, &ts);
 	if (lab_oneshot)
 		lab_marker('E');"""),
         ("ret |= do_timer(clock_id, TIMER_ABSTIME);\n\t\tret |= do_timer(clock_id, 0);",

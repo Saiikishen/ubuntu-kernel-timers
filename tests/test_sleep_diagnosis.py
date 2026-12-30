@@ -14,7 +14,8 @@ class SleepDiagnosis(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.trial = Path(tmp.name)
         self.marker = dict(clock="CLOCK_MONOTONIC", mode="relative", length_ns=1_000_000_000,
-                           upstream_mean_late_ns=50_000_000, raw_marker_mean_excess_low_ns=49_999_000,
+                           upstream_mean_late_ns=50_000_000, guest_inner_mean_excess_ns=49_500_000,
+                           raw_marker_mean_excess_low_ns=49_999_000,
                            raw_marker_mean_excess_high_ns=50_001_000, windows_receipt_mean_excess_ns=50_200_000)
         self.summary = dict(clock="CLOCK_MONOTONIC", mode="relative", host_timers=10, total=10,
                             reconstructed_original_ns=50_000_000)
@@ -36,10 +37,12 @@ class SleepDiagnosis(unittest.TestCase):
     def test_real_simultaneous_groups(self):
         report = diagnose(ROOT / "results/v1-live/guest")
         self.assertEqual(report["failed_groups"], 6)
-        self.assertEqual(report["externally_corroborated"], 6)
-        self.assertEqual(report["clock_stretch_supported"], 6)
+        self.assertEqual(report["externally_corroborated"], 3)
+        self.assertEqual(report["clock_stretch_supported"], 0)
         self.assertEqual(report["groups"][0]["estimated_stretch_ns"], 64_620_839)
-        self.assertIn("57.365 ms", " ".join(markdown(report)))
+        self.assertIn("57.365420", " ".join(markdown(report)))
+        self.assertTrue(all(g["observed_residual_ns"] < 0 for g in report["groups"]))
+        self.assertIn("negative residual", " ".join(markdown(report)))
 
     def test_at_limit_is_not_a_failure(self):
         self.marker["upstream_mean_late_ns"] = BOUND_NS
@@ -56,7 +59,7 @@ class SleepDiagnosis(unittest.TestCase):
 
     def test_external_evidence_must_be_unambiguous(self):
         for low, high, windows, expected in [(39, 41, 42, "uncertain"), (41, 42, 40, "conflict"),
-                                             (39, 40, 41, "conflict"), (39, 40, 40, "within_limit")]:
+                                             (39, 40, 41, "uncertain"), (39, 40, 40, "uncertain")]:
             with self.subTest(expected=expected):
                 self.marker.update(raw_marker_mean_excess_low_ns=low * 1_000_000,
                                    raw_marker_mean_excess_high_ns=high * 1_000_000,
@@ -64,6 +67,31 @@ class SleepDiagnosis(unittest.TestCase):
                 report = self.result()
                 self.assertEqual(report["groups"][0]["external"], expected)
                 self.assertEqual(report["inconclusive"], 1)
+
+    def test_negative_observed_or_modeled_residual_is_inconclusive(self):
+        for timer in self.timers:
+            timer["programmed_host_mono_interval_est_ns"] -= 10_000_000
+        zero = self.result()["groups"][0]
+        self.assertEqual(zero["diagnosis"], "host_clock_stretch")
+        self.assertEqual(zero["observed_residual_ns"], 0)
+        for row, field, key in ((self.marker, "upstream_mean_late_ns", "observed_residual_ns"),
+                                (self.summary, "reconstructed_original_ns", "modeled_residual_ns")):
+            with self.subTest(key=key):
+                row[field] -= 1
+                result = self.result()["groups"][0]
+                self.assertEqual(result["diagnosis"], "inconclusive")
+                self.assertEqual(result[key], -1)
+                row[field] += 1
+
+    def test_probe_only_failure_and_outer_markers_are_inconclusive(self):
+        self.marker["guest_inner_mean_excess_ns"] = BOUND_NS
+        self.assertEqual(self.result()["inconclusive"], 1)
+        for row in (self.marker, self.summary, *self.timers):
+            row["mode"] = "absolute"
+        result = self.result()["groups"][0]
+        self.assertEqual(result["diagnosis"], "inconclusive")
+        self.assertIsNone(result["raw_lower_ns"])
+        self.assertEqual(result["external"], "uncertain")
 
     def test_partial_or_duplicate_timers_are_inconclusive(self):
         self.timers[-1]["iteration"] = 9

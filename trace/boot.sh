@@ -7,7 +7,15 @@ case "$clock" in kvm-clock|hpet) ;; *) exit 2;; esac
 [[ "$port" =~ ^[0-9]+$ || ( $port == local && $kind == nsleep-lite ) ]]
 here=$(cd "$(dirname "$0")" && pwd)
 source "$here/../scripts/lab-paths.sh"
-kernel=$lab/baseline/vmlinuz
+variant=${6:-baseline}
+case $variant in
+    baseline) kernel=$lab/baseline/vmlinuz ;;
+    custom)
+        [[ $port == local && $kind == nsleep-lite ]] || exit 2
+        kernel=$(custom_kernel_path)
+        ;;
+    *) exit 2 ;;
+esac
 machine=pc-i440fx-10.0
 timeout_opts=()
 if [[ $port == local ]]; then
@@ -67,7 +75,7 @@ fi
         printf '%s_sha256=%s\n' "$name" "$(sha256sum < "$path" | cut -d' ' -f1)"
     done
     echo "settings=$machine,kvm,Nehalem-v1,2-vcpus,1024MiB,no-nic,isa-debugcon-port-e9"
-    if [[ $port == local ]]; then echo "variant=baseline"; fi
+    if [[ $port == local ]]; then echo "variant=$variant"; fi
     printf 'workload=%s\n' "$kind"
     printf 'cmdline=%s\n' "$cmdline"
 } > "$out/host-manifest.txt"

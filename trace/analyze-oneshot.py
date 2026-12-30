@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import runpy
 from statistics import median
+import oneshot_markers
 
 HERE = Path(__file__).parent
 clocks = runpy.run_path(str(HERE / 'analyze-nsleep-clocks.py'))
@@ -62,7 +63,7 @@ def guest(trial, variant, mode, boot, writes, window):
     require(field(trial, 'test-exit.txt') == ('1' if '[FAILED]' in tap else '0'), 'incorrect selftest exit')
     shots = read_shots(tap)
     host = clocks['HostClocks'](trial)
-    markers, _ = clocks['match_markers'](trial, 12)
+    markers = oneshot_markers.read_markers(trial, 12)
     local = interrupts(trial/'interrupts-after.txt') - interrupts(trial/'interrupts-before.txt')
     all_marks = tsv(trial/'qemu-raw.tsv')
     require(window[0] <= int(all_marks[0]['before_ns']) < int(all_marks[-1]['after_ns']) <= window[1],
@@ -71,7 +72,8 @@ def guest(trial, variant, mode, boot, writes, window):
     candidates = lapic['analyze'](trial) if mode == 'default' else None
     rows = []
     for index, (clock, flags, late, status) in enumerate(shots):
-        start, end = [int(m['before_ns']) for m in markers[2*index:2*index+2]]
+        group = markers[index]
+        start, end = (int(m['before_ns']) for m in (group[0], group[-1]))
         elapsed = end - start
         mono = host.interpolate(end) - host.interpolate(start)
         count, ticks = host.sampled_ticks(start, end)

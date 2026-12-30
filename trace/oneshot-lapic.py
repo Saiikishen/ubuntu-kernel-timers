@@ -11,6 +11,7 @@ import runpy
 from statistics import median
 
 from analyze import BOUND, SECOND, field, require, tsv
+import oneshot_markers
 
 HERE = Path(__file__).resolve().parent
 lapic = runpy.run_path(str(HERE / "lapic-timers.py"))
@@ -26,7 +27,7 @@ LIMIT = 2_000_000  # 2 ms association window in host CLOCK_MONOTONIC_RAW
 HZ = 100          # Linux USER_HZ on the x86-64 WSL host, not guest CONFIG_HZ
 
 
-def trace_data(trial, count):
+def trace_data(trial, symbols):
     require("[mono_raw]" in field(trial, "host-clock.txt"), "expected mono_raw tracing")
     stats = field(trial, "host-trace-stats.txt")
     blocks = re.split(r"^per_cpu/cpu\d+/stats$", stats, flags=re.M)[1:]
@@ -54,7 +55,7 @@ def trace_data(trial, count):
         if e.tid not in cpus:
             continue
         if e.name == "kvm_pio" and (m := PORT.fullmatch(e.detail)):
-            if (byte := chr(int(m[1], 16))) in "PSED":
+            if (byte := chr(int(m[1], 16))) in "PSseED":
                 port.append((byte, e))
         if e.name == "kvm_inj_virq" and IRQ.match(e.detail):
             irqs.append(e)
@@ -82,7 +83,7 @@ def trace_data(trial, count):
             arm["msr"] = m[1]
     require(len(set(owners.values())) == len(owners), "ambiguous KVM timer owners")
     require(boundary == ["HOST_CAPTURE_BEGIN", "HOST_CAPTURE_END"], "missing trace boundaries")
-    require("".join(b for b, _ in port) == "P" + count*"SE" + "D", "incomplete KVM PIO sequence")
+    require("".join(b for b, _ in port) == "P" + symbols + "D", "incomplete KVM PIO sequence")
     return cpus, [e for _, e in port[1:-1]], irqs, timers
 
 
@@ -139,11 +140,17 @@ def load(trial, count):
     for name in ("clocksource.txt", "clocksource-after.txt"):
         require(field(trial, name) == "kvm-clock", "requires a kvm-clock trial")
     host = clocks["HostClocks"](trial)
-    markers, _ = clocks["match_markers"](trial, count)
-    cpus, port, irqs, timers = trace_data(trial, count)
-    for marker, pio in zip(markers, port):
+    groups = oneshot_markers.read_markers(trial, count)
+    markers = [m for group in groups for m in group]
+    cpus, port, irqs, timers = trace_data(trial, "".join(m["marker"] for m in markers))
+    for marker, pio in zip(markers, port, strict=True):
         require(-1000 <= int(marker["before_ns"])-pio.ns <= LIMIT, "KVM/QEMU marker mismatch")
-    return host, markers, cpus, port, irqs, timers
+    # Retain S/E as the interval endpoints for comparison with legacy
+    # cases. Look up delivery at the FIRST handler marker (e if present).
+    outer = [m for m in markers if m["marker"] in "SE"]
+    endpoints = "Se" if len(groups[0]) == 4 else "SE"
+    events = [e for m, e in zip(markers, port, strict=True) if m["marker"] in endpoints]
+    return host, outer, cpus, events, irqs, timers
 
 
 def cross_check(trial):

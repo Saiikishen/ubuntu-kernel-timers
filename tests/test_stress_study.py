@@ -24,7 +24,26 @@ class RecordedStress(unittest.TestCase):
             stress.import_capture(INSTALLED, out)
             rebuilt = stress.analyze(out)
             saved = json.loads((INSTALLED / "report.json").read_text(encoding="utf-8"))
-            self.assertEqual(rebuilt, {**saved, "version": VERSION})
+            # Preserve the historical prerelease report. All guest values and
+            # the upper bounds must still replay exactly. Its old "lower"
+            # bounds used two outside markers and cannot be recovered.
+            self.assertEqual(rebuilt["plan"], saved["plan"])
+            for current, old in zip(rebuilt["trials"], saved["trials"], strict=True):
+                self.assertEqual(current["boot_id"], old["boot_id"])
+                self.assertEqual(current["inputs"], old["inputs"])
+                self.assertEqual(current["load"], old["load"])
+                new_rows, old_rows = current["measurement"]["rows"], old["measurement"]["rows"]
+                for actual, original in zip(new_rows, old_rows, strict=True):
+                    self.assertIsNone(actual["raw_lower_ns"])
+                    for key, value in original.items():
+                        if key != "raw_lower_ns":
+                            self.assertEqual(actual[key], value, key)
+            for current, old in zip(rebuilt["comparisons"], saved["comparisons"], strict=True):
+                for actual, original in zip(current["pairs"], old["pairs"], strict=True):
+                    self.assertEqual(actual["delta_ns"], original["delta_ns"])
+                    self.assertIsNone(actual["raw_delta_low_ns"])
+                    self.assertIsNone(actual["raw_delta_high_ns"])
+                    self.assertFalse(actual["eligible"])
         self.assertEqual(rebuilt["status"], "PASS")
         self.assertEqual(len(rebuilt["trials"]), 4)
         self.assertEqual({(s["variant"], s["profile"]) for s in rebuilt["summary"]},
@@ -47,12 +66,16 @@ class RecordedStress(unittest.TestCase):
             html = (target / "report.html").read_text(encoding="utf-8")
             self.assertEqual(html.count("<details>"), 6)
             self.assertEqual(html.count('name="metric"'), 3)
+            self.assertEqual(html.count("<td>Unavailable</td>"), 288)
             self.assertNotIn("<script", html)
         self.assertEqual(report["plan"]["repeats"], 4)
         self.assertEqual(len(report["trials"]), 32)
         self.assertEqual(len(report["summary"]), 8)
         self.assertEqual({s["count"] for s in report["summary"]}, {48})
         self.assertEqual({len(c["pairs"]) for c in report["comparisons"]}, {48})
+        self.assertEqual(sum(s["eligible"] for s in report["summary"]), 0)
+        self.assertEqual(sum(s["marker_agreement"] for s in report["summary"]), 384)
+        self.assertEqual(sum(p["rate_ok"] for c in report["comparisons"] for p in c["pairs"]), 286)
         self.assertEqual(len({t["inputs"]["kernel_sha256"] for t in report["trials"]}), 2)
         self.assertEqual(len({t["inputs"]["image_sha256"] for t in report["trials"]}), 1)
         for t in report["trials"]:

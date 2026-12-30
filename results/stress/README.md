@@ -19,7 +19,7 @@ The largest delay was a relative `CLOCK_REALTIME` wait on the custom kernel duri
 
 Guest local timer activity rose sharply with the load. The stock guest recorded a median of 696 local timer interrupts at idle and over 122,000 under each workload. The custom guest recorded about 173 at idle and over 30,000 under load. This is consistent with less time in tickless idle. The experiment did not trace individual scheduler decisions, so it cannot establish the cause of a given delay.
 
-The host RAW marker bounds supported all 384 deadline verdicts. Of 288 load-versus-idle matches, 286 also passed the clock rate checks. Marker overhead matters for smaller effects. For example, the stock guest's memory median was 0.284 ms, while the wider host marker interval had median excess bounds of 1.872–2.068 ms. Small changes in guest medians need further testing before claiming an improvement.
+The original probe placed both markers outside the guest clock reads. Host RAW upper bounds support all 384 passes. Of 288 load-versus-idle matches, 286 passed the clock rate checks. None has the inner markers needed to bound the host change, so the current analysis excludes all 288 from the filtered comparison. For example, the stock guest reported a memory median of 0.284 ms and the upper bound on the host median was 2.068 ms. The guest differences remain descriptive. These recordings cannot establish that the host observed an improvement.
 
 ## Reproduce offline
 

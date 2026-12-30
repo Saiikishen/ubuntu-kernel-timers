@@ -6,32 +6,34 @@ This is a WSL control. It cannot establish behaviour outside WSL.
 
 ## Observed delays
 
-| Run | Failed | Failures also late on RAW | RAW agrees | Max excess | MONO ms per RAW s | Tick (us) |
+| Run | Probe failures | RAW corroborates failure | RAW agrees | Max excess | MONO ms per RAW s | Tick (us) |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [01-oneshot-baseline](01-oneshot-baseline/timers.tap) | 0/12 | 0 | 12/12 | 24.043 ms | 996.302 | 9359, 9758, 9773, 9805, 9891, 9986, 9992, 9994, 9997, 9999, 10000 |
-| [01-oneshot-custom](01-oneshot-custom/timers.tap) | 1/12 | 1 | 12/12 | 67.794 ms | 998.929 | 9359, 9758, 9773, 9805, 9891, 9986, 9992, 9994, 9997, 9999, 10000 |
+| [01-oneshot-custom](01-oneshot-custom/timers.tap) | 1/12 | 0 | 11/12 | 67.794 ms | 998.929 | 9359, 9758, 9773, 9805, 9891, 9986, 9992, 9994, 9997, 9999, 10000 |
 | [02-oneshot-baseline](02-oneshot-baseline/timers.tap) | 0/12 | 0 | 12/12 | 16.492 ms | 990.120 | 9159, 9664, 9733, 9781, 9791, 9846, 9861, 9876, 9970, 9992 |
-| [02-oneshot-custom](02-oneshot-custom/timers.tap) | 1/12 | 1 | 12/12 | 41.855 ms | 986.707 | 9159, 9664, 9733, 9781, 9791, 9846, 9861, 9876, 9970, 9992 |
+| [02-oneshot-custom](02-oneshot-custom/timers.tap) | 1/12 | 0 | 11/12 | 41.855 ms | 986.707 | 9159, 9664, 9733, 9781, 9791, 9846, 9861, 9876, 9970, 9992 |
 | [03-oneshot-baseline](03-oneshot-baseline/timers.tap) | 0/12 | 0 | 12/12 | 31.089 ms | 986.570 | 9159, 9235, 9401, 9523, 9711, 9845, 9858, 9992 |
-| [03-oneshot-custom](03-oneshot-custom/timers.tap) | 3/12 | 3 | 12/12 | 90.660 ms | 985.122 | 9159, 9235, 9401, 9523, 9587, 9711, 9845, 9858, 9992 |
+| [03-oneshot-custom](03-oneshot-custom/timers.tap) | 3/12 | 0 | 9/12 | 90.660 ms | 985.122 | 9159, 9235, 9401, 9523, 9587, 9711, 9845, 9858, 9992 |
 
-In round 01, 12/12 matched one-shot clock and mode intervals overlapped in host RAW time. Concurrent starts do not guarantee simultaneous measurements.
+In round 01, 12/12 matched one-shot outer marker windows overlapped in host RAW time. Overlap of these windows does not establish simultaneous guest waits.
 
-In round 02, 12/12 matched one-shot clock and mode intervals overlapped in host RAW time. Concurrent starts do not guarantee simultaneous measurements.
+In round 02, 12/12 matched one-shot outer marker windows overlapped in host RAW time. Overlap of these windows does not establish simultaneous guest waits.
 
-In round 03, 12/12 matched one-shot clock and mode intervals overlapped in host RAW time. Concurrent starts do not guarantee simultaneous measurements.
+In round 03, 12/12 matched one-shot outer marker windows overlapped in host RAW time. Overlap of these windows does not establish simultaneous guest waits.
 
-Each one-shot case fails at 40 ms or more. Each nsleep group averages ten sleeps and fails above 40 ms. RAW confirmation counts failures whose entire host marker interval meets the corresponding failure criterion. The rate is the median for one-second measurements.
+Each one-shot case fails at 40 ms or more. Each nsleep group averages ten sleeps and fails above 40 ms. Probe counts preserve the guest verdicts. Outer markers can establish a pass and inner markers can establish a failure. For nsleep, the relative loop has inner markers and absolute calls have outer markers. The rate is the median for one-second measurements.
+
+**Check marker overhead.** The host interval disagreed with or could not resolve 5 guest verdicts. A single bound can leave the guest verdict unresolved.
 
 ## Failures and marker discrepancies
 
-| Run | Clock | Mode | Request (ns) | Guest (ms) | Verdict | RAW bounds (ms) | Host check | MONO ms per RAW s |
+| Run | Clock | Mode | Request (ns) | Guest (ms) | Probe | RAW bounds (ms) | Host check | MONO ms per RAW s |
 | --- | --- | --- | ---: | ---: | --- | ---: | --- | ---: |
-| 01-oneshot-custom | CLOCK_REALTIME_ALARM | ABSTIME | 1000000000 | 67.793749 | FAILED | 67.957495 to 68.043528 | corroborated | 935.878 |
-| 02-oneshot-custom | CLOCK_REALTIME | ABSTIME | 1000000000 | 41.854758 | FAILED | 42.107494 to 42.199708 | corroborated | 959.010 |
-| 03-oneshot-custom | CLOCK_REALTIME | ABSTIME | 1000000000 | 49.618784 | FAILED | 49.849948 to 49.913189 | corroborated | 952.308 |
-| 03-oneshot-custom | CLOCK_REALTIME_ALARM | RELTIME | 1000000000 | 90.659536 | FAILED | 90.891671 to 90.952486 | corroborated | 915.944 |
-| 03-oneshot-custom | CLOCK_TAI | RELTIME | 1000000000 | 78.382237 | FAILED | 78.688112 to 78.748367 | corroborated | 927.587 |
+| 01-oneshot-custom | CLOCK_REALTIME_ALARM | ABSTIME | 1000000000 | 67.793749 | FAILED | ≤ 68.043528 | uncertain | 935.878 |
+| 02-oneshot-custom | CLOCK_REALTIME | ABSTIME | 1000000000 | 41.854758 | FAILED | ≤ 42.199708 | uncertain | 959.010 |
+| 03-oneshot-custom | CLOCK_REALTIME | ABSTIME | 1000000000 | 49.618784 | FAILED | ≤ 49.913189 | uncertain | 952.308 |
+| 03-oneshot-custom | CLOCK_REALTIME_ALARM | RELTIME | 1000000000 | 90.659536 | FAILED | ≤ 90.952486 | uncertain | 915.944 |
+| 03-oneshot-custom | CLOCK_TAI | RELTIME | 1000000000 | 78.382237 | FAILED | ≤ 78.748367 | uncertain | 927.587 |
 
 ## Comparison with recorded WSL runs
 

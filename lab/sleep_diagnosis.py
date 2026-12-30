@@ -4,12 +4,25 @@ from collections import defaultdict
 from . import BOUND_NS, rows
 
 
+def marker_bounds(group):
+    """Only a lower bound on a relative loop, or an upper bound on absolute calls.
+
+    The relative test reads its clock outside the entire loop. Absolute reads
+    are inside each S/E pair. Host write brackets alone cannot supply both.
+    """
+    if group["mode"] == "relative":
+        return int(group["raw_marker_mean_excess_low_ns"]), None
+    return None, int(group["raw_marker_mean_excess_high_ns"])
+
+
 def _external(low, high, windows):
-    if windows is None or low <= BOUND_NS < high:
+    if windows is None:
         return "uncertain"
-    if (low > BOUND_NS) != (windows > BOUND_NS):
-        return "conflict"
-    return "corroborated" if low > BOUND_NS else "within_limit"
+    if low is not None and low > BOUND_NS:
+        return "corroborated" if windows > BOUND_NS else "conflict"
+    if high is not None and high <= BOUND_NS:
+        return "within_limit" if windows <= BOUND_NS else "conflict"
+    return "uncertain"
 
 
 def _stretch(timer):
@@ -23,15 +36,18 @@ def _stretch(timer):
 
 def _failure(marker, summary, timers):
     observed = int(marker["upstream_mean_late_ns"])
-    low = int(marker["raw_marker_mean_excess_low_ns"])
-    high = int(marker["raw_marker_mean_excess_high_ns"])
+    low, high = marker_bounds(marker)
     receipt = marker["windows_receipt_mean_excess_ns"]
     windows = int(receipt) if receipt else None
     external = _external(low, high, windows)
     second = int(marker["length_ns"]) == 1_000_000_000
-    model = stretch = None
+    model = stretch = observed_residual = modeled_residual = None
     diagnosis = "inconclusive"
-    if not second:
+    if (marker["mode"] == "relative" and
+            int(marker["guest_inner_mean_excess_ns"]) <= BOUND_NS):
+        reason = "Only the instrumented loop crosses the limit. The inner sleep mean does not."
+        external = "uncertain"
+    elif not second:
         reason = "Only one-second groups have linked KVM countdowns."
     elif (not summary or not summary["reconstructed_original_ns"]
           or int(summary["host_timers"]) != 10 or int(summary["total"]) != 10
@@ -40,11 +56,16 @@ def _failure(marker, summary, timers):
     else:
         model = int(summary["reconstructed_original_ns"])
         stretch = sum(_stretch(t) for t in timers) // 10
-        if external != "corroborated":
-            reason = "The two external measurements do not both establish a late group."
+        observed_residual, modeled_residual = observed - stretch, model - stretch
+        if min(observed_residual, modeled_residual) < 0:
+            reason = ("A negative residual after subtracting clock stretch indicates model overshoot. "
+                      "It does not establish an early timer.")
+        elif external != "corroborated":
+            reason = ("Outer markers cannot establish a late absolute sleep." if low is None else
+                      "RAW and the Windows receipts do not both indicate a late loop.")
         elif model <= BOUND_NS:
             reason = "The modeled countdowns do not reproduce the failed verdict."
-        elif max(observed, model) - stretch > BOUND_NS:
+        elif max(observed_residual, modeled_residual) > BOUND_NS:
             reason = "The estimated clock stretch alone cannot account for the threshold crossing."
         else:
             diagnosis = "host_clock_stretch"
@@ -52,6 +73,7 @@ def _failure(marker, summary, timers):
     return dict(clock=marker["clock"], mode=marker["mode"], length_ns=int(marker["length_ns"]),
                 observed_ns=observed, raw_lower_ns=low, raw_upper_ns=high, windows_ns=windows,
                 external=external, matched_timers=len(timers) if second else None,
+                observed_residual_ns=observed_residual, modeled_residual_ns=modeled_residual,
                 reconstructed_ns=model, estimated_stretch_ns=stretch, diagnosis=diagnosis, reason=reason)
 
 
@@ -76,9 +98,18 @@ def markdown(diagnosis):
     total = diagnosis["failed_groups"]
     if not total:
         return ["No measured sleep group exceeded 40 ms mean excess."]
-    lines = [f"Both the WSL RAW lower bound and Windows receipts exceeded 40 ms for "
+    lines = [f"The WSL RAW lower bound and Windows receipts corroborated "
              f"{diagnosis['externally_corroborated']}/{total} failing groups. "
-             f"The evidence supports host clock stretch in {diagnosis['clock_stretch_supported']}/{total}."]
+             f"The evidence supports host clock stretch in {diagnosis['clock_stretch_supported']}/{total}. "
+             "Relative markers lie inside the timed loop. Absolute markers enclose the clock reads, "
+             "so they provide only an upper bound. Windows receipt times include transport delay.", "",
+             "| Clock | Mode | Guest (ms) | Windows (ms) | Stretch (ms) | Guest minus stretch (ms) | Model minus stretch (ms) |",
+             "| --- | --- | ---: | ---: | ---: | ---: | ---: |"]
+    for g in diagnosis["groups"]:
+        values = [g[k] for k in ("observed_ns", "windows_ns", "estimated_stretch_ns",
+                                 "observed_residual_ns", "modeled_residual_ns")]
+        cells = " | ".join("n/a" if v is None else f"{v/1e6:.6f}" for v in values)
+        lines.append(f"| {g['clock']} | {g['mode']} | {cells} |")
     if diagnosis["inconclusive"]:
         lines.extend(["", "Inconclusive groups", ""])
     for group in diagnosis["groups"]:

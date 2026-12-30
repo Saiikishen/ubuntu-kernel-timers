@@ -4,7 +4,7 @@ The Linux backend runs two instrumented Ubuntu timer selftests. It checks each g
 
 ## Prepare a host
 
-If you installed [the Debian package](PACKAGING.md), substitute `timerlab` for
+The four-marker probe, `--pair-nsleep`, `--shots-only`, `--pin-cpus` and `--nohz-off` require the revised source checkout and freshly prepared probes. The published dev.0 installer predates these changes. For options supported by your [Debian package](PACKAGING.md), substitute `timerlab` for
 `python3 timerlab.py` and use `bash /usr/share/timerlab/scripts/prepare-linux.sh`
 when preparation is needed. Installed commands support output directories
 outside the checkout. The relative output paths below resolve from your current directory.
@@ -34,8 +34,9 @@ python3 timerlab.py run --host linux --compare --custom-kernel "$kernel" --repea
 
 - Use a fresh output path inside the checkout. Omit `--output` to create a unique directory. Use `--workload oneshot` or `--workload nsleep` to select one test. The default runs both sequentially.
 - With `--compare`, the two one-shot guests start together. The launch order reverses on alternate rounds. Without `--compare`, only the packaged kernel runs. A second VM adds CPU load.
-- Sleep measurements always use a single packaged guest, matching the original control. The project's [custom configuration](results/custom/kernel.config) disables `CONFIG_X86_IOPL_IOPERM`, which the port 0xe9 marker probe requires. Use `--workload nsleep` without `--compare`. The one-shot test uses COM2 and works on both kernels.
-- `--periodic` sets the guest kernel's `nohz=off`. It keeps idle tick interrupts enabled. It has no effect on the host's clock settings.
+- Sleep measurements use the baseline guest alone by default. Use `--workload nsleep --compare --pair-nsleep` to compare kernels with `CONFIG_X86_IOPL_IOPERM=y`. The [original custom build](results/custom/kernel.config) lacks it. Rebuild with `PORT_IO=1` in the standalone builder. One-shot markers use COM2.
+- `--nohz-off` (older alias `--periodic`) sets the guest's `nohz=off` to keep ticks running during idle. The default one-shot workload also executes the periodic set-timer-lat cases but scores only one-shots. Use `--workload oneshot --shots-only` to skip those periodic cases.
+- Optional `--pin-cpus 2,4:8,10` restricts the two QEMU processes to disjoint sets of available Linux CPUs via taskset. Choose at least two logical CPUs per guest from your host's allowed list. The assignment reverses on alternate rounds. A single guest takes one mask such as `--pin-cpus 2,4`. This does not reserve CPUs, assign individual vCPU threads or control Windows scheduling. Without this flag, QEMU inherits the launcher's affinity. [Recorded masks and outcomes](results/clock-review/README.md)
 - `--fail-on-test` returns 1 if any included one-shot or sleep group fails. Normal completion returns 0 even when measured delays fail. An incomplete capture, bad manifest or failed launcher returns 2. Diagnostics stay in the run directory.
 - Linux is the default live backend when invoked from Linux. Windows Python retains the Windows/WSL tracer. Running the Linux backend inside WSL requires explicit `--allow-wsl` and produces a labeled WSL control. Adding that flag never relabels a detected WSL host.
 
@@ -58,9 +59,9 @@ The one-shot verdict excludes the test program's periodic timers. The sleep verd
 
 In the table, the rate is the median adjusted milliseconds per raw second across one-second measurements. A rate near 1,000 means the clocks advanced together during those intervals. A value near 917 resembles the slow host clock seen in the WSL study.
 
-For failed relative sleep groups, TimerLab compares the original loop mean with the inner mean and the time bracketed around both marker writes. It flags `marker_sensitive` if the inner mean passes and subtracting the mean bracket time would also make the loop pass. Those intervals can include preemption and VM exits. The original verdict stands. A separate run with the original binary is needed to measure the effect of removing the markers.
+For failed relative sleep groups, TimerLab compares the original loop mean with the inner mean and the time bracketed around both marker operations. It flags `marker_sensitive` if the inner mean passes and removing the bracket time would also make the loop pass. This preserves the guest failure and makes the measurement inconclusive. The brackets can include preemption and VM exits. A separate run with the original binary is needed to quantify the effect.
 
-The host timestamps bracket writes to the dedicated marker file in `CLOCK_MONOTONIC_RAW`. A separate process samples `CLOCK_MONOTONIC`, RAW and read-only `adjtimex` state about every 10 ms. Only delays confirmed even at the shorter bound count as corroborated failures. The serial and I/O paths add overhead. Virtualized clocks can share underlying time sources. The backend does not change the host clock, access tracefs, install probes, or require Windows performance counters. It cannot attribute a delay to an individual KVM timer or distinguish all sources of scheduling latency.
+QEMU timestamps marker writes in `CLOCK_MONOTONIC_RAW`. For one-shots the sequence is S, start read, s, arm, signal, e, end read, E. The shorter s–e interval can confirm a miss. The longer S–E interval can confirm a pass. Earlier captures have only S–E. Sleep groups have different marker placement and one-sided bounds. A separate process samples `CLOCK_MONOTONIC`, RAW and read-only `adjtimex` state approximately every 10 ms. Host and guest clocks can share hardware. This backend leaves the host clock unchanged and runs without privileged KVM tracing. It cannot identify an individual KVM timer rearm or disambiguate all scheduling latency.
 
 ## What counts as reproduction
 

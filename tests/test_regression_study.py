@@ -1,4 +1,4 @@
-"""Reproduce the two WSL latency comparisons and the archived suite verdict."""
+"""Reproduce the recorded measurements and check the revised evidence rules."""
 from contextlib import redirect_stdout
 import io
 import json
@@ -22,12 +22,13 @@ class RegressionStudy(unittest.TestCase):
         self.assertEqual(saved, dict(mode="regression", **result))
         return result
 
-    def test_published_verdicts_and_measurements(self):
+    def test_archived_guest_measurements_under_revised_policy(self):
         suite = self.replay(ROOT / "results/v1-comparison", STUDY / "suite")
-        self.assertEqual(suite["status"], "NO_REGRESSION")
-        for setting, eligible, misses, medians in [
-            ("default", 14, 5, [0.799, 11.957]),
-            ("periodic", 9, 0, [0.223, 0.155]),
+        self.assertEqual(suite["status"], "INCONCLUSIVE")
+        self.assertEqual(suite["program_status"], "NO_REGRESSION")
+        for setting, misses, medians in [
+            ("default", 5, [0.799, 11.957]),
+            ("periodic", 0, [0.223, 0.155]),
         ]:
             with self.subTest(setting=setting), tempfile.TemporaryDirectory() as tmp:
                 # Import only raw captures so a cached result cannot satisfy the check.
@@ -35,7 +36,9 @@ class RegressionStudy(unittest.TestCase):
                 result = self.replay(Path(tmp), STUDY / setting / "regression")
                 self.assertEqual(result["kernels"], suite["kernels"])
                 self.assertEqual((result["setting"], result["status"]), (setting, "INCONCLUSIVE"))
-                self.assertEqual(result["measurements"]["eligible"], eligible)
+                self.assertEqual(result["measurements"]["eligible"], 0)
+                self.assertEqual(result["measurements"]["excluded_by_reason"]["missing_inner_markers"], 36)
+                self.assertEqual(result["counts"]["inconclusive"], 12)
                 pairs = [p for case in result["cases"] for p in case["pairs"]]
                 self.assertEqual(len(pairs), 36)  # Two guests per pair, 72 waits per setting.
                 self.assertFalse(any(p["baseline_failed"] for p in pairs))

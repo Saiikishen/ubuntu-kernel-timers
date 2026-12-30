@@ -41,14 +41,17 @@ class TimerLab(unittest.TestCase):
         self.cli("replay", "--output", dest)
         report = json.loads(self.cli("report", dest, "--json"))
         self.assertEqual(report["status"], "FAIL")
-        self.assertEqual(report["regression"]["status"], "NO_REGRESSION")
+        self.assertEqual(report["regression"]["status"], "INCONCLUSIVE")
         self.assertEqual(report["regression"]["kind"], "suite")
         self.assertIn("Kernel regression check", self.cli("report", dest))
         self.assertEqual(report["failed_clocks"], 7)
         trials = report["trials"]
         self.assertEqual([t["groups"] for t in trials], [8, 11])
         self.assertEqual([t["agreement"] for t in trials], [8, 11])
-        self.assertEqual([t["diagnosis"]["clock_stretch_supported"] for t in trials], [5, 2])
+        self.assertEqual([t["diagnosis"]["clock_stretch_supported"] for t in trials], [3, 1])
+        self.assertEqual([t["failures_above_bound_both_receivers"] for t in trials], [4, 1])
+        self.assertTrue(all(t["diagnosis"]["externally_corroborated"] ==
+                            t["failures_above_bound_both_receivers"] for t in trials))
         self.assertNotIn("oneshot", report)
         self.assertEqual(sum(t["timers"] for t in trials), 190)
         self.assertEqual(sum(t["unique_injections"] for t in trials), 180)
@@ -94,12 +97,17 @@ class TimerLab(unittest.TestCase):
         self.assertEqual(result["version"], VERSION)
         self.assertEqual(saved["version"], "1.0.0")
         new = result["trials"][0].pop("diagnosis")
-        self.assertEqual(new["clock_stretch_supported"], 6)
-        self.assertEqual(new["inconclusive"], 0)
+        self.assertEqual(new["clock_stretch_supported"], 0)
+        self.assertEqual(new["inconclusive"], 6)
+        # v1 counted three absolute groups whose external markers enclose
+        # the guest reads. Only three relative loops have a usable lower bound.
+        field = "failures_above_bound_both_receivers"
+        self.assertEqual(saved["trials"][0].pop(field), 6)
+        self.assertEqual(result["trials"][0].pop(field), 3)
+        self.assertEqual(new["externally_corroborated"], 3)
         self.assertEqual(result, {**saved, "version": VERSION})
         self.assertTrue(result["clocks"]["same_boot_verified"])
         self.assertEqual(result["clocks"]["steps"]["joined_to_ntp"], 4)
-        self.assertEqual(result["trials"][0]["failures_above_bound_both_receivers"], 6)
         self.assertEqual(result["trials"][0]["agreement"], 9)
 
 

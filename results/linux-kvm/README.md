@@ -6,7 +6,7 @@ The five completed guest boots here test whether the custom guest's large one-sh
 | --- | --- | --- | --- |
 | WSL2 → guests | One-shot pair | Stock 0/12, custom 9/12 | [Report](wsl-control/report.md) · [Measurements](wsl-control/report.json) |
 | WSL2 → Ubuntu → guests | One-shot pair | Stock 3/12, custom 0/12 | [Report](paired-ubuntu/report.md) · [Measurements](paired-ubuntu/report.json) |
-| WSL2 → Ubuntu → stock guest | Sleep latency | 1/59 groups, including 1/11 one-second groups | [Report](ubuntu-sleep/report.md) · [Individual sleeps](ubuntu-sleep/01-nsleep-baseline/nsleep-clock-samples.tsv) |
+| WSL2 → Ubuntu → stock guest | Sleep latency | INCONCLUSIVE. The probe failed 1/59 groups, including 1/11 one-second groups | [Report](ubuntu-sleep/report.md) · [Individual sleeps](ubuntu-sleep/01-nsleep-baseline/nsleep-clock-samples.tsv) |
 
 Open [index.html](index.html) locally in a browser. The comparison includes the earlier [WSL one-shot pair 07](../oneshot/07) and the [stock sleep control](../tick-nsleep/controls/default). The two new pairs add 48 measurements. The earlier pair contributes the other 24 shown in the chart.
 
@@ -19,8 +19,8 @@ TimerLab checked the guest kernel, image, probe, QEMU and timestamp shim hashes 
 ## Reading the evidence
 
 - **One-shot timers** fail at 40 ms of excess or more. In the direct WSL2 pair, all nine custom failures occurred while host MONOTONIC advanced at 916.554–950.740 ms per RAW second. The three passing waits ran at approximately 1,000 ms per RAW second or faster. In the nested pair the immediate host stayed near 1,000 ms per RAW second. Its three stock misses all involved alarm clocks. No KVM event trace was taken in these runs, so individual causes remain unassigned.
-- **Paired launches** shared a host, but five of 12 matching clock and mode intervals overlapped in direct WSL2 and none overlapped in nested Ubuntu. The RAW check agreed with all 24 direct guest verdicts and 22 of 24 nested verdicts. In both disagreements the guest passed while the longer marker interval crossed the limit.
-- **Sleep groups** fail above 40 ms of mean excess. Ten relative `CLOCK_BOOTTIME_ALARM` calls averaged 34.084 ms late individually. Two exceeded 40 ms. The full loop averaged 40.197 ms late. Marker brackets occupied 6.069 ms per call, including any scheduling delays during marker output. This makes the group sensitive to instrumentation. Removing the writes could also change scheduling, so a run of the original binary would be needed to quantify their effect.
+- **Paired launches** shared a host. Five of 12 matching outer marker windows overlapped in direct WSL2 and none overlapped in nested Ubuntu. These markers enclose the guest clock reads, so they can establish a pass but cannot establish a miss or simultaneous waits. RAW confirmed 15 of 24 direct guest verdicts and 19 of 24 nested verdicts, all passes. Two nested guest passes remained unresolved because the longer marker windows exceeded the limit.
+- **Sleep groups** fail above 40 ms of mean excess. Ten relative `CLOCK_BOOTTIME_ALARM` calls averaged 34.084 ms late individually. Two exceeded 40 ms. The full loop averaged 40.197 ms late. The two guest marker brackets averaged 6.069 ms combined per call. Subtracting those intervals gives 34.128 ms, so the result is inconclusive. The two QEMU port logfile writes averaged only 0.132 ms combined. Guest brackets can also include VM exits, emulation and scheduling. An uninstrumented run would be needed to measure the effect of removing the markers.
 
 ## Verify offline
 

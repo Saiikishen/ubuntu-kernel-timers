@@ -13,14 +13,15 @@
 
 ## What the host measurements support
 
-Host RAW marker brackets agreed with 168/168 guest verdicts. 50/84 paired clock and mode intervals overlapped in time. A matching clock and mode alone do not guarantee simultaneous measurements.
+Host RAW bounds corroborated 108/168 guest verdicts. 50/84 outer marker intervals overlapped in time. A matching clock and mode alone do not guarantee simultaneous measurements.
+
+168 legacy measurements have only outer markers. An upper bound below 40 ms can support a pass. A long outer interval can include vCPU preemption outside the guest clock reads and cannot establish a miss.
 
 The host trace identified a unique timer candidate for 90/96 traced cases. The countdown column includes only those candidates.
 
-Of 60 failures, 60 also crossed the limit on the RAW lower bound. The evidence supports host clock stretch in 47. Attribution remains inconclusive for 13.
-13 late cases had no KVM trace.
+Of 60 failures, 0 also crossed the limit on the RAW lower bound. The evidence supports host clock stretch in 0. Attribution remains inconclusive for 60.
 
-For a supported case, the measured and reconstructed delays both reach 40 ms. Subtracting the estimated time added by the adjusted clock puts both below the limit. This retrospective calculation holds other delays fixed. It cannot isolate a kernel option.
+In 23/47 late cases with a candidate timer, subtracting estimated stretch produced a negative residual in the measured or modeled delay. Such estimates cannot support attribution.
 
 ## Separate stock activity trace
 
