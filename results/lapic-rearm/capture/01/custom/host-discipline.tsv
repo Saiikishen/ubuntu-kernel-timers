@@ -1,0 +1,3 @@
+phase	raw_before_ns	mono_ns	raw_after_ns	clocksource	user_hz	tick_us	freq_scaled_ppm	status	return_code
+before	52581163339	52733653661	52581247439	tsc	100	9956	878008	0	0
+after	116733971597	116836162112	116734060577	tsc	100	9963	927174	0	0

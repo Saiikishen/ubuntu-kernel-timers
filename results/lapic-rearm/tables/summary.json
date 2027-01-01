@@ -1,0 +1,191 @@
+{
+  "archive": {
+    "baseline": {
+      "waits": 48,
+      "misses": 0,
+      "supported": 48,
+      "statuses": {
+        "injections_2": 6,
+        "linked": 42
+      },
+      "guest_median_ns": 29103763.5,
+      "guest_max_ns": 36211360,
+      "minimum_rate": 916.66496,
+      "linked": {
+        "medians": {
+          "writes": 15.0,
+          "replacements": 5.0,
+          "expired_irq": 9.0,
+          "first_near_from_S_ns": 663688299.0,
+          "final_arm_from_S_ns": 682665083.0,
+          "final_mono_ns": 317441382.0,
+          "guest_late_ns": 29103763.5,
+          "stretch_est_ns": 28858494.0,
+          "base_late_ns": 7574.5,
+          "full_second_stretch_ns": 90909013.5
+        },
+        "total_writes": 661,
+        "total_replacements": 238,
+        "total_expired_irq": 381,
+        "repeated_targets": 41,
+        "first_projected_misses": 0,
+        "last_projected_misses": 0,
+        "projected_recoveries": 0,
+        "median_gain_if_repeated_ns": 107850,
+        "final_extended": 42,
+        "more_than_1ms_gained": 14,
+        "median_abs_error_ns": 135408.0
+      }
+    },
+    "custom": {
+      "waits": 48,
+      "misses": 47,
+      "supported": 1,
+      "statuses": {
+        "linked": 48
+      },
+      "guest_median_ns": 89876627.5,
+      "guest_max_ns": 90513458,
+      "minimum_rate": 916.65856,
+      "linked": {
+        "medians": {
+          "writes": 5.0,
+          "replacements": 1.0,
+          "expired_irq": 3.0,
+          "first_near_from_S_ns": 13800045.0,
+          "final_arm_from_S_ns": 13800045.0,
+          "final_mono_ns": 986120173.0,
+          "guest_late_ns": 89876627.5,
+          "stretch_est_ns": 89573900.0,
+          "base_late_ns": 8487.0,
+          "full_second_stretch_ns": 90908908.0
+        },
+        "total_writes": 234,
+        "total_replacements": 48,
+        "total_expired_irq": 138,
+        "repeated_targets": 0,
+        "first_projected_misses": 47,
+        "last_projected_misses": 47,
+        "projected_recoveries": 0,
+        "median_gain_if_repeated_ns": null,
+        "final_extended": 48,
+        "more_than_1ms_gained": 0,
+        "median_abs_error_ns": 247476.0
+      }
+    },
+    "inputs": {
+      "host": "3da311db-de1a-4525-82dd-d405c237095b",
+      "baseline": "83c9ad01c3198d234cdf451e416bb10f969c369b04855be1b5bcf9133b0c13cd",
+      "qemu": "d053dde4a904e1a5ecc003a62af637e7b95f8e416bc86095da7123e38b2f0e13",
+      "image": "82480f9b2ed2b7c80d421222e4ae95fa240d6e6e56867f0e051f84256efafa76",
+      "shim": "5b5f53fef65ef1f15168bcb4966f21600bca757e9fc07652ea769bed5b4a4206",
+      "settings": " -machine pc-i440fx-10.0 -accel kvm -cpu host -smp 2 -m 1024M -nic none -display none -monitor none -serial stdio -no-reboot -append console=ttyS0\\,115200\\ rdinit=/init\\ panic=-1\\ loglevel=4",
+      "custom": "07085e601c8e8022a238f29a42b71b86ceeab4d099edbd0d6c0b4c552deb64f5"
+    },
+    "different_custom_from_archive": false,
+    "linked_pairs": 42,
+    "overlap_pairs": 20,
+    "stable_9167_pairs": 36,
+    "custom_earlier_target": 42,
+    "custom_longer_countdown": 42,
+    "custom_later_signal": 42
+  },
+  "live": {
+    "baseline": {
+      "waits": 36,
+      "misses": 0,
+      "supported": 36,
+      "statuses": {
+        "linked": 15,
+        "injections_2": 12,
+        "arms_2": 3,
+        "injections_3": 4,
+        "mode_change_or_unmatched_write": 1,
+        "ambiguous_transition": 1
+      },
+      "guest_median_ns": 1008659.0,
+      "guest_max_ns": 2886041,
+      "minimum_rate": 990.35155,
+      "linked": {
+        "medians": {
+          "writes": 14,
+          "replacements": 6,
+          "expired_irq": 8,
+          "first_near_from_S_ns": 626676076,
+          "final_arm_from_S_ns": 895898326,
+          "final_mono_ns": 104174467,
+          "guest_late_ns": 1085384,
+          "stretch_est_ns": 390415,
+          "base_late_ns": 13026,
+          "full_second_stretch_ns": 3380219
+        },
+        "total_writes": 236,
+        "total_replacements": 91,
+        "total_expired_irq": 130,
+        "repeated_targets": 15,
+        "first_projected_misses": 0,
+        "last_projected_misses": 0,
+        "projected_recoveries": 0,
+        "median_gain_if_repeated_ns": 175171,
+        "final_extended": 14,
+        "more_than_1ms_gained": 3,
+        "median_abs_error_ns": 484183
+      }
+    },
+    "custom": {
+      "waits": 36,
+      "misses": 0,
+      "supported": 36,
+      "statuses": {
+        "linked": 30,
+        "injections_2": 4,
+        "injections_0": 1,
+        "mode_change_or_unmatched_write": 1
+      },
+      "guest_median_ns": 2979947.5,
+      "guest_max_ns": 15046681,
+      "minimum_rate": 986.15023,
+      "linked": {
+        "medians": {
+          "writes": 5.0,
+          "replacements": 1.0,
+          "expired_irq": 3.0,
+          "first_near_from_S_ns": 13750966.0,
+          "final_arm_from_S_ns": 15441334.5,
+          "final_mono_ns": 985168568.5,
+          "guest_late_ns": 3304307.0,
+          "stretch_est_ns": 2729095.0,
+          "base_late_ns": 23091.5,
+          "full_second_stretch_ns": 2767543.5
+        },
+        "total_writes": 165,
+        "total_replacements": 30,
+        "total_expired_irq": 105,
+        "repeated_targets": 9,
+        "first_projected_misses": 0,
+        "last_projected_misses": 0,
+        "projected_recoveries": 0,
+        "median_gain_if_repeated_ns": -5010071,
+        "final_extended": 21,
+        "more_than_1ms_gained": 0,
+        "median_abs_error_ns": 376141.5
+      }
+    },
+    "inputs": {
+      "host": "f9e97433-08a1-4080-8e39-6477665a959c",
+      "baseline": "83c9ad01c3198d234cdf451e416bb10f969c369b04855be1b5bcf9133b0c13cd",
+      "qemu": "d053dde4a904e1a5ecc003a62af637e7b95f8e416bc86095da7123e38b2f0e13",
+      "image": "83dae509af662e1cef14f660db08c09e78771b9d2882ff10e40ac40095f3386f",
+      "shim": "43e53ee58c3615f54edebef3cc0942e04ca5b613b86f7d9b0a5b92715f546a3e",
+      "settings": " -machine pc-i440fx-10.0 -accel kvm -cpu host -smp 2 -m 1024M -nic none -display none -monitor none -serial stdio -no-reboot -append console=ttyS0\\,115200\\ rdinit=/init\\ panic=-1\\ loglevel=4\\ lab.shots=only",
+      "custom": "8ab4554783a34098af27e8c3b3ac6c10d7e6b4f1e583efece787688d39516b34"
+    },
+    "different_custom_from_archive": true,
+    "linked_pairs": 15,
+    "overlap_pairs": 15,
+    "stable_9167_pairs": 0,
+    "custom_earlier_target": 15,
+    "custom_longer_countdown": 15,
+    "custom_later_signal": 13
+  }
+}

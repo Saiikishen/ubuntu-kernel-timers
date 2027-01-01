@@ -211,6 +211,10 @@ This checks the lab, prepares the guest filesystem, boots the stock kernel and r
 
 ## Why the custom kernel missed more one-shot deadlines under WSL2
 
+**[Follow individual LAPIC timer writes](results/lapic-rearm/README.md)** · [Offline timeline viewer](results/lapic-rearm/index.html)
+
+During the earlier severe slowdown, stock first programmed a deadline near its final target about 664 ms into the one-second wait at the median. Custom did so after just 14 ms. The longer final countdown exposed custom to more clock stretch. Rewriting a near-identical deadline sometimes reduced stock's projected delay, but no such rewrite changed a projected miss into a pass. Six fresh boots showed the same ordering under a milder slowdown and both guests passed all 36 waits each. The two studies used separate custom builds with matching recorded configurations.
+
 Both kernels passed seven of nine programs in the [v1.0.0 comparison](results/v1-comparison/README.md). Inside `set-timer-lat`, the stock kernel missed the 40 ms limit on **1 of 12** one-shot timers and the custom kernel missed it on **12 of 12**. We repeated that program with both guests running side by side on the same WSL host. Every one-shot timer fired exactly once. The failures were late deliveries.
 
 | Guest setting | Paired runs | Stock failures | Custom failures |

@@ -1,0 +1,144 @@
+per_cpu/cpu0/stats
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:   249.791880
+dropped events: 0
+read events: 0
+per_cpu/cpu1/stats
+entries: 1
+overrun: 0
+commit overrun: 0
+bytes: 44
+oldest event ts:   185.659884
+now ts:   249.793802
+dropped events: 0
+read events: 0
+per_cpu/cpu10/stats
+entries: 139
+overrun: 0
+commit overrun: 0
+bytes: 5196
+oldest event ts:   185.761594
+now ts:   249.795476
+dropped events: 0
+read events: 0
+per_cpu/cpu11/stats
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:   249.797722
+dropped events: 0
+read events: 0
+per_cpu/cpu12/stats
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:   249.799358
+dropped events: 0
+read events: 0
+per_cpu/cpu13/stats
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:   249.801014
+dropped events: 0
+read events: 0
+per_cpu/cpu14/stats
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:   249.802695
+dropped events: 0
+read events: 0
+per_cpu/cpu15/stats
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:   249.804503
+dropped events: 0
+read events: 0
+per_cpu/cpu2/stats
+entries: 3413
+overrun: 0
+commit overrun: 0
+bytes: 115964
+oldest event ts:   185.717034
+now ts:   249.806129
+dropped events: 0
+read events: 0
+per_cpu/cpu3/stats
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:   249.807973
+dropped events: 0
+read events: 0
+per_cpu/cpu4/stats
+entries: 2945
+overrun: 0
+commit overrun: 0
+bytes: 99676
+oldest event ts:   185.700201
+now ts:   249.809560
+dropped events: 0
+read events: 0
+per_cpu/cpu5/stats
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:   249.811158
+dropped events: 0
+read events: 0
+per_cpu/cpu6/stats
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:   249.812829
+dropped events: 0
+read events: 0
+per_cpu/cpu7/stats
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:   249.814416
+dropped events: 0
+read events: 0
+per_cpu/cpu8/stats
+entries: 151
+overrun: 0
+commit overrun: 0
+bytes: 5664
+oldest event ts:   185.759726
+now ts:   249.816034
+dropped events: 0
+read events: 0
+per_cpu/cpu9/stats
+entries: 0
+overrun: 0
+commit overrun: 0
+bytes: 0
+oldest event ts:     0.000000
+now ts:   249.817712
+dropped events: 0
+read events: 0
